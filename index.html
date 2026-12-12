@@ -8,29 +8,29 @@
 <meta name="claude:search" content="Demo website for Pine Gate in Broumana, Lebanon: ten residences in one building on lot 2976, selling now, handover 2027. A scroll film opens at the gate and walks to the building and the view; the visitor then follows an evening at home in pictures, picks a residence by floor, reads the plan and sends the choice on WhatsApp. Bark brown and limestone, large sunset photographs. A property sales site for one residential building.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Cormorant+Garamond:wght@400;700&family=Noto+Naskh+Arabic:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Noto+Naskh+Arabic:wght@500&display=swap" rel="stylesheet">
 <style>
 :root{
   --limestone:#EFE7DA;--paper:#F7F1E7;--pine:#33251D;--pine-7:#4E3A2E;--pine-deep:#241A14;
   --bark:#2B211B;--stone:#6B6156;--line:#D3C8B6;--tile:#A8472A;--tile-d:#8C3A22;--needle:#D9CDBB;
-  --display:"Helvetica Neue",Helvetica,"Inter",Arial,sans-serif;--serif:"Helvetica Neue",Helvetica,"Inter",Arial,sans-serif;--mark:"Cormorant Garamond",Georgia,serif;--sans:"Helvetica Neue",Helvetica,"Inter",Arial,sans-serif;--r:14px;--ar:"Noto Naskh Arabic",serif;
+  --display:"Cormorant Garamond",Georgia,serif;--serif:"Cormorant Garamond",Georgia,serif;--mark:"Cormorant Garamond",Georgia,serif;--sans:"Helvetica Neue",Helvetica,"Inter",Arial,sans-serif;--r:0px;--ar:"Noto Naskh Arabic",serif;
   --ease:cubic-bezier(.16,1,.3,1);--pad:clamp(20px,5vw,72px);
 }
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:var(--sans);font-size:16px;line-height:1.65;color:var(--bark);background:var(--limestone);overflow-x:hidden}
+body{font-family:var(--sans);font-size:16px;line-height:1.65;color:var(--bark);background:var(--paper);overflow-x:hidden}
 ::selection{background:var(--pine);color:var(--paper)}
 img{display:block;width:100%;height:100%;object-fit:cover}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--tile);outline-offset:3px}
-h1,h2,h3,.serif{font-family:var(--serif);font-weight:500;letter-spacing:-.03em;text-wrap:balance;font-variant-numeric:lining-nums}
-h1,h2{font-family:var(--display);letter-spacing:-.04em}
-h2{font-size:clamp(2.2rem,5vw,4.4rem);line-height:1}
-#spot .big,#unit .big,.total .num,.say,.feat .tabs button,#promise summary,.card .price,dialog .from,.own p,.stack .fl>span,#unit dd{font-weight:500;letter-spacing:-.03em}
+h1,h2,h3,.serif{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;text-wrap:balance;font-variant-numeric:lining-nums}
+h1,h2{font-family:var(--display);letter-spacing:-.015em}
+h2{font-size:clamp(2.6rem,5.6vw,5rem);line-height:1.02}h2 i{font-style:italic;font-weight:400}
+#spot .big,#unit .big,.total .num,.say,.feat .tabs button,#promise summary,.card .price,dialog .from,.own p,.stack .fl>span,#unit dd{font-weight:500;letter-spacing:-.01em}
 .eye{display:flex;justify-content:space-between;gap:16px;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--stone);margin-bottom:18px}
 .lede{font-size:clamp(1rem,1.3vw,1.125rem);max-width:56ch;color:var(--stone)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;font-weight:500;font-size:15px;text-decoration:none;white-space:nowrap;transition:background .4s var(--ease),color .4s var(--ease),border-color .4s var(--ease),transform .4s var(--ease)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:2px;font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;white-space:nowrap;transition:background .4s var(--ease),color .4s var(--ease),border-color .4s var(--ease),transform .4s var(--ease)}
 .btn:active{transform:scale(.98)}
 .btn-tile{background:var(--tile);color:#fff}.btn-tile:hover{background:var(--tile-d)}
 .btn-paper{background:var(--paper);color:var(--pine-deep)}.btn-paper:hover{background:#fff}
@@ -66,20 +66,20 @@ h2{font-size:clamp(2.2rem,5vw,4.4rem);line-height:1}
 /* hero */
 #hero{position:relative;height:560vh;background:var(--limestone)}
 #hero .stage{position:sticky;top:0;height:100vh;height:100svh;min-height:520px;padding:10px}
-#hero .card{position:relative;height:100%;border-radius:22px;overflow:hidden;color:var(--paper);background:var(--pine-deep)}
+#hero .card{position:relative;height:100%;border-radius:0;overflow:hidden;color:var(--paper);background:var(--pine-deep)}
 #hero .card img,#hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #hero video{opacity:0}#hero video.on{opacity:1}
 #hero .amb{position:absolute;inset:-12%;width:124%;height:124%;object-fit:cover;filter:blur(34px) brightness(.72) saturate(1.1);display:none}
 @media(max-aspect-ratio:1/1){#hero .card img,#hero video{inset:clamp(62px,9svh,92px) 0 auto 0;height:auto;aspect-ratio:4/5;max-height:calc(100svh - 350px)}#hero .card{background:linear-gradient(180deg,rgba(36,26,20,0) 70%,rgba(36,26,20,.45) 82%,rgba(36,26,20,.9) 100%),url(img/r-b-sun-1600.jpg) 30% 100%/auto 40% no-repeat,var(--pine-deep)}#hero .in{padding-bottom:40px}#hero h1{font-size:2rem}#hero .cap h2{font-size:1.75rem}#hero .card::after{background:linear-gradient(180deg,rgba(36,26,20,.5),rgba(36,26,20,0) 18%)}#hero .in .cta{display:none}#hero .cta .btn{padding-inline:16px;font-size:14px;white-space:nowrap}#hero .sub{margin-top:10px}#rfilm figure{inset:clamp(62px,9svh,92px) 0 auto 0;margin:0 auto;width:min(100vw,calc((100svh - 260px)*.8));aspect-ratio:4/5;overflow:hidden;transform:none!important}#rfilm .cap div{max-width:none}#rfilm .shade{display:none}#rfilm .cap{bottom:clamp(56px,8vh,90px)}#rfilm .cap h3{font-size:1.7rem}#rfilm .cgi{right:auto;left:var(--pad);top:calc(clamp(62px,9svh,92px) + min(125vw,100svh - 260px) + 10px);margin:0;font-size:10px}}
 #hero .card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(36,26,20,.5) 0%,rgba(36,26,20,0) 24%,rgba(36,26,20,.1) 50%,rgba(36,26,20,.82) 100%);pointer-events:none}
 .wide{background:var(--limestone);padding:0 10px 10px}
-.wide figure{position:relative;margin:0;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:var(--pine-deep)}
+.wide figure{position:relative;margin:0;aspect-ratio:16/9;border-radius:0;overflow:hidden;background:var(--pine-deep)}
 .wide img{width:100%;height:100%;object-fit:cover;opacity:.82}
 .wide figure::after{content:"";position:absolute;inset:45% 0 0 0;background:linear-gradient(180deg,rgba(36,26,20,0),rgba(36,26,20,.7));pointer-events:none}
 .wide figcaption{z-index:1}
 .wide figcaption{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(14px,3vw,36px);display:flex;justify-content:space-between;align-items:end;gap:16px;color:var(--paper);text-shadow:0 1px 14px rgba(36,26,20,.7)}
 .wide figcaption b{font-family:var(--mark);font-weight:400;text-transform:uppercase;letter-spacing:.2em;font-size:clamp(.95rem,2.2vw,1.6rem)}
-@media(max-width:700px){.wide{padding:0 6px 6px}.wide figure{border-radius:16px}.wide figcaption{flex-direction:column;align-items:start;gap:2px}.wide .cgi{font-size:10px}}
+@media(max-width:700px){.wide{padding:0 6px 6px}.wide figure{border-radius:0}.wide figcaption{flex-direction:column;align-items:start;gap:2px}.wide .cgi{font-size:10px}}
 #hero .cap{opacity:0;visibility:hidden;transform:translateY(22px);transition:opacity .5s var(--ease),transform .7s var(--ease),visibility 0s .5s}
 #hero .cap.on{opacity:1;visibility:visible;transform:none;transition:opacity .6s var(--ease),transform .8s var(--ease),visibility 0s}
 #hero .cap h2{font-size:clamp(1.9rem,5vw,4.2rem);line-height:1.02;max-width:16ch}
@@ -87,7 +87,7 @@ h2{font-size:clamp(2.2rem,5vw,4.4rem);line-height:1}
 #hero .hint{position:absolute;z-index:2;left:50%;bottom:14px;translate:-50% 0;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(247,241,231,.8);transition:opacity .4s}
 #hero .hint.off{opacity:0}
 #hero .bar{position:absolute;z-index:2;left:0;bottom:0;height:3px;width:100%;background:var(--paper);transform-origin:0 50%;transform:scaleX(0);opacity:.7}
-@media(max-width:700px){#hero{height:480vh}#hero .stage{padding:6px}#hero .card{border-radius:16px}#hero .note{display:none}}
+@media(max-width:700px){#hero{height:480vh}#hero .stage{padding:6px}#hero .card{border-radius:0}#hero .note{display:none}}
 @media(prefers-reduced-motion:reduce){#hero{height:auto}#hero .stage{position:relative}#hero .hint,#hero .bar{display:none}}
 @keyframes drift{from{transform:scale(1.08)}to{transform:scale(1)}}
 #hero .in{position:absolute;z-index:2;inset:auto 0 0 0;padding:0 var(--pad) clamp(28px,5vh,56px);display:grid;justify-items:start;text-align:left}
@@ -132,7 +132,7 @@ h2{font-size:clamp(2.2rem,5vw,4.4rem);line-height:1}
 #res .mos div{overflow:hidden;border-radius:var(--r);min-height:0}
 #res .mos div:first-child{grid-row:1/3}
 #res .tod,#plan .tod{display:flex;gap:8px;margin-top:clamp(28px,4vw,48px)}
-#res .tod button,#plan .tod button{min-height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line);font-size:14px;transition:background .4s var(--ease),color .4s var(--ease)}
+#res .tod button,#plan .tod button{min-height:42px;padding:0 18px;border-radius:2px;border:1px solid var(--line);font-size:14px;transition:background .4s var(--ease),color .4s var(--ease)}
 #res .tod button[aria-pressed=true],#plan .tod button[aria-pressed=true]{background:var(--pine);color:var(--paper);border-color:var(--pine)}
 #res .mos img{transition:opacity .5s var(--ease)}
 #res .cap{margin-top:12px;font-size:12px;color:var(--stone)}
@@ -148,7 +148,7 @@ h2{font-size:clamp(2.2rem,5vw,4.4rem);line-height:1}
 .stack .fl>span{font-family:var(--serif);font-size:clamp(1.15rem,1.8vw,1.5rem);line-height:1.1;color:rgba(247,241,231,.7);transition:color .4s var(--ease)}
 .stack .fl.on>span{color:var(--paper)}
 .stack .fl>span small{display:block;font-family:var(--sans);font-size:12px;letter-spacing:0;color:var(--needle);margin-top:5px}
-.stack button{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;border-radius:12px;border:1px solid rgba(247,241,231,.16);transition:background .45s var(--ease),border-color .45s var(--ease),color .45s var(--ease),opacity .4s}
+.stack button{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;border-radius:0;border:1px solid rgba(247,241,231,.16);transition:background .45s var(--ease),border-color .45s var(--ease),color .45s var(--ease),opacity .4s}
 .stack button i{font-style:normal;width:32px;height:32px;border-radius:50%;border:1px solid rgba(247,241,231,.4);display:grid;place-items:center;font-size:12px;font-weight:500;letter-spacing:.06em;transition:background .45s var(--ease),border-color .45s var(--ease),color .45s var(--ease)}
 .stack button b{display:block;font-weight:500;font-size:1.25rem;line-height:1.15;letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums}
 .stack button small{display:block;font-size:12px;color:var(--needle);margin-top:3px}
@@ -161,7 +161,7 @@ h2{font-size:clamp(2.2rem,5vw,4.4rem);line-height:1}
 .stack button[aria-pressed=true] small{color:var(--stone)}
 .stack[data-f=garden] button:not(.g){opacity:.22}
 @media(max-width:560px){.stack .fl{grid-template-columns:1fr 1fr}.stack .fl>span{grid-column:1/-1}.stack button{gap:10px;padding:12px}.stack button svg{display:none}}
-#unit{position:sticky;top:96px;border:1px solid rgba(247,241,231,.16);border-radius:16px;overflow:hidden}
+#unit{position:sticky;top:96px;border:1px solid rgba(247,241,231,.16);border-radius:0;overflow:hidden}
 #unit .sl figure{flex-basis:100%;aspect-ratio:16/10;border-radius:0}#unit .sl .track{gap:0}#unit .sl .slnav{margin:0;padding:10px 26px 0;color:var(--needle)}#unit .sl .slnav .n{color:var(--needle)}
 #unit[data-u=A] .sl figure[data-u=B],#unit[data-u=B] .sl figure[data-u=A]{display:none}
 #unit .in{padding:24px 26px 28px}
@@ -224,9 +224,9 @@ h2{font-size:clamp(2.2rem,5vw,4.4rem);line-height:1}
 .card{flex:0 0 min(78vw,560px);scroll-snap-align:center;min-width:0;text-align:left;display:block}
 .card .ph{aspect-ratio:4/5;overflow:hidden;position:relative;background:var(--pine);border-radius:var(--r)}
 .card .tags{position:absolute;left:14px;top:14px;display:flex;gap:6px}
-.card .tags span{background:var(--paper);color:var(--pine-deep);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:500}
+.card .tags span{background:var(--paper);color:var(--pine-deep);border-radius:2px;padding:5px 12px;font-size:12px;font-weight:500}
 .card .loc{color:var(--stone);font-size:14px;margin-top:2px}
-.card .more{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border-radius:999px;background:var(--pine);color:var(--paper);font-size:14px;font-weight:500;transition:background .4s var(--ease)}
+.card .more{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border-radius:2px;background:var(--pine);color:var(--paper);font-size:14px;font-weight:500;transition:background .4s var(--ease)}
 .card:hover .more{background:var(--tile)}
 .card .ph img{transition:transform 1.6s var(--ease)}
 .card:hover .ph img{transform:scale(1.06)}
@@ -237,7 +237,7 @@ h2{font-size:clamp(2.2rem,5vw,4.4rem);line-height:1}
 .card .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 18px;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:14px}
 .card .price{font-family:var(--serif);font-size:1.2rem;margin-top:4px;font-variant-numeric:lining-nums}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;list-style:none;padding:0}
-.chips li{border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:500;color:var(--stone)}
+.chips li{border:1px solid var(--line);border-radius:2px;padding:4px 10px;font-size:12px;font-weight:500;color:var(--stone)}
 .card.soon{cursor:default}
 .card.soon .ph{display:grid;place-items:center;color:var(--needle)}
 .card.soon .ph svg{width:38%;opacity:.5}
@@ -265,7 +265,7 @@ dialog .info h3{font-size:clamp(1.8rem,3vw,2.5rem);line-height:1.1}
 dialog .info ul{margin:18px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
 dialog .info li{padding:13px 0;border-bottom:1px solid var(--line)}
 #enq .gal{grid-template-rows:1fr}#enq .gal img{position:absolute;inset:0}
-dialog .tag{display:inline-block;margin:10px 0 14px;padding:4px 12px;border-radius:999px;background:var(--pine);color:var(--paper);font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+dialog .tag{display:inline-block;margin:10px 0 14px;padding:4px 12px;border-radius:2px;background:var(--pine);color:var(--paper);font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
 dialog dl{margin:20px 0;border-top:1px solid var(--line)}
 dialog dl div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
 dialog dt{color:var(--stone)}dialog dd{font-weight:600;text-align:right}
@@ -281,7 +281,7 @@ dialog .x{position:absolute;right:12px;top:12px;z-index:3;width:44px;height:44px
 #land .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,80px);margin-top:clamp(32px,5vw,64px);align-items:start}
 #map{position:relative;aspect-ratio:669/807;background:var(--pine-deep);overflow:hidden;border-radius:var(--r)}
 .filt{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
-.filt button{min-height:42px;padding:0 18px;border-radius:999px;border:1px solid rgba(247,241,231,.35);font-size:14px;transition:background .4s var(--ease),color .4s var(--ease)}
+.filt button{min-height:42px;padding:0 18px;border-radius:2px;border:1px solid rgba(247,241,231,.35);font-size:14px;transition:background .4s var(--ease),color .4s var(--ease)}
 .filt button[aria-pressed=true]{background:var(--paper);color:var(--pine)}
 #map[data-f=open] .shut,#map[data-f=open] .res,#map[data-f=shut] path.open,#map[data-f=shut] .pin:not(.shut):not(.res){opacity:.14}
 #land .eye{color:var(--needle)}
@@ -293,7 +293,7 @@ dialog .x{position:absolute;right:12px;top:12px;z-index:3;width:44px;height:44px
 #map path.shut{stroke:rgba(247,241,231,.3);fill:none;cursor:default;stroke-dasharray:4 5}
 #map path.hot,#map path.open:hover{fill:rgba(247,241,231,.2)}
 #map path.sel{fill:rgba(168,71,42,.6);stroke:#fff}
-#map .pin{position:absolute;z-index:2;opacity:1;transform:translate(-50%,-50%) scale(0);min-width:34px;height:34px;padding:0 9px;border-radius:17px;background:var(--paper);color:var(--pine);font-size:12px;font-weight:600;display:grid;place-items:center;transition:transform .7s var(--ease) var(--d,0s),background .4s,color .4s,opacity .5s}
+#map .pin{position:absolute;z-index:2;opacity:1;transform:translate(-50%,-50%) scale(0);min-width:34px;height:34px;padding:0 9px;border-radius:0;background:var(--paper);color:var(--pine);font-size:12px;font-weight:600;display:grid;place-items:center;transition:transform .7s var(--ease) var(--d,0s),background .4s,color .4s,opacity .5s}
 #map.on .pin{transform:translate(-50%,-50%) scale(1)}
 #map .pin.sel{background:var(--tile);color:#fff}
 #map .pin.res{background:var(--pine);color:var(--paper);border:1px solid var(--paper)}
@@ -327,7 +327,7 @@ dialog .x{position:absolute;right:12px;top:12px;z-index:3;width:44px;height:44px
 .step .val{color:var(--stone);margin-top:2px}
 .sw{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
 .sw button{text-align:left;border:1px solid var(--line);border-radius:var(--r);padding:8px;overflow:hidden;transition:border-color .4s,background .4s}
-.sw button i{display:block;aspect-ratio:3/2;margin-bottom:8px;border-radius:8px}
+.sw button i{display:block;aspect-ratio:3/2;margin-bottom:8px;border-radius:0}
 .sw button b{display:block;font-size:13px;font-weight:600}
 .sw button small{font-size:12px;color:var(--stone);font-variant-numeric:tabular-nums}
 .sw button[aria-pressed=true]{border-color:var(--pine);background:var(--paper);box-shadow:inset 0 0 0 1px var(--pine)}
@@ -355,7 +355,7 @@ dialog .x{position:absolute;right:12px;top:12px;z-index:3;width:44px;height:44px
 .feat figcaption small{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--needle)}
 .feat figcaption h3{font-size:clamp(1.7rem,3.2vw,2.7rem);line-height:1.05;margin-top:8px}
 .feat figcaption p{margin-top:10px;max-width:44ch;color:rgba(247,241,231,.9)}
-@media(max-width:900px){.feat .grid{grid-template-columns:1fr}.feat .tabs{flex-direction:row;gap:8px;overflow-x:auto;border:0;padding-bottom:6px;scrollbar-width:none}.feat .tabs button{font-family:var(--sans);font-size:14px;border:1px solid var(--line);border-radius:999px;padding:0 18px;min-height:42px;flex:none}.feat .tabs button[aria-pressed=true]{background:var(--pine);color:var(--paper);border-color:var(--pine);padding-left:18px}.feat .pan{aspect-ratio:4/5}}
+@media(max-width:900px){.feat .grid{grid-template-columns:1fr}.feat .tabs{flex-direction:row;gap:8px;overflow-x:auto;border:0;padding-bottom:6px;scrollbar-width:none}.feat .tabs button{font-family:var(--sans);font-size:14px;border:1px solid var(--line);border-radius:2px;padding:0 18px;min-height:42px;flex:none}.feat .tabs button[aria-pressed=true]{background:var(--pine);color:var(--paper);border-color:var(--pine);padding-left:18px}.feat .pan{aspect-ratio:4/5}}
 
 /* location */
 #loc{position:relative;overflow:hidden;background:var(--pine-deep);color:var(--paper);padding:clamp(100px,14vw,200px) var(--pad)}
@@ -368,7 +368,7 @@ dialog .x{position:absolute;right:12px;top:12px;z-index:3;width:44px;height:44px
 #loc li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0;border-bottom:1px solid rgba(247,241,231,.28);font-size:clamp(1rem,1.4vw,1.15rem)}
 #loc li b{font-family:var(--serif);font-weight:500;font-size:1.3em;line-height:1;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
 #loc .note{margin-top:14px;font-size:12px;color:var(--needle)}
-@media(max-width:820px){#loc .in{grid-template-columns:1fr}}
+@media(max-width:820px){#loc .in{grid-template-columns:1fr}#loc h2.in{display:block}}
 
 /* faq */
 #promise{padding:clamp(88px,12vw,170px) var(--pad);display:grid;grid-template-columns:.7fr 1.3fr;gap:clamp(28px,6vw,96px);align-items:start}
@@ -379,7 +379,7 @@ dialog .x{position:absolute;right:12px;top:12px;z-index:3;width:44px;height:44px
 #promise summary::after{content:"+";flex:none;font-family:var(--sans);font-weight:300;font-size:1.7rem;line-height:1;transition:transform .5s var(--ease)}
 #promise details[open] summary::after{transform:rotate(45deg)}
 #promise details p{color:var(--stone);max-width:58ch;padding-bottom:22px}
-#promise em{font-style:normal;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#7A5410;border:1px solid #C9A86A;border-radius:999px;padding:3px 10px;white-space:nowrap;margin-left:8px}
+#promise em{font-style:normal;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#7A5410;border:1px solid #C9A86A;border-radius:2px;padding:3px 10px;white-space:nowrap;margin-left:8px}
 @media(max-width:820px){#promise{grid-template-columns:1fr}}
 
 /* people + close */
@@ -438,10 +438,10 @@ footer{background:var(--pine-deep);color:var(--needle);padding:28px var(--pad);d
       <p class="sub h-l">Ten residences among the pines, with the sea below. Selling now, handover 2027.</p>
       <div class="cta h-l"><button type="button" class="btn btn-paper" data-enq>Enquire now</button><a class="btn btn-ghost" href="#res">See the residences</a></div>
     </div>
-    <div class="in cap"><p class="eye">The arrival</p><h2>Through the gate, one quiet road among the pines.</h2></div>
-    <div class="in cap"><p class="eye">Lot 2976 · Handover 2027</p><h2>Ten residences. The structure is complete.</h2></div>
-    <div class="in cap"><p class="eye">Inside</p><h2>A fire, a deep sofa, and the trees at the window.</h2></div>
-    <div class="in cap"><p class="eye">The view</p><h2>And beyond the pines, the sea.</h2><div class="cta"><a class="btn btn-paper" href="#res">See the residences</a><button type="button" class="btn btn-ghost" data-enq>Enquire now</button></div></div>
+    <div class="in cap"><p class="eye">The arrival</p><h2>Through the gate, one quiet road <i>among the pines.</i></h2></div>
+    <div class="in cap"><p class="eye">Lot 2976 · Handover 2027</p><h2>Ten residences. <i>The structure is complete.</i></h2></div>
+    <div class="in cap"><p class="eye">Inside</p><h2>A fire, a deep sofa, and <i>the trees at the window.</i></h2></div>
+    <div class="in cap"><p class="eye">The view</p><h2>And beyond the pines, <i>the sea.</i></h2><div class="cta"><a class="btn btn-paper" href="#res">See the residences</a><button type="button" class="btn btn-ghost" data-enq>Enquire now</button></div></div>
     <p class="cgi note">Computer-generated film. Interiors are indicative.</p>
     <p class="hint">Scroll to enter</p>
     <i class="bar"></i>
@@ -462,7 +462,7 @@ footer{background:var(--pine-deep);color:var(--needle);padding:28px var(--pad);d
 
 <section id="res">
   <p class="eye" data-r><span>The Residences · Lot 2976</span><span>Selling now</span></p>
-  <h2 data-r>Ten residences, facing the pines.</h2>
+  <h2 data-r>Ten residences, <i>facing the pines.</i></h2>
   <p class="lede" data-r style="--d:.1s;margin-top:16px">One building on a pine-covered slope, two residences per floor. Each has its own balconies or terrace, and the lower floors open onto private gardens.</p>
   <div class="facts">
     <div data-r><small>Structure</small><b>Complete</b></div>
@@ -507,7 +507,7 @@ footer{background:var(--pine-deep);color:var(--needle);padding:28px var(--pad);d
 
 <section id="floors">
   <p class="eye" data-r><span>Residence schedule</span><span>Architects: GK Group</span></p>
-  <h2 data-r>Choose your floor.</h2>
+  <h2 data-r>Choose <i>your floor.</i></h2>
   <p class="lede" data-r style="--d:.1s;margin-top:16px">Five levels, two residences on each. Touch one to see its areas, then ask for its price and plan.</p>
   <figure class="band" data-r><img srcset="img/r-a-night-1600.jpg 1600w, img/r-a-night-2560.jpg 2560w, img/r-a-night.jpg 3840w" sizes="100vw" src="img/r-a-night.jpg" alt="The residences at night, every floor lit, above the road and the olive trees" loading="lazy"><small>Computer-generated image</small></figure>
   <div class="filt" id="rfilt" data-r><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="garden" aria-pressed="false">Private garden</button></div>
@@ -528,7 +528,7 @@ footer{background:var(--pine-deep);color:var(--needle);padding:28px var(--pad);d
 
 <section id="plan">
   <p class="eye" data-r><span>First floor plans</span><span>Two homes, one quiet lobby</span></p>
-  <h2 data-r>Residence A and Residence B.</h2>
+  <h2 data-r>Residence A <i>and Residence B.</i></h2>
   <p class="lede" data-r style="--d:.1s;margin-top:16px">Every floor has two homes. Here is each one on the first floor: its plan first, then its rooms. Each number on the plan is a picture below. Swipe the pictures and the number lights up, or tap a number to jump to that view.</p>
   <ul class="chips" data-r><li>3 en-suite bedrooms</li><li>Living and dining</li><li>Kitchen and maid's room</li><li>Guest WC</li></ul>
   <article class="home" id="homeA">
@@ -548,7 +548,7 @@ footer{background:var(--pine-deep);color:var(--needle);padding:28px var(--pad);d
 
 <section id="rfeat" class="feat">
   <p class="eye" data-r><span>Inside the residences</span><span>Room by room</span></p>
-  <h2 data-r>Everything, in the residence.</h2>
+  <h2 data-r>Everything, <i>in the residence.</i></h2>
   <div class="grid">
     <div class="tabs" data-r>
       <button type="button" aria-pressed="true">The lobby</button>
@@ -580,7 +580,7 @@ footer{background:var(--pine-deep);color:var(--needle);padding:28px var(--pad);d
 <section id="loc">
   <div class="pic" data-par=".1"><img src="img/aerial.jpg" alt="The land from above" loading="lazy"></div>
   <div class="in">
-    <div><p class="eye" data-r>Broumana · Metn, Lebanon</p><h2 data-r>Minutes from everything.</h2></div>
+    <div><p class="eye" data-r>Broumana · Metn, Lebanon</p><h2 data-r>Minutes <i>from everything.</i></h2></div>
     <div data-r style="--d:.1s">
       <ol>
         <li><span>Broumana main street</span><b>5 min</b></li>
@@ -596,7 +596,7 @@ footer{background:var(--pine-deep);color:var(--needle);padding:28px var(--pad);d
 </section>
 
 <section id="promise">
-  <div><p class="eye" data-r>FAQ</p><h2 data-r>Good to know.</h2></div>
+  <div><p class="eye" data-r>FAQ</p><h2 data-r>Good <i>to know.</i></h2></div>
   <div class="list" data-r style="--d:.1s">
     <details open><summary>How does it work?</summary><p>Choose your floor and ask for its price and plan. We answer on WhatsApp, then we meet you at the building.</p></details>
     <details><summary>When are the residences ready?</summary><p>The structure is complete and the interiors are being fitted. Handover is planned for 2027.</p></details>
@@ -608,12 +608,12 @@ footer{background:var(--pine-deep);color:var(--needle);padding:28px var(--pad);d
 
 <section id="people">
   <div class="ph" data-clip><img srcset="img/r-lobby-door-1600.jpg 1600w, img/r-lobby-door-2560.jpg 2560w, img/r-lobby-door.jpg 3840w" sizes="100vw" src="img/r-lobby-door.jpg" alt="The lobby of the residences: a tall walnut door, a picture wall and a floating bench" loading="lazy"></div>
-  <div class="tx"><h2 data-r>Built by people you can call.</h2><p data-r style="--d:.1s">Eddy and Johnny Dagher are behind <span class="nm">Pine Gate</span>. You deal with them directly, from the first visit.</p><p class="dd" data-r style="--d:.2s">A project of Dagher Development</p></div>
+  <div class="tx"><h2 data-r>Built by people <i>you can call.</i></h2><p data-r style="--d:.1s">Eddy and Johnny Dagher are behind <span class="nm">Pine Gate</span>. You deal with them directly, from the first visit.</p><p class="dd" data-r style="--d:.2s">A project of Dagher Development</p></div>
 </section>
 
 <section id="close">
   <div class="pic" data-par=".12"><img srcset="img/r-e-night-1600.jpg 1600w, img/r-e-night-2560.jpg 2560w, img/r-e-night.jpg 3840w" sizes="100vw" src="img/r-e-night.jpg" alt="" loading="lazy"></div>
-  <div class="in"><h2 data-r>Come up and see it at sunset.</h2><p data-r style="--d:.1s">The pictures are a start. The pines and the view say the rest.</p><a class="btn btn-tile" data-r style="--d:.2s" data-wa="Hello, I would like to visit the residences at Pine Gate, Broumana." href="#">Book a visit on WhatsApp</a></div>
+  <div class="in"><h2 data-r>Come up and <i>see it at sunset.</i></h2><p data-r style="--d:.1s">The pictures are a start. The pines and the view say the rest.</p><a class="btn btn-tile" data-r style="--d:.2s" data-wa="Hello, I would like to visit the residences at Pine Gate, Broumana." href="#">Book a visit on WhatsApp</a></div>
 </section>
 </main>
 
