@@ -4,7 +4,26 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pine Gate · Broumana</title>
+<title>Pine Gate · Broumana | Residences for sale among the pines, Lebanon</title>
+<meta name="description" content="Pine Gate, Broumana: ten residences among the pines with the sea below, two per floor, on lot 2976 in Broumana, Metn, Lebanon. From $2,200 per m², balconies included. Structure complete, handover 2027.">
+<link rel="canonical" href="https://pinegatebroumana.com/">
+<meta name="theme-color" content="#241A14">
+<link rel="icon" href="img/favicon.ico" sizes="48x48">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pine Gate · Broumana">
+<meta property="og:title" content="Pine Gate · Broumana: ten residences among the pines">
+<meta property="og:description" content="Pine Gate, Broumana: ten residences among the pines with the sea below, two per floor, on lot 2976 in Broumana, Metn, Lebanon. From $2,200 per m², balconies included. Structure complete, handover 2027.">
+<meta property="og:url" content="https://pinegatebroumana.com/">
+<meta property="og:image" content="https://pinegatebroumana.com/img/film-poster-1600.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="The Pine Gate entrance at dusk: a walnut gate with a brass pine motif between limestone posts">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ApartmentComplex","@id":"https://pinegatebroumana.com/#residences","name":"Pine Gate · Broumana","url":"https://pinegatebroumana.com/","description":"Pine Gate, Broumana: ten residences among the pines with the sea below, two per floor, on lot 2976 in Broumana, Metn, Lebanon. From $2,200 per m², balconies included. Structure complete, handover 2027.","numberOfAccommodationUnits":10,"image":"https://pinegatebroumana.com/img/film-poster-1600.jpg","address":{"@type":"PostalAddress","addressLocality":"Broumana","addressRegion":"Mount Lebanon (Metn)","addressCountry":"LB"},"geo":{"@type":"GeoCoordinates","latitude":33.879,"longitude":35.619},"telephone":"+9613180181"},{"@type":"WebSite","@id":"https://pinegatebroumana.com/#site","url":"https://pinegatebroumana.com/","name":"Pine Gate · Broumana","inLanguage":"en"}]}</script>
 <meta name="claude:search" content="Demo website for Pine Gate in Broumana, Lebanon: ten residences in one building on lot 2976, selling now, handover 2027. A scroll film opens at the gate and walks to the building and the view; the visitor then follows an evening at home in pictures, picks a residence by floor, reads the plan and sends the choice on WhatsApp. Bark brown and limestone, large sunset photographs. A property sales site for one residential building.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -86,9 +105,10 @@ h2{font-size:clamp(2.6rem,5.6vw,5rem);line-height:1.02}h2 i{font-style:italic;fo
 #hero .note{position:absolute;z-index:2;right:var(--pad);bottom:clamp(28px,5vh,56px);text-align:right;max-width:24ch}
 #hero .hint{position:absolute;z-index:2;left:50%;bottom:14px;translate:-50% 0;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(247,241,231,.8);transition:opacity .4s}
 #hero .hint.off{opacity:0}
+#hero .ld{position:absolute;z-index:2;left:0;bottom:0;height:3px;width:100%;background:var(--needle);opacity:.3;transform-origin:0 50%;transform:scaleX(0);transition:transform .3s linear,opacity .8s}#hero .ld.off{opacity:0}
 #hero .bar{position:absolute;z-index:2;left:0;bottom:0;height:3px;width:100%;background:var(--paper);transform-origin:0 50%;transform:scaleX(0);opacity:.7}
 @media(max-width:700px){#hero{height:480vh}#hero .stage{padding:6px}#hero .card{border-radius:0}#hero .note{display:none}}
-@media(prefers-reduced-motion:reduce){#hero{height:auto}#hero .stage{position:relative}#hero .hint,#hero .bar{display:none}}
+@media(prefers-reduced-motion:reduce){#hero{height:auto}#hero .stage{position:relative}#hero .hint,#hero .bar,#hero .ld{display:none}}
 @keyframes drift{from{transform:scale(1.08)}to{transform:scale(1)}}
 #hero .in{position:absolute;z-index:2;inset:auto 0 0 0;padding:0 var(--pad) clamp(28px,5vh,56px);display:grid;justify-items:start;text-align:left}
 #hero .eye{color:var(--needle);margin-bottom:10px}
@@ -160,6 +180,7 @@ h2{font-size:clamp(2.6rem,5.6vw,5rem);line-height:1.02}h2 i{font-style:italic;fo
 .stack button[aria-pressed=true] i{background:var(--pine);border-color:var(--pine);color:var(--paper)}
 .stack button[aria-pressed=true] small{color:var(--stone)}
 .stack[data-f=garden] button:not(.g){opacity:.22}
+.stack button.sold{opacity:.4;cursor:default}.stack button.sold svg{visibility:hidden}
 @media(max-width:560px){.stack .fl{grid-template-columns:1fr 1fr}.stack .fl>span{grid-column:1/-1}.stack button{gap:10px;padding:12px}.stack button svg{display:none}}
 #unit{position:sticky;top:96px;border:1px solid rgba(247,241,231,.16);border-radius:0;overflow:hidden}
 #unit .sl figure{flex-basis:100%;aspect-ratio:16/10;border-radius:0}#unit .sl .track{gap:0}#unit .sl .slnav{margin:0;padding:10px 26px 0;color:var(--needle)}#unit .sl .slnav .n{color:var(--needle)}
@@ -428,10 +449,12 @@ footer{background:var(--pine-deep);color:var(--needle);padding:28px var(--pad);d
   <div class="stage"><div class="card">
     <canvas class="amb" width="64" height="36" aria-hidden="true"></canvas>
     <picture><source media="(max-aspect-ratio:1/1)" srcset="img/film-sq-poster.jpg"><img srcset="img/film-poster-1600.jpg 1600w, img/film-poster.jpg 3840w" sizes="100vw" src="img/film-poster.jpg" alt="The Pine Gate entrance at dusk: a timber gate with a brass pine motif between limestone posts" fetchpriority="high"></picture>
-    <video muted playsinline preload="none" data-src="img/film-0.mp4" data-sq="img/film-sq-0.mp4" aria-hidden="true" tabindex="-1"></video>
-    <video muted playsinline preload="none" data-src="img/film-1.mp4" data-sq="img/film-sq-1.mp4" aria-hidden="true" tabindex="-1"></video>
-    <video muted playsinline preload="none" data-src="img/film-2.mp4" data-sq="img/film-sq-2.mp4" aria-hidden="true" tabindex="-1"></video>
-    <video muted playsinline preload="none" data-src="img/film-3.mp4" data-sq="img/film-sq-3.mp4" aria-hidden="true" tabindex="-1"></video>
+    <video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
     <div class="in cap on">
       <p class="eye h-l">Residences for sale in Broumana, Lebanon</p>
       <h1 class="h-l">Pine Gate</h1>
@@ -444,6 +467,7 @@ footer{background:var(--pine-deep);color:var(--needle);padding:28px var(--pad);d
     <div class="in cap"><p class="eye">The view</p><h2>And beyond the pines, <i>the sea.</i></h2><div class="cta"><a class="btn btn-paper" href="#res">See the residences</a><button type="button" class="btn btn-ghost" data-enq>Enquire now</button></div></div>
     <p class="cgi note">Computer-generated film. Interiors are indicative.</p>
     <p class="hint">Scroll to enter</p>
+    <i class="ld"></i>
     <i class="bar"></i>
   </div></div>
 </section>
@@ -519,7 +543,7 @@ footer{background:var(--pine-deep);color:var(--needle);padding:28px var(--pad);d
       <div class="big" id="uName">Ten residences</div>
       <div class="area" id="uArea">Five levels, two on each</div>
       <dl><div><dt>Sellable area</dt><dd id="uA">·</dd></div><div><dt>Balcony and terrace</dt><dd id="uB">·</dd></div><div><dt>Private garden</dt><dd id="uG">·</dd></div></dl>
-      <p>Areas from the architects' sellable area schedule. Prices and availability are shared on request.</p>
+      <p>Areas from the architects' sellable area schedule. $2,200 per m², balconies included; gardens priced apart. Ask for the written price.</p>
       <a class="btn btn-tile" id="uGo" data-wa="Hello, I am interested in the residences on lot 2976 at Pine Gate, Broumana. Please send me prices and plans." href="#">Ask for prices and plans</a>
       </div>
     </div>
@@ -601,7 +625,8 @@ footer{background:var(--pine-deep);color:var(--needle);padding:28px var(--pad);d
     <details open><summary>How does it work?</summary><p>Choose your floor and ask for its price and plan. We answer on WhatsApp, then we meet you at the building.</p></details>
     <details><summary>When are the residences ready?</summary><p>The structure is complete and the interiors are being fitted. Handover is planned for 2027.</p></details>
     <details><summary>Can I read the title and the permit?</summary><p>Yes. The title deed and the building permit are for you and your lawyer to read. <em>Being prepared</em></p></details>
-    <details><summary>What is in the price?</summary><p>You get a written price for the residence you chose, with what it includes. <em>Being prepared</em></p></details>
+    <details><summary>What is the price?</summary><p>$2,200 per square metre, balconies included. A private garden is priced apart, at about a third of that rate (around $733 per m²). Ask for the written price of the residence you choose.</p></details>
+    <details><summary>How do I pay?</summary><p>The building is fully funded, so the works never wait on buyers' payments. You pay the full price before you receive the keys. The deposit to reserve a residence is being set.</p></details>
     <details><summary>Can I visit?</summary><p>Yes. Send us a message and we walk the building with you.</p></details>
   </div>
 </section>
@@ -657,32 +682,46 @@ var words=$$('span',say);
 /* scroll work */
 var films=$$('.film').map(function(f){return {el:f,figs:$$('figure',f),caps:$$('.cap div',f),ticks:$$('.ticks b',f),cur:-1}}),pars=$$('[data-par]'),nav=$('#nav'),fab=$('#fab'),tick=false;
 var heroEl=$('#hero');
-/* scroll hero: the film follows the scroll. Four pieces of 7.5 s, fetched in order so the first shows soon. */
+/* scroll hero: the film follows the scroll. Six pieces that grow (1.5, 3, 4.5, 6, 7.5, 7.5 s), fetched in order, so the opening moves within seconds even on 3G.
+   HEVC where the browser plays it (iPhone, Mac), H.264 elsewhere: same picture, lighter file. The film waits at the end of what has arrived; the faint line under it fills as it downloads. */
 (function(){
   if(reduce)return;
-  var vs=$$('video',heroEl),caps=$$('.cap',heroEl),hint=$('.hint',heroEl),bar=$('.bar',heroEl),SEG=7.5,DUR=30,cur=0,shown=-1,amb=$('.amb',heroEl),actx=amb.getContext('2d'),tall=matchMedia('(max-aspect-ratio:1/1)'),poster=$('.card img',heroEl),sq=tall.matches,
+  var vs=$$('video',heroEl),caps=$$('.cap',heroEl),hint=$('.hint',heroEl),bar=$('.bar',heroEl),ld=$('.ld',heroEl),poster=$('.card img',heroEl),
+      LEN=[1.5,3,4.5,6,7.5,7.5],ST=[0,1.5,4.5,9,15,22.5],DUR=30,cur=0,shown=-1,ready=0,said='',
+      sq=matchMedia('(max-aspect-ratio:1/1)').matches,nc=navigator.connection||{},lite=!!(nc.saveData||/2g/.test(nc.effectiveType||'')),
+      ext=document.createElement('video').canPlayType('video/mp4; codecs="hvc1.1.6.L120.90"')?'.hevc.mp4':'.mp4',
       WIN=[[0,2.4],[3.2,6.6],[7.2,11.4],[12,17.6],[20.5,31]];
-  /* whole file in memory first: every frame is then seekable at once, with or without range support on the host */
-  (function load(k){
+  function fill(k,f){var d=k<LEN.length?(ST[k]+LEN[k]*f)/DUR:1;ld.style.transform='scaleX('+d+')';if(d>=1)ld.classList.add('off')}
+  /* whole piece in memory: every frame is then seekable at once, with or without range support on the host */
+  function load(k){
     var v=vs[k];if(!v)return;
-    var u=sq?v.dataset.sq:v.dataset.src,next=function(){load(k+1)};
-    fetch(u).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){v.src=URL.createObjectURL(b)}).catch(function(){v.src=u}).then(next);
-  })(0);
+    var u=(sq?'img/fs-':'img/fw-')+k+ext;
+    fetch(u).then(function(r){if(!r.ok||!r.body)throw 0;var n=+r.headers.get('content-length')||0,got=0,parts=[],rd=r.body.getReader();
+      return (function pump(){return rd.read().then(function(x){if(x.done)return new Blob(parts,{type:'video/mp4'});parts.push(x.value);got+=x.value.length;if(n)fill(k,got/n);return pump()})})()})
+    .then(function(b){v.src=URL.createObjectURL(b)}).catch(function(){v.src=u}).then(function(){fill(k+1,0);load(k+1)});
+  }
+  /* the poster comes first; the film starts once it is on screen (or after 2.5 s at most). Save-Data and 2G get the poster only. */
+  var go=function(){if(go){go=null;load(0)}};
+  if(lite)ld.classList.add('off');else if(poster.complete)go();else{poster.addEventListener('load',go);poster.addEventListener('error',go);setTimeout(go,2500)}
   /* iPhone decodes no frame until a video has played once: play muted, pause at once; again on first touch if autoplay was refused */
   function prime(v){if(v.dataset.p||!v.src)return;v.muted=true;var q=v.play();if(q&&q.then)q.then(function(){v.pause();v.dataset.p=1}).catch(function(){})}
   vs.forEach(function(v){v.addEventListener('loadedmetadata',function(){prime(v)})});
   addEventListener('touchstart',function(){vs.forEach(prime)},{passive:true});
   function step(){
     requestAnimationFrame(step);
+    while(ready<vs.length&&vs[ready].readyState>=1)ready++;
     var r=heroEl.getBoundingClientRect(),span=r.height-innerHeight;
     if(r.bottom<0||span<=0)return;
-    var p=Math.min(1,Math.max(0,-r.top/span)),tgt=p*(DUR-.06);
+    var edge=lite?DUR-.06:ready?ST[ready-1]+LEN[ready-1]-.06:0,
+        p=Math.min(1,Math.max(0,-r.top/span)),want=p*(DUR-.06),tgt=Math.min(want,edge),wait=!lite&&(ready===0||want>edge+.3);
     cur+=(tgt-cur)*.14;if(Math.abs(tgt-cur)<.004)cur=tgt;
-    var i=Math.min(vs.length-1,Math.floor(cur/SEG)),v=vs[i],t=cur-i*SEG;
+    var i=0;while(i<vs.length-1&&cur>=ST[i+1])i++;
+    var v=vs[i],t=cur-ST[i];
     if(v.readyState>=1&&!v.seeking&&Math.abs(v.currentTime-t)>.015)v.currentTime=t;
     if(v.readyState>=2&&shown!==i){vs.forEach(function(x,k){x.classList.toggle('on',k===i)});shown=i}
     caps.forEach(function(c,k){c.classList.toggle('on',cur>=WIN[k][0]&&cur<WIN[k][1])});
-    hint.classList.toggle('off',p>.015);bar.style.transform='scaleX('+p+')';
+    var s=wait?'Loading the film':'Scroll to enter';if(s!==said){hint.textContent=s;said=s}
+    hint.classList.toggle('off',p>.015&&!wait);bar.style.transform='scaleX('+p+')';
   }
   step();
 })();
@@ -726,9 +765,9 @@ $$('[data-slides]').forEach(function(box){var tr=$('.track',box),n=$('.n',box);
 var tod=$$('#res .tod button');tod.forEach(function(b){b.onclick=function(){tod.forEach(function(x){x.setAttribute('aria-pressed',x===b)});$$('#res .mos img').forEach(function(im){var s=im.getAttribute('src').replace(/-(sun|night)\.jpg$/,'-'+b.dataset.t+'.jpg'),n=new Image();if(s===im.getAttribute('src'))return;n.onload=function(){im.style.opacity=0;setTimeout(function(){im.srcset=im.srcset.replace(/-(sun|night)(-\d+)?\.jpg/g,'-'+b.dataset.t+'$2.jpg');im.src=s;im.style.opacity=''},250)};n.src=s})}});
 
 /* residences */
-var RES=[['Roof','Top floor, terraces',[187,65,0],[145,42,0]],['Second floor','',[275,31,0],[226,35,0]],['First floor','',[275,38,0],[220,29,0]],['Ground floor','',[306,38,94],[239,29,58]],['Garden level','Lower gardens',[291,35,57],[275,29,165]]],stack=$('#stack'),m2=function(n){return n?n+' m²':'None'};
+var RES=[['Roof','Top floor, terraces',[187,65,0],[145,42,0,1]],['Second floor','',[275,31,0],[226,35,0]],['First floor','',[275,38,0],[220,29,0]],['Ground floor','',[306,38,94],[239,29,58]],['Garden level','Lower gardens',[291,35,57],[275,29,165]]],stack=$('#stack'),m2=function(n){return n?n+' m²':'None'};
 RES.forEach(function(f){var row=document.createElement('div');row.className='fl';row.innerHTML='<span>'+f[0]+(f[1]?'<small>'+f[1]+'</small>':'')+'</span>';
-  ['A','B'].forEach(function(n,j){var u=f[2+j],b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');if(u[2])b.className='g';b.innerHTML='<i>'+n+'</i><span><b>'+u[0]+' m²</b><small>'+(u[2]?'Garden '+u[2]+' m²':'Balcony '+u[1]+' m²')+'</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';b.setAttribute('aria-label',n+', '+u[0]+' m², '+(u[2]?'Garden '+u[2]+' m²':'Balcony '+u[1]+' m²')+', Residence '+n+', '+f[0]);
+  ['A','B'].forEach(function(n,j){var u=f[2+j],b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');if(u[2])b.className='g';if(u[3]){b.className+=' sold';b.disabled=true}b.innerHTML='<i>'+n+'</i><span><b>'+u[0]+' m²</b><small>'+(u[3]?'Sold':u[2]?'Garden '+u[2]+' m²':'Balcony '+u[1]+' m²')+'</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';b.setAttribute('aria-label',n+', '+u[0]+' m², '+(u[3]?'sold, ':'')+(u[2]?'Garden '+u[2]+' m²':'Balcony '+u[1]+' m²')+', Residence '+n+', '+f[0]);
     b.onclick=function(){$$('button',stack).forEach(function(x){x.setAttribute('aria-pressed',x===b)});$$('.fl',stack).forEach(function(r){r.classList.toggle('on',r===row)});(function(){var U=$('#unit'),bx=$('.sl',U);U.dataset.u=n;$('.track',bx).scrollLeft=0;bx.upd()})();if(innerWidth<=900){$('#unit').classList.add('on');for(var y=-80,e=$('#unit');e;e=e.offsetParent)y+=e.offsetTop;scrollTo({top:y,behavior:reduce?'auto':'smooth'})}$('#uName').textContent='Residence '+n;$('#uArea').textContent=f[0]+(f[1]?' · '+f[1]:'');$('#uA').textContent=m2(u[0]);$('#uB').textContent=m2(u[1]);$('#uG').textContent=m2(u[2]);
       var t='Hello, I am interested in the residences on lot 2976 at Pine Gate, Broumana.\nResidence '+n+', '+f[0]+'\nSellable area: '+u[0]+' m²\nBalcony and terrace: '+u[1]+' m²'+(u[2]?'\nPrivate garden: '+u[2]+' m²':'')+'\nPlease send me its price and plan.';
       [$('#uGo'),$('#enqRes')].forEach(function(a){a.dataset.wa=t;a.href=wa(t)});$('#uGo').textContent='Ask for its price and plan'};row.appendChild(b)});stack.appendChild(row)});
