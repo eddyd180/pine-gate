@@ -21,7 +21,11 @@ function menu(open) {
   header.classList.toggle('open', open);
   toggle.setAttribute('aria-expanded', open);
 }
-toggle.onclick = () => menu(!header.classList.contains('open'));
+toggle.onclick = event => {
+  const open = !header.classList.contains('open');
+  menu(open);
+  if (open && event.detail === 0) links[0].focus();
+};
 document.addEventListener('click', event => {
   if (!toggle.contains(event.target)) menu(false);
 });
@@ -59,8 +63,34 @@ function source(id, wide = false) {
     : 'img/compact/' + id + '.webp';
 }
 function load(image) {
-  const file = source(image.dataset.img, image.clientWidth > 700);
-  if (image.getAttribute('src') !== file) image.src = file;
+  const rail = image.closest?.('.photo-rail');
+  const state = rail?.querySelector('.photo-state');
+  const id = image.dataset.img;
+  // The compact photos are 848px across. Reserve larger files for wide views.
+  const file = source(id, image.clientWidth > 848);
+  if (image.getAttribute('src') === file) return;
+  if (state) {
+    state.textContent = 'Loading photo…';
+    state.setAttribute('data-loading', '');
+  }
+  image.onload = () => {
+    if (!state) return;
+    state.textContent = '';
+    state.removeAttribute('data-loading');
+  };
+  image.onerror = () => {
+    if (image.dataset.img !== id) return;
+    if (image.getAttribute('src') !== source(id)) {
+      image.src = source(id);
+      return;
+    }
+    if (state) {
+      image.removeAttribute('src');
+      state.removeAttribute('data-loading');
+      state.textContent = 'Photo unavailable. Try the next view.';
+    }
+  };
+  image.src = file;
 }
 const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
   entries.forEach(entry => {
@@ -85,6 +115,7 @@ function controls(root, step) {
   root.querySelector('.prev').onclick = () => step(-1);
   root.querySelector('.next').onclick = () => step(1);
   root.addEventListener('keydown', event => {
+    if (event.target?.tagName === 'SELECT') return;
     if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
       event.preventDefault();
       step(event.key === 'ArrowRight' ? 1 : -1);
@@ -94,6 +125,7 @@ function controls(root, step) {
   root.addEventListener('touchstart', event => {
     start = event.touches.length === 1 ? event.touches[0] : null;
   }, {passive:true});
+  root.addEventListener('touchcancel', () => { start = null; }, {passive:true});
   root.addEventListener('touchend', event => {
     if (!start) return;
     const dx = event.changedTouches[0].clientX - start.clientX;
@@ -111,7 +143,7 @@ const views = [
   ['r-dining','Dining at sunset','B','38%'],
   ['r-a-night','At dusk','outside','52%']
 ];
-let frame = 0;
+let frame = 0, displayedFrame = 0;
 const scene = one('.scene');
 const firstFrame = scene.firstElementChild;
 controls(one('#hero'), direction => {
@@ -121,9 +153,10 @@ controls(one('#hero'), direction => {
   const status = one('.load-state');
   const reveal = element => {
     if (frame !== index) return;
+    displayedFrame = index;
     scene.replaceChildren(element);
     one('#number').textContent = pad(index + 1);
-    one('.line').style.setProperty('--progress', (index + 1) * 20 + '%');
+    one('.line').style.setProperty('--progress', (index + 1) / views.length);
     one('#scene-name').textContent = label;
     status.textContent = '';
   };
@@ -134,7 +167,9 @@ controls(one('#hero'), direction => {
   status.textContent = 'Loading view…';
   next.onload = () => reveal(next);
   next.onerror = () => {
-    if (index === frame) status.textContent = 'Unable to load this view. Try the next one.';
+    if (index !== frame) return;
+    if (next.getAttribute('src') !== source(id)) next.src = source(id);
+    else status.textContent = 'Unable to load this view. Try the next one.';
   };
   next.src = source(id, true);
 });
@@ -322,14 +357,16 @@ const albums = {
     ['r-e-night','Nightfall','Residences with the coast below']
   ]
 };
+const roomChoice = one('#room-choice');
 let home, room;
 function showRoom(index) {
   const list = albums[home];
   room = roll(index, list);
   const [id, title, alt] = list[room];
   setImage('.room-photo img', id, 'Residence ' + home + ', ' + alt);
-  one('#room-name').textContent = title;
+  roomChoice.value = String(room);
   one('#room-no').textContent = (room + 1) + ' of ' + list.length;
+  one('.room-photo').setAttribute('aria-label', 'Enlarge room photo, ' + title);
   press('#points button', one('#points').children[room]);
 }
 function showPlan(letter) {
@@ -343,7 +380,12 @@ function showPlan(letter) {
   one('#enlarge').href = 'img/' + plan + '-1600.jpg';
   one('#ask-plan').href = contact('Hello, please send me the first-floor plan for Residence ' + home + ' (' + area(size) + ') at Pine Gate, Broumana.');
   one('#points').replaceChildren();
+  roomChoice.replaceChildren();
   albums[home].forEach(([, title,, x, y], index) => {
+    const choice = document.createElement('option');
+    choice.value = String(index);
+    choice.textContent = title;
+    roomChoice.append(choice);
     const point = document.createElement('button');
     point.textContent = index + 1;
     point.style.left = x + '%';
@@ -359,6 +401,7 @@ function showPlan(letter) {
   });
   showRoom(0);
 }
+roomChoice.onchange = () => showRoom(Number(roomChoice.value));
 selectUnit(planUnit('A'), false);
 showPlan(selected.letter);
 all('[data-home]').forEach(button => button.onclick = () => {
@@ -391,7 +434,8 @@ function showPhoto(album, index) {
     photoState.textContent = '';
   };
   photo.onerror = () => {
-    photoState.textContent = 'Photo unavailable. Try the next view.';
+    if (photo.getAttribute('src') !== source(id)) photo.src = source(id);
+    else photoState.textContent = 'Photo unavailable. Try the next view.';
   };
   photo.alt = alt;
   photo.src = source(id, true);
@@ -406,7 +450,7 @@ one('.room-photo').onclick = () => showPhoto(home, room);
 one('.gallery-link').onclick = event => {
   if (!viewer.showModal) return;
   event.preventDefault();
-  const [id, , album] = views[frame];
+  const [id, , album] = views[displayedFrame];
   showPhoto(album, albums[album].findIndex(item => item[0] === id));
 };
 all('[data-time]').forEach(button => {

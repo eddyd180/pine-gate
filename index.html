@@ -2,9 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pine Gate · Broumana | Residences for sale among the pines, Lebanon</title>
+<title>Pine Gate Broumana | Apartments &amp; Duplexes for Sale in Lebanon</title>
 <meta name="description" content="Pine Gate in Broumana, Lebanon, has eight residences among the pines. Six single-level homes and two duplexes overlook the Mediterranean. Planned completion by the end of 2027.">
 <link rel="canonical" href="https://pinegatebroumana.com/">
 <meta name="theme-color" content="#241A14">
@@ -25,8 +24,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ApartmentComplex","@id":"https://pinegatebroumana.com/#residences","name":"Pine Gate · Broumana","url":"https://pinegatebroumana.com/","description":"Pine Gate in Broumana, Lebanon, has eight residences among the pines. Six single-level homes and two duplexes overlook the Mediterranean. Planned completion by the end of 2027.","numberOfAccommodationUnits":8,"image":"https://pinegatebroumana.com/img/r-c-sun-1600.jpg","address":{"@type":"PostalAddress","addressLocality":"Broumana","addressRegion":"Mount Lebanon (Metn)","addressCountry":"LB"},"geo":{"@type":"GeoCoordinates","latitude":33.879,"longitude":35.619},"telephone":"+9613180181"},{"@type":"WebSite","@id":"https://pinegatebroumana.com/#site","url":"https://pinegatebroumana.com/","name":"Pine Gate · Broumana","inLanguage":"en"}]}</script>
 <link rel="preload" as="font" href="fonts/newsreader-light.woff" type="font/woff" crossorigin>
-<link rel="stylesheet" href="site.css?v=4">
-<script defer src="site.js?v=4"></script>
+<link rel="stylesheet" href="site.css?v=5">
+<script defer src="site.js?v=5"></script>
 </head>
 <body>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -61,7 +60,7 @@
       <a href="#plan">Floor plans</a>
       <a href="#gallery">Gallery</a>
       <a href="#loc">Location</a>
-      <a href="#promise" class="mobile">FAQ</a>
+      <a href="#promise">FAQ</a>
     </nav>
     <a class="book" data-visit href="https://wa.me/9613180181?text=Hello%2C%20I%20would%20like%20to%20visit%20Pine%20Gate%20in%20Broumana." target="_blank" rel="noopener">Book a visit <svg class="icon ne" aria-hidden="true"><use href="#arrow"/></svg></a>
     <button id="toggle" class="mobile" aria-label="Menu" aria-controls="menu" aria-expanded="false"><span></span><span></span></button>
@@ -76,8 +75,8 @@
       </picture>
     </div>
     <div class="hero-copy">
-      <p class="eyebrow">Broumana, Lebanon</p>
       <h1>Pine Gate</h1>
+      <p class="place">Broumana, Lebanon</p>
       <p class="intro">Eight private residences among the pines,<br> overlooking the Mediterranean.</p>
       <a class="btn light film" href="img/tour.mp4" aria-haspopup="dialog" aria-controls="cinema">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M10 7.5 17 12l-7 4.5Z"/></svg>
@@ -105,8 +104,8 @@
   <section id="res" class="wrap pad">
     <span id="floors" class="anchor"></span>
     <div class="heading">
-      <div><p class="eyebrow">The residences</p><h2>Choose your home</h2></div>
-      <p>Six single-level homes, four with private gardens. Above them, two duplexes each span the second floor and roof level, with a terrace overlooking the valley.</p>
+      <h2>Choose your home</h2>
+      <p>Four of the six single-level homes have private gardens. The two duplexes each span the second floor and roof level, with a terrace overlooking the valley.</p>
     </div>
     <ul class="features" aria-label="In every residence">
       <li><svg class="icon" aria-hidden="true"><use href="#heat"/></svg><div>Underfloor heating<small>A dedicated boiler for each home</small></div></li>
@@ -120,7 +119,7 @@
           <button aria-pressed="false" data-filter="garden"><svg class="icon" aria-hidden="true"><use href="#leaf"/></svg>Private garden</button>
           <button aria-pressed="false" data-filter="duplex"><svg class="icon" aria-hidden="true"><use href="#terrace"/></svg>Duplexes</button>
         </div>
-        <p class="picker-help" id="pick-help">Select a home in column A or B to see its photos and details.</p>
+        <p class="picker-help" id="pick-help">Choose A or B on your floor to see photos and details.</p>
         <div id="stack" role="group" aria-label="Choose your residence" aria-describedby="pick-help">
           <div class="column-labels" aria-hidden="true"><span>Level</span><span>Residence A</span><span>Residence B</span></div>
         </div>
@@ -143,6 +142,7 @@
               <span id="unit-photo-count">1 of 11</span>
             </span>
           </button>
+          <span class="photo-state" role="status"></span>
           <button class="circle prev" aria-label="Previous residence photo"><svg class="icon back" aria-hidden="true"><use href="#arrow"/></svg></button>
           <button class="circle next" aria-label="Next residence photo"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
         </div>
@@ -158,6 +158,11 @@
             </dl>
             <p id="duplex-split" class="note" hidden></p>
           </div>
+          <div class="price">
+            <p><strong>$2,200 per m²</strong>Balconies included.<span id="garden-rate" hidden> Gardens priced separately.</span></p>
+            <a id="terms-link" href="#terms">Payment options <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+          <a id="quote" class="btn dark" href="https://wa.me/9613180181" target="_blank" rel="noopener" aria-label="Check availability and price on WhatsApp"><svg class="icon" aria-hidden="true"><use href="#wa"/></svg> Check availability &amp; price</a>
           <details class="specs">
             <summary>Residence &amp; building details</summary>
             <dl>
@@ -173,8 +178,6 @@
               <div><dt>Backup power</dt><dd>No on-site generator. A local generator subscription is available separately.</dd></div>
             </dl>
           </details>
-          <p class="note">$2,200 per m² including balconies. <span id="garden-rate" hidden>Gardens priced separately. </span><a id="terms-link" href="#terms">Payment options</a></p>
-          <a id="quote" class="btn dark" href="https://wa.me/9613180181" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#wa"/></svg> Check availability &amp; price</a>
           <a href="#filters" class="mobile change">Choose another floor <svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </article>
@@ -185,7 +188,7 @@
   <section id="plan" class="pad">
     <div class="wrap">
       <div class="heading">
-        <div><p class="eyebrow">First floor plans</p><h2>Step inside</h2></div>
+        <h2>First-floor plans</h2>
         <p>Both first-floor homes have three en-suite bedrooms, a living and dining area, a kitchen, a maid’s room and a guest WC.</p>
       </div>
       <div class="plans-heading">
@@ -195,7 +198,7 @@
         </div>
         <p id="orientation" aria-live="polite">South · 275 m² · 38 m² of balconies</p>
       </div>
-      <p class="plan-help" id="plan-help">Choose A or B, then tap a number on the plan to see that view. Use the arrows or swipe to browse photos.</p>
+      <p class="plan-help" id="plan-help">Choose A or B, then tap a number on the plan or pick a room from the list below the photo.</p>
       <div class="plans" id="tour">
         <div class="drawing" role="group" aria-label="Interactive first-floor plan" aria-describedby="plan-help">
           <img data-img="r-plan-a" alt="First floor plan of Residence A">
@@ -205,10 +208,14 @@
         <figure id="room">
           <div class="photo-rail">
             <button class="room-photo" aria-label="Enlarge room photo"><img data-img="r-living" alt="The living room"><span class="circle"><svg class="icon"><use href="#expand"/></svg></span></button>
+            <span class="photo-state" role="status"></span>
             <button class="circle prev" aria-label="Previous photo"><svg class="icon back" aria-hidden="true"><use href="#arrow"/></svg></button>
             <button class="circle next" aria-label="Next photo"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
           </div>
-          <figcaption aria-live="polite"><span id="room-no">1 of 11</span> <span id="room-name">Living room</span></figcaption>
+          <figcaption>
+            <span id="room-no" aria-live="polite">1 of 11</span>
+            <select id="room-choice" aria-label="Choose a room view"></select>
+          </figcaption>
         </figure>
       </div>
       <div class="plan-base"><p class="note">These plans show the first floor. Layouts vary by floor.</p>
@@ -219,23 +226,22 @@
   <section id="gallery" class="wrap pad">
     <span id="rfilm" class="anchor"></span><span id="rfeat" class="anchor"></span>
     <div class="heading">
-      <div><p class="eyebrow">Gallery</p><h2>From dusk to evening</h2></div>
+      <h2>Photo gallery</h2>
       <div class="options" role="group" aria-label="Exterior lighting">
         <button data-time="sun" aria-pressed="true">Sunset</button>
         <button data-time="night" aria-pressed="false">Night</button>
       </div>
     </div>
     <div class="mosaic">
-      <button data-album="outside"><img data-img="r-a-sun" alt="Limestone façade and walnut entrance"><span>Architecture</span></button>
-      <button data-album="A"><img data-img="ra-sunset" alt="A view of the sunset from the living room"><span>Residence A</span></button>
-      <button data-album="B"><img data-img="r-dining" alt="Dining table set by the window in Residence B"><span>Residence B</span></button>
+      <button data-album="outside"><img data-img="r-a-sun" alt="Limestone façade and walnut entrance"><span>Architecture<svg class="icon ne" aria-hidden="true"><use href="#arrow"/></svg></span></button>
+      <button data-album="A"><img data-img="ra-sunset" alt="A view of the sunset from the living room"><span>Residence A<svg class="icon ne" aria-hidden="true"><use href="#arrow"/></svg></span></button>
+      <button data-album="B"><img data-img="r-dining" alt="Dining table set by the window in Residence B"><span>Residence B<svg class="icon ne" aria-hidden="true"><use href="#arrow"/></svg></span></button>
     </div>
     <p class="note">All images and film are computer-generated. Interiors are indicative.</p>
   </section>
   <section id="loc">
     <img data-img="r-sea-sun" alt="The valley side of Pine Gate and the winding road through Broumana’s umbrella pines">
     <div>
-      <p class="eyebrow">The location</p>
       <h2>Above the coast,<br>in Broumana</h2>
       <p>From the gate, a quiet road winds through umbrella pines to the building. The balconies look across the valley, towards the sea.</p>
       <p class="address">Lot 2976 · Broumana, Metn, Lebanon</p>
@@ -243,7 +249,7 @@
     </div>
   </section>
   <section id="promise" class="wrap pad">
-    <div><p class="eyebrow">Buyer information</p><h2>Good to know</h2></div>
+    <h2>Buyer questions</h2>
     <div>
       <details open><summary>When can I move in?</summary><p>The structure is complete and work is underway on the interiors. We plan to finish Pine Gate by the end of 2027. You can collect the keys and move in once your home is complete and you’ve paid the full purchase price.</p></details>
       <details id="terms" open>
