@@ -169,15 +169,18 @@ all('dialog').forEach(dialog => {
   });
 });
 
-// Architects' schedule. Sellable m², balcony/terrace m², garden m², sold.
+// Each A/B pair represents two homes. The roof is the upper level of a duplex.
+// Sum the scheduled areas only. Outdoor areas are shown separately.
+const firstFloor = 'First floor';
 const floors = [
-  ['Roof',          [187,65,0,true],  [145,42,0]],
-  ['Second floor',  [275,31,0,true],  [226,35,0]],
-  ['First floor',   [275,38,0],  [220,29,0]],
-  ['Ground floor',  [306,38,94], [239,29,58]],
-  ['Garden level',  [291,35,57], [275,29,165]]
+  ['Duplex', {base:275, balcony:31, roof:187, terrace:65, sold:true},
+             {base:226, balcony:35, roof:145, terrace:42}],
+  [firstFloor,     {base:275, balcony:38},            {base:220, balcony:29}],
+  ['Ground floor', {base:306, balcony:38, garden:94}, {base:239, balcony:29, garden:58}],
+  ['Garden level', {base:291, balcony:35, garden:57}, {base:275, balcony:29, garden:165}]
 ];
 const units = [];
+const planUnit = letter => units.find(unit => unit.floor === firstFloor && unit.letter === letter);
 let selected;
 let unitView = 0;
 function showUnitView(index) {
@@ -192,47 +195,66 @@ function selectUnit(unit, userSelected) {
   if (!unit || unit.sold) return;
   const sameUnit = unit === selected;
   selected = unit;
-  const {button, floor, letter, size, balcony, garden, outdoor} = unit;
+  const {button, floor, letter, size, base, balcony, garden, roof, terrace} = unit;
+  const name = (roof ? 'Duplex ' : 'Residence ') + letter;
+  const levels = roof ? 'Second floor + roof' : floor;
   press('#stack button', button);
-  one('#compare-floor').textContent = floor;
+  one('#compare-floor').textContent = levels;
   all('[data-side]').forEach(side => {
     const other = units.find(u => u.floor === floor && u.letter === side.dataset.side);
     side.disabled = Boolean(other.sold);
-    side.textContent = 'Residence ' + other.letter + (other.sold ? ' · Sold' : '');
+    side.textContent = (roof ? 'Duplex ' : 'Residence ') + other.letter + (other.sold ? ' · Sold' : '');
     side.setAttribute('aria-pressed', other === unit);
     side.onclick = () => selectUnit(other, true);
   });
-  one('#unit-name').textContent = 'Residence ' + letter;
-  one('#floor-name').textContent = floor;
+  one('#unit-name').textContent = name;
+  one('#floor-name').textContent = levels;
+  one('#area-label').textContent = roof ? 'Both levels' : 'Sellable area';
   one('#size').textContent = area(size);
-  one('#outdoor').textContent = outdoor;
   one('#balcony').textContent = area(balcony);
-  one('#garden').textContent = area(garden);
+  one('#terrace-area').hidden = one('#duplex-split').hidden = !roof;
+  one('#terrace-size').textContent = roof ? area(terrace) : '';
+  one('#duplex-split').textContent = roof ? 'Second floor ' + area(base) + '  ·  Roof level ' + area(roof) : '';
+  one('#garden-area').hidden = one('#garden-rate').hidden = !garden;
+  one('#garden').textContent = garden ? area(garden) : '';
+  one('#bedrooms').hidden = Boolean(garden || roof);
+  one('#bedroom-info').textContent = roof ? 'Three bedrooms' : 'Three master bedrooms';
   if (!sameUnit) showUnitView(0);
-  const description = 'Residence ' + letter + ', ' + floor + ' (' + area(size) + ', ' +
-    area(balcony) + ' ' + outdoor.toLowerCase() + (garden ? ', ' + area(garden) + ' garden' : '') + ')';
+  const description = name + ', ' + levels + ' (' + area(size) + ', ' + area(balcony) + ' balcony' +
+    (terrace ? ', ' + area(terrace) + ' roof terrace' : '') + (garden ? ', ' + area(garden) + ' garden' : '') + ')';
   one('#quote').href = contact('Hello, I’m interested in ' + description +
-    ' at Pine Gate, Broumana. Please confirm availability and send the written price and floor plan.');
+    ' at Pine Gate, Broumana. Please confirm availability and send the written price and ' +
+    (roof ? 'plans for both levels.' : 'floor plan.'));
+  one('#ask-terms').href = contact('Hello, please send me the price and instalment schedule for ' +
+    description + ' at Pine Gate, Broumana.');
+  one('#terms-home').textContent = levels + ' · ' + name;
   all('[data-visit]').forEach(link => {
     link.href = contact('Hello, I’d like to arrange a visit to Pine Gate, Broumana.' +
       (userSelected ? ' I’m interested in ' + description + '.' : '') + ' When could we meet?');
   });
   if (userSelected) showPlan(letter);
 }
+one('#terms-link').onclick = () => { one('#terms').open = true; };
 floors.forEach(([floor, a, b]) => {
   const row = document.createElement('div');
   row.className = 'level';
   const name = document.createElement('span');
   name.textContent = floor;
+  if (a.roof) {
+    const levels = document.createElement('small');
+    levels.textContent = '2nd + roof';
+    name.append(levels);
+  }
   row.append(name);
-  [a,b].forEach(([size, balcony, garden, sold], index) => {
+  [a,b].forEach(({base, balcony, garden = 0, roof = 0, terrace = 0, sold = false}, index) => {
     const letter = index ? 'B' : 'A';
-    const outdoor = floor === 'Roof' ? 'Terrace' : 'Balcony';
-    const detail = sold ? 'Sold' : garden ? 'Garden ' + area(garden) : outdoor + ' ' + area(balcony);
+    const size = base + roof;
+    const detail = sold ? 'Sold' : terrace ? 'Terrace ' + area(terrace) : garden ? 'Garden ' + area(garden) : 'Balcony ' + area(balcony);
     const button = document.createElement('button');
-    const unit = {button,row,floor,letter,size,balcony,garden,outdoor,sold};
+    const unit = {button,row,floor,letter,size,base,balcony,garden,roof,terrace,sold};
     button.innerHTML = '<span>' + area(size) + '<small>' + detail + '</small></span>';
-    button.setAttribute('aria-label', floor + ', Residence ' + letter + ', ' + area(size) + ', ' + detail);
+    const title = roof ? 'Duplex ' + letter + ', second floor and roof' : floor + ', Residence ' + letter;
+    button.setAttribute('aria-label', title + ', ' + area(size) + ', ' + detail);
     button.setAttribute('aria-controls', 'unit');
     button.disabled = Boolean(sold);
     button.onclick = () => {
@@ -251,14 +273,12 @@ all('[data-filter]').forEach(button => {
   button.onclick = () => {
     const filter = button.dataset.filter;
     press('[data-filter]', button);
-    one('#paired-sale').hidden = filter === 'garden';
     units.forEach(unit => {
-      unit.row.hidden = filter === 'garden' ? !unit.garden : filter === 'roof' && unit.floor !== 'Roof';
+      unit.row.hidden = filter === 'garden' ? !unit.garden : filter === 'duplex' && !unit.roof;
     });
     if (selected.row.hidden) {
       selectUnit(units.find(unit => !unit.row.hidden && !unit.sold && unit.letter === selected.letter)
-        || units.find(unit => !unit.row.hidden && !unit.sold), false);
-      showPlan(selected.letter);
+        || units.find(unit => !unit.row.hidden && !unit.sold), true);
     }
   };
 });
@@ -317,7 +337,7 @@ function showPlan(letter) {
   home = letter;
   press('[data-home]', one('[data-home="' + home + '"]'));
   const plan = 'r-plan-' + home.toLowerCase();
-  const [size, balcony] = floors[2][home === 'A' ? 1 : 2];
+  const {size, balcony} = planUnit(home);
   one('#orientation').textContent = (home === 'A' ? 'South' : 'North') + ' · ' + area(size) + ' · ' + area(balcony) + ' of balconies';
   setImage('.drawing img', plan, 'First-floor plan of Residence ' + home);
   one('#enlarge').href = 'img/' + plan + '-1600.jpg';
@@ -339,13 +359,13 @@ function showPlan(letter) {
   });
   showRoom(0);
 }
-selectUnit(units[4], false);
+selectUnit(planUnit('A'), false);
 showPlan(selected.letter);
 all('[data-home]').forEach(button => button.onclick = () => {
   const letter = button.dataset.home;
   // Keep the first-floor selection in sync without changing a buyer's choice on another level.
-  if (selected.floor === floors[2][0]) {
-    selectUnit(units.find(unit => unit.floor === selected.floor && unit.letter === letter), true);
+  if (selected.floor === firstFloor) {
+    selectUnit(planUnit(letter), true);
   } else {
     showPlan(letter);
   }

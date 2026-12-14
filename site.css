@@ -97,6 +97,15 @@ h1{margin-left:-.035em;font-size:clamp(105px,10.3vw,196px);letter-spacing:-.044e
 .heading,.plans-heading,.plan-base,.unit-title,.viewer-nav,footer{display:flex;align-items:center;justify-content:space-between;gap:24px}
 .heading{margin-bottom:44px;align-items:flex-end}
 .heading>p{color:var(--muted);max-width:44ch;padding-bottom:8px;font-size:17px}
+#res .heading{margin-bottom:26px}
+.features{
+  list-style:none;display:grid;grid-template-columns:repeat(3,1fr);align-items:center;
+  border-block:1px solid var(--hair);padding:24px 0;margin-bottom:36px;color:var(--forest)
+}
+.features li{display:flex;align-items:center;justify-content:center;gap:clamp(12px,1.35vw,24px);padding-inline:12px;font:300 clamp(22px,1.9vw,30px)/1.1 var(--serif);letter-spacing:-.025em}
+.features li+li{border-left:1px solid var(--hair)}
+.features .icon{height:42px;width:42px;color:var(--brass);stroke-width:1.5}
+.features small{display:block;font:13px/1.35 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:0;margin-top:5px;color:var(--muted)}
 .finder,.plans,#promise{display:grid;grid-template-columns:1fr 1fr;gap:var(--gutter)}
 .finder>*{min-width:0}
 .options{display:flex;gap:8px}
@@ -155,6 +164,16 @@ h1{margin-left:-.035em;font-size:clamp(105px,10.3vw,196px);letter-spacing:-.044e
 .areas{display:flex;justify-content:space-between;gap:8px;padding-top:20px;margin-top:16px;border-top:1px solid var(--hair)}
 .areas dt{letter-spacing:.07em}
 .areas dd{font-size:clamp(25px,2vw,38px);margin-top:9px}
+.unit-copy .specs{margin-top:18px;border-bottom:1px solid var(--hair)}
+.specs summary{min-height:48px;padding:6px 0;font-size:15px;color:var(--forest)}
+.specs summary:after{color:var(--brass)}
+.specs dl{padding-bottom:12px}
+.specs dl div{display:grid;grid-template-columns:27% 1fr;gap:14px;padding:9px 0}
+.specs dl div+div{border-top:1px solid #e9e4da}
+.specs dt,.specs dd{font:14px/1.45 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:0}
+.specs dt{color:var(--muted)}
+.unit-copy .note{margin-top:12px}
+#terms-link{text-decoration:underline;text-underline-offset:3px;color:var(--forest);white-space:nowrap}
 .unit-copy .btn{margin-top:20px;width:100%;gap:12px}
 .change{text-align:center;font-size:14px;line-height:44px;margin-top:10px}
 .change .icon{vertical-align:middle;margin-left:5px;width:17px}
@@ -206,6 +225,9 @@ summary:after{content:"+";font-size:22px;font-weight:300}
 details[open] summary:after{content:"−"}
 details p{padding:0 6% 24px 0;color:var(--muted)}
 details a{text-decoration:underline}
+#terms p{padding-bottom:14px}
+#terms-home{display:block;width:fit-content;color:var(--muted);font-size:14px;text-underline-offset:3px}
+#ask-terms{text-decoration:none;margin-bottom:22px;color:var(--forest)}
 #close{position:relative;isolation:isolate;text-align:center;background:var(--night);color:var(--paper);padding:clamp(80px,9vw,180px) var(--edge)}
 #close>img{z-index:-2}
 #close:before{background:#1917119e}
@@ -269,6 +291,9 @@ dialog::backdrop{background:#110e0ce8}
   nav a:after{display:none}
   .heading{display:block;margin-bottom:30px}
   .heading>p{max-width:55ch;padding:0;font-size:16px;margin-top:12px}
+  .features{padding-block:18px;margin-bottom:28px}
+  .features li{flex-direction:column;text-align:center;gap:8px}
+  .features small{display:none}
   .finder,.plans,#promise{grid-template-columns:1fr;gap:32px}
   .compare{padding:18px}
   .compare p{font-size:16px;margin-bottom:12px}
@@ -331,6 +356,11 @@ dialog::backdrop{background:#110e0ce8}
   h2{font-size:clamp(41px,10vw,58px)}
   h3{font-size:30px}
   .heading{margin-bottom:24px}
+  #res .heading{margin-bottom:18px}
+  .features{padding-block:16px;margin-bottom:22px}
+  .features li{padding-inline:4px;font:500 13px/1.35 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:0;text-wrap:balance}
+  .features .icon{width:32px;height:32px;stroke-width:1.7}
+  .features li div{max-width:13ch}
   #stack{gap:7px}
   .level,.column-labels{grid-template-columns:.78fr 1fr 1fr;gap:6px}
   .level>span,.column-labels{font-size:13px;line-height:1.3}
@@ -351,6 +381,10 @@ dialog::backdrop{background:#110e0ce8}
   .unit-copy{padding:21px 16px}
   .areas dd{font-size:24px}
   .areas dt{font-size:9px;letter-spacing:.03em}
+  .unit-copy .specs{margin-top:14px}
+  .specs summary{font-size:14px;padding-block:6px}
+  .specs dl div{grid-template-columns:28% 1fr;gap:10px}
+  .specs dt,.specs dd{font-size:13px}
   .unit-copy .btn{padding-inline:9px}
   .note{font-size:12px;margin-top:12px}
   .plans-heading{align-items:flex-start;flex-direction:column;gap:14px;margin-bottom:10px}
