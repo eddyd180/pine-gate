@@ -6,7 +6,15 @@ const pad = n => String(n).padStart(2, '0');
 const mobile = matchMedia('(max-width: 950px)');
 const contact = text => 'https://wa.me/9613180181?text=' + encodeURIComponent(text);
 const roll = (index, list) => (index + list.length) % list.length;
-const area = n => n ? n + ' m²' : 'None';
+const ar = document.documentElement.lang === 'ar';
+const t = (en, arabic) => ar ? arabic : en;
+const imagesRoot = ar ? '../img/' : 'img/';
+const area = n => n ? n + t(' m²',' م²') : t('None','لا يوجد');
+const language = one('.language');
+const alternate = language.getAttribute('href');
+const uiDirection = ar ? -1 : 1;
+const residence = t('Residence ', 'الشقة ');
+const duplex = t('Duplex ', 'دوبلكس ');
 
 function press(selector, active) {
   all(selector).forEach(button => button.setAttribute('aria-pressed', button === active));
@@ -59,8 +67,8 @@ updateNav();
 const constrained = navigator.connection?.saveData || /^(slow-2g|2g|3g)$/.test(navigator.connection?.effectiveType);
 function source(id, wide = false) {
   return wide && !constrained && innerWidth > 760
-    ? 'img/' + id + '-1600.jpg'
-    : 'img/compact/' + id + '.webp';
+    ? imagesRoot + id + '-1600.jpg'
+    : imagesRoot + 'compact/' + id + '.webp';
 }
 function load(image) {
   const rail = image.closest?.('.photo-rail');
@@ -70,7 +78,7 @@ function load(image) {
   const file = source(id, image.clientWidth > 848);
   if (image.getAttribute('src') === file) return;
   if (state) {
-    state.textContent = 'Loading photo…';
+    state.textContent = t('Loading photo…','جارٍ تحميل الصورة…');
     state.setAttribute('data-loading', '');
   }
   image.onload = () => {
@@ -87,7 +95,7 @@ function load(image) {
     if (state) {
       image.removeAttribute('src');
       state.removeAttribute('data-loading');
-      state.textContent = 'Photo unavailable. Try the next view.';
+      state.textContent = t('Photo unavailable. Try the next view.','تعذّر تحميل الصورة. جرّب الصورة التالية.');
     }
   };
   image.src = file;
@@ -118,7 +126,7 @@ function controls(root, step) {
     if (event.target?.tagName === 'SELECT') return;
     if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
       event.preventDefault();
-      step(event.key === 'ArrowRight' ? 1 : -1);
+      step(event.key === 'ArrowRight' ? uiDirection : -uiDirection);
     }
   });
   let start;
@@ -131,17 +139,17 @@ function controls(root, step) {
     const dx = event.changedTouches[0].clientX - start.clientX;
     const dy = event.changedTouches[0].clientY - start.clientY;
     start = null;
-    if (Math.abs(dx) > Math.max(50, Math.abs(dy) * 1.4)) step(dx < 0 ? 1 : -1);
+    if (Math.abs(dx) > Math.max(50, Math.abs(dy) * 1.4)) step(dx < 0 ? uiDirection : -uiDirection);
   }, {passive:true});
 }
 
 // Focal points keep the subject in frame on portrait screens.
 const views = [
-  ['r-c-sun','The architecture','outside'],
-  ['r-sea-sun','Among the pines','outside','60%'],
-  ['r-living','By the fire','A','27%'],
-  ['r-dining','Dining at sunset','B','38%'],
-  ['r-a-night','At dusk','outside','52%']
+  ['r-c-sun',t('The architecture','تصميم المبنى'),'outside'],
+  ['r-sea-sun',t('Among the pines','بين أشجار الصنوبر'),'outside','60%'],
+  ['r-living',t('By the fire','قرب المدفأة'),'A','27%'],
+  ['r-dining',t('Dining at sunset','غرفة الطعام عند الغروب'),'B','38%'],
+  ['r-a-night',t('At dusk','عند الغسق'),'outside','52%']
 ];
 let frame = 0, displayedFrame = 0;
 const scene = one('.scene');
@@ -163,13 +171,13 @@ controls(one('#hero'), direction => {
   if (!index) return reveal(firstFrame);
   const next = new Image();
   next.style.objectPosition = focus + ' center';
-  next.alt = label + ' at Pine Gate';
-  status.textContent = 'Loading view…';
+  next.alt = label + t(' at Pine Gate',' في باين غيت');
+  status.textContent = t('Loading view…','جارٍ تحميل المشهد…');
   next.onload = () => reveal(next);
   next.onerror = () => {
     if (index !== frame) return;
     if (next.getAttribute('src') !== source(id)) next.src = source(id);
-    else status.textContent = 'Unable to load this view. Try the next one.';
+    else status.textContent = t('Unable to load this view. Try the next one.','تعذّر تحميل المشهد. جرّب المشهد التالي.');
   };
   next.src = source(id, true);
 });
@@ -185,12 +193,12 @@ one('.film').onclick = event => {
   filmCaption.textContent = filmInfo;
   film.src = event.currentTarget.href;
   film.play().catch(() => {
-    if (cinema.open && film.paused && !film.error) filmCaption.textContent = 'Press play to start the film.';
+    if (cinema.open && film.paused && !film.error) filmCaption.textContent = t('Press play to start the film.','اضغط على زر التشغيل لبدء الفيلم.');
   });
 };
 film.onplaying = () => { filmCaption.textContent = filmInfo; };
 film.onerror = () => {
-  if (cinema.open) filmCaption.textContent = 'Film unavailable. Close this window to explore the photos.';
+  if (cinema.open) filmCaption.textContent = t('Film unavailable. Close this window to explore the photos.','تعذّر عرض الفيلم. أغلق النافذة لتصفّح الصور.');
 };
 cinema.onclose = () => {
   film.pause();
@@ -204,106 +212,117 @@ all('dialog').forEach(dialog => {
   });
 });
 
-// Each A/B pair represents two homes. The roof is the upper level of a duplex.
-// Sum the scheduled areas only. Outdoor areas are shown separately.
-const firstFloor = 'First floor';
-const floors = [
-  ['Duplex', {base:275, balcony:31, roof:187, terrace:65, sold:true},
-             {base:226, balcony:35, roof:145, terrace:42}],
-  [firstFloor,     {base:275, balcony:38},            {base:220, balcony:29}],
-  ['Ground floor', {base:306, balcony:38, garden:94}, {base:239, balcony:29, garden:58}],
-  ['Garden level', {base:291, balcony:35, garden:57}, {base:275, balcony:29, garden:165}]
-];
-const units = [];
+// The HTML schedule is the source for the comparison, price enquiries and plans.
+// The duplex totals already include the roof level. Outdoor areas are shown separately.
+const firstFloor = t('First floor','الطابق الأول');
+const units = all('#stack td').map(cell => {
+  const row = cell.parentElement;
+  const floor = row.querySelector('th span').textContent;
+  const letter = cell.cellIndex === 1 ? 'A' : 'B';
+  const listing = cell.querySelector('.listing');
+  const read = field => Number(listing.querySelector('.' + field)?.textContent || 0);
+  const size = read('total'), balcony = read('balcony'), garden = read('garden');
+  const roof = read('roof'), terrace = read('terrace'), base = read('base') || size;
+  const sold = Boolean(listing.querySelector('.sold'));
+  const button = document.createElement('button');
+  const title = roof ? duplex + letter + t(', second floor and roof', '، الطابق الثاني والسطح') : floor + t(', ', '، ') + residence + letter;
+  const measures = [title, area(size), sold && t('Sold','مباع'), garden && t('Garden ','حديقة ') + area(garden),
+    terrace && t('Terrace ','تراس ') + area(terrace), t('Balcony ','شرفة ') + area(balcony),
+    roof && t('Second floor ','الطابق الثاني ') + area(base), roof && t('Roof level ','السطح ') + area(roof)];
+  button.setAttribute('aria-label', measures.filter(Boolean).join(t(', ', '، ')));
+  button.setAttribute('aria-controls', 'unit');
+  button.disabled = sold;
+  button.append(listing);
+  cell.append(button);
+  const key = row.dataset.floor + '-' + letter.toLowerCase();
+  return {key, button, row, floor, letter, size, base, balcony, garden, roof, terrace, sold};
+});
 const planUnit = letter => units.find(unit => unit.floor === firstFloor && unit.letter === letter);
-let selected;
+let selected, hasChosen = false;
 let unitView = 0;
 function showUnitView(index) {
   const list = albums[selected.letter];
   unitView = roll(index, list);
   const [id, title, alt] = list[unitView];
-  setImage('.unit-photo img', id, 'Residence ' + selected.letter + ', ' + alt);
+  setImage('.unit-photo img', id, (selected.roof ? duplex : residence) + selected.letter + t(', ', '، ') + alt);
   one('#unit-photo-label').textContent = title;
-  one('#unit-photo-count').textContent = (unitView + 1) + ' of ' + list.length;
+  one('#unit-photo-count').textContent = (unitView + 1) + t(' of ',' من ') + list.length;
 }
 function selectUnit(unit, userSelected) {
   if (!unit || unit.sold) return;
   const sameUnit = unit === selected;
   selected = unit;
+  hasChosen = userSelected;
   const {button, floor, letter, size, base, balcony, garden, roof, terrace} = unit;
-  const name = (roof ? 'Duplex ' : 'Residence ') + letter;
-  const levels = roof ? 'Second floor + roof' : floor;
+  const name = (roof ? duplex : residence) + letter;
+  const levels = roof ? t('Second floor + roof','الطابق الثاني والسطح') : floor;
   press('#stack button', button);
   one('#compare-floor').textContent = levels;
   all('[data-side]').forEach(side => {
     const other = units.find(u => u.floor === floor && u.letter === side.dataset.side);
     side.disabled = Boolean(other.sold);
-    side.textContent = (roof ? 'Duplex ' : 'Residence ') + other.letter + (other.sold ? ' · Sold' : '');
+    side.textContent = (roof ? duplex : residence) + other.letter + (other.sold ? t(' · Sold',' · مباع') : '');
     side.setAttribute('aria-pressed', other === unit);
     side.onclick = () => selectUnit(other, true);
   });
   one('#unit-name').textContent = name;
   one('#floor-name').textContent = levels;
-  one('#area-label').textContent = roof ? 'Both levels' : 'Sellable area';
+  one('#area-label').textContent = roof ? t('Both levels','مساحة الطابقين') : t('Sellable area','مساحة البيع');
   one('#size').textContent = area(size);
   one('#balcony').textContent = area(balcony);
   one('#terrace-area').hidden = one('#duplex-split').hidden = !roof;
   one('#terrace-size').textContent = roof ? area(terrace) : '';
-  one('#duplex-split').textContent = roof ? 'Second floor ' + area(base) + '  ·  Roof level ' + area(roof) : '';
+  one('#duplex-split').textContent = roof ? t('Second floor ','الطابق الثاني ') + area(base) + t('  ·  Roof level ','  ·  السطح ') + area(roof) : '';
   one('#garden-area').hidden = one('#garden-rate').hidden = !garden;
   one('#garden').textContent = garden ? area(garden) : '';
   one('#bedrooms').hidden = Boolean(garden || roof);
-  one('#bedroom-info').textContent = roof ? 'Three bedrooms' : 'Three master bedrooms';
+  one('#bedroom-info').textContent = roof ? t('Three bedrooms','ثلاث غرف نوم') : t('Three master bedrooms','ثلاث غرف نوم، لكلّ منها حمّام خاص');
   if (!sameUnit) showUnitView(0);
-  const description = name + ', ' + levels + ' (' + area(size) + ', ' + area(balcony) + ' balcony' +
+  const description = ar
+    ? name + '، ' + levels + ' (المساحة ' + area(size) + '، الشرفة ' + area(balcony) +
+      (terrace ? '، تراس السطح ' + area(terrace) : '') + (garden ? '، الحديقة ' + area(garden) : '') + ')'
+    : name + ', ' + levels + ' (' + area(size) + ', ' + area(balcony) + ' balcony' +
     (terrace ? ', ' + area(terrace) + ' roof terrace' : '') + (garden ? ', ' + area(garden) + ' garden' : '') + ')';
-  one('#quote').href = contact('Hello, I’m interested in ' + description +
+  one('#quote').href = contact(ar
+    ? 'مرحباً، أودّ الاستفسار عن ' + description + ' في باين غيت برمانا. هل ما زالت متاحة؟ أرجو إرسال السعر خطّياً و' +
+      (roof ? 'مخطّطَي الطابقين.' : 'مخطّط الشقّة.')
+    : 'Hello, I’m interested in ' + description +
     ' at Pine Gate, Broumana. Please confirm availability and send the written price and ' +
     (roof ? 'plans for both levels.' : 'floor plan.'));
-  one('#ask-terms').href = contact('Hello, please send me the price and instalment schedule for ' +
+  one('#ask-terms').href = contact(ar
+    ? 'مرحباً، أرجو إرسال السعر وجدول الدفعات الخاص بـ' + description + ' في باين غيت برمانا.'
+    : 'Hello, please send me the price and instalment schedule for ' +
     description + ' at Pine Gate, Broumana.');
+  one('#quote').dataset.homeKey = one('#ask-terms').dataset.homeKey = unit.key;
   one('#terms-home').textContent = levels + ' · ' + name;
   all('[data-visit]').forEach(link => {
-    link.href = contact('Hello, I’d like to arrange a visit to Pine Gate, Broumana.' +
+    link.dataset.homeKey = userSelected ? unit.key : '';
+    link.href = contact(ar
+      ? 'مرحباً، أودّ حجز زيارة إلى باين غيت في برمانا.' +
+        (userSelected ? ' يهمّني الاطّلاع على ' + description + '.' : '') + ' ما المواعيد المتاحة؟'
+      : 'Hello, I’d like to arrange a visit to Pine Gate, Broumana.' +
       (userSelected ? ' I’m interested in ' + description + '.' : '') + ' When could we meet?');
   });
   if (userSelected) showPlan(letter);
 }
 one('#terms-link').onclick = () => { one('#terms').open = true; };
-floors.forEach(([floor, a, b]) => {
-  const row = document.createElement('div');
-  row.className = 'level';
-  const name = document.createElement('span');
-  name.textContent = floor;
-  if (a.roof) {
-    const levels = document.createElement('small');
-    levels.textContent = '2nd + roof';
-    name.append(levels);
-  }
-  row.append(name);
-  [a,b].forEach(({base, balcony, garden = 0, roof = 0, terrace = 0, sold = false}, index) => {
-    const letter = index ? 'B' : 'A';
-    const size = base + roof;
-    const detail = sold ? 'Sold' : terrace ? 'Terrace ' + area(terrace) : garden ? 'Garden ' + area(garden) : 'Balcony ' + area(balcony);
-    const button = document.createElement('button');
-    const unit = {button,row,floor,letter,size,base,balcony,garden,roof,terrace,sold};
-    button.innerHTML = '<span>' + area(size) + '<small>' + detail + '</small></span>';
-    const title = roof ? 'Duplex ' + letter + ', second floor and roof' : floor + ', Residence ' + letter;
-    button.setAttribute('aria-label', title + ', ' + area(size) + ', ' + detail);
-    button.setAttribute('aria-controls', 'unit');
-    button.disabled = Boolean(sold);
-    button.onclick = () => {
-      selectUnit(unit, true);
-      if (mobile.matches) {
-        one('#unit').focus({preventScroll:true});
-        one('#unit').scrollIntoView({block:'start'});
-      }
-    };
-    row.append(button);
-    units.push(unit);
-  });
-  one('#stack').append(row);
+units.forEach(unit => {
+  unit.button.onclick = () => {
+    if (unit.sold) return;
+    selectUnit(unit, true);
+    if (mobile.matches) {
+      one('#unit').focus({preventScroll:true});
+      one('#unit').scrollIntoView({block:'start'});
+    }
+  };
 });
+const moreAreas = one('#more-areas');
+moreAreas.onclick = () => {
+  const expanded = moreAreas.getAttribute('aria-expanded') !== 'true';
+  moreAreas.setAttribute('aria-expanded', expanded);
+  moreAreas.textContent = expanded ? t('Show less','عرض أقل') : t('Show all areas','كل المساحات');
+  one('#stack').classList.toggle('expanded', expanded);
+};
 all('[data-filter]').forEach(button => {
   button.onclick = () => {
     const filter = button.dataset.filter;
@@ -321,40 +340,40 @@ all('[data-filter]').forEach(button => {
 // Images and interactive room positions on the first-floor drawings.
 const albums = {
   A: [
-    ["r-living", "Living room", "the living room on travertine, the fire and the balcony", 36, 30],
-    ["r-sofa", "Living and dining", "cream sofas under an abstract canvas, the sea beyond the balcony", 48, 42],
-    ["ra-fire", "The fireplace", "the long fire in the marble wall", 50, 61],
-    ["ra-sunset", "Toward the sunset", "the living room facing the valley at sunset", 42, 73],
-    ["r-kitchen", "Kitchen", "the stone island between walnut and greige fronts", 19, 56],
-    ["ra-kitchen2", "Kitchen, toward the valley", "the working aisle of the kitchen toward the valley", 21, 70],
-    ["r-tv", "TV room", "walnut shelves, a canvas and a corner window onto the pines", 45, 13],
-    ["r-bedroom", "Master bedroom", "the walnut bed and the glass door onto the sunset", 68, 76],
-    ["ra-master2", "Master bedroom, from the bed", "the view from the bed", 68, 60],
-    ["r-bath", "Master bathroom", "a walk-in shower in light grey marble", 83, 51],
-    ["r-bath-vanity", "Vanity", "a floating walnut vanity under a round lit mirror", 79, 68],
+    ["r-living", t("Living room", "غرفة الجلوس"), t("the living room on travertine, the fire and the balcony", "غرفة الجلوس بأرضية من الترافرتين ومدفأة وشرفة"), 36, 30],
+    ["r-sofa", t("Living and dining", "الجلوس والطعام"), t("cream sofas under an abstract canvas, the sea beyond the balcony", "أرائك بلون العاج ولوحة تجريدية وإطلالة على البحر"), 48, 42],
+    ["ra-fire", t("The fireplace", "المدفأة"), t("the long fire in the marble wall", "مدفأة طولية في الجدار الرخامي"), 50, 61],
+    ["ra-sunset", t("Toward the sunset", "إطلالة الغروب"), t("the living room facing the valley at sunset", "غرفة الجلوس المطلّة على الوادي عند الغروب"), 42, 73],
+    ["r-kitchen", t("Kitchen", "المطبخ"), t("the stone island between walnut and greige fronts", "جزيرة حجرية بين خزائن من خشب الجوز وأخرى بلون رملي"), 19, 56],
+    ["ra-kitchen2", t("Kitchen, toward the valley", "المطبخ باتجاه الوادي"), t("the working aisle of the kitchen toward the valley", "مساحة العمل في المطبخ باتجاه الوادي"), 21, 70],
+    ["r-tv", t("TV room", "غرفة التلفزيون"), t("walnut shelves, a canvas and a corner window onto the pines", "رفوف من خشب الجوز ونافذة زاوية تطلّ على الصنوبر"), 45, 13],
+    ["r-bedroom", t("Master bedroom", "غرفة النوم الرئيسية"), t("the walnut bed and the glass door onto the sunset", "سرير من خشب الجوز وباب زجاجي يطلّ على الغروب"), 68, 76],
+    ["ra-master2", t("Master bedroom, from the bed", "الإطلالة من السرير"), t("the view from the bed", "المنظر من سرير غرفة النوم الرئيسية"), 68, 60],
+    ["r-bath", t("Master bathroom", "الحمّام الرئيسي"), t("a walk-in shower in light grey marble", "دشّ مفتوح برخام رمادي فاتح"), 83, 51],
+    ["r-bath-vanity", t("Vanity", "المغسلة"), t("a floating walnut vanity under a round lit mirror", "مغسلة معلّقة من خشب الجوز ومرآة دائرية مضاءة"), 79, 68],
   ],
   B: [
-    ["rb-arrive", "Arriving", "the living room as you come in", 52, 62],
-    ["r-dining", "Dining", "the dining table, the pines and the sea at sunset", 46, 74],
-    ["r-fire", "The fireplace", "a long fire in a veined marble wall", 35, 72],
-    ["rb-kitchen", "Kitchen", "the kitchen", 56, 76],
-    ["r-bed2", "Bedroom 1", "linen curtains and white wardrobes with brass lines", 36, 48],
-    ["rb-bed2", "Bedroom 2", "the second bedroom", 36, 33],
-    ["rb-bed3", "Bedroom 3", "the third bedroom", 38, 19],
+    ["rb-arrive", t("Arriving", "مدخل الشقّة"), t("the living room as you come in", "غرفة الجلوس كما تبدو من المدخل"), 52, 62],
+    ["r-dining", t("Dining", "غرفة الطعام"), t("the dining table, the pines and the sea at sunset", "طاولة الطعام وأشجار الصنوبر والبحر عند الغروب"), 46, 74],
+    ["r-fire", t("The fireplace", "المدفأة"), t("a long fire in a veined marble wall", "مدفأة طولية في جدار من الرخام المعَرّق"), 35, 72],
+    ["rb-kitchen", t("Kitchen", "المطبخ"), t("the kitchen", "خزائن المطبخ ومساحة العمل"), 56, 76],
+    ["r-bed2", t("Bedroom 1", "غرفة النوم الأولى"), t("linen curtains and white wardrobes with brass lines", "ستائر كتّانية وخزائن بيضاء بتفاصيل نحاسية"), 36, 48],
+    ["rb-bed2", t("Bedroom 2", "غرفة النوم الثانية"), t("the second bedroom", "غرفة النوم الثانية"), 36, 33],
+    ["rb-bed3", t("Bedroom 3", "غرفة النوم الثالثة"), t("the third bedroom", "غرفة النوم الثالثة"), 38, 19],
   ],
   outside: [
-    ['r-c-sun','The approach','Limestone balconies and pines at sunset'],
-    ['r-a-sun','The entrance','Walnut entrance from the road'],
-    ['r-b-sun','The façade','Glass balconies in the last light'],
-    ['r-road-sun','The road','Pine trees along the approach'],
-    ['r-sea-sun','The valley','Sea-facing balconies above the valley'],
-    ['film-poster','The gate','A brass pine motif on the walnut gate'],
-    ['r-lobby-door','The lobby','Walnut door and a floating bench'],
-    ['r-lobby-lift','The stair','Lit stone stair and black-framed lift'],
-    ['r-c-night','The approach at dusk','Umbrella pines at dusk'],
-    ['r-a-night','The entrance at dusk','Warm light in the entrance tower'],
-    ['r-b-night','The façade at dusk','Lights along the road'],
-    ['r-e-night','Nightfall','Residences with the coast below']
+    ["r-c-sun", t("The approach", "الطريق إلى المبنى"), t("Limestone balconies and pines at sunset", "الشرفات الحجرية وأشجار الصنوبر عند الغروب")],
+    ["r-a-sun", t("The entrance", "المدخل"), t("Walnut entrance from the road", "المدخل من خشب الجوز كما يبدو من الطريق")],
+    ["r-b-sun", t("The façade", "الواجهة"), t("Glass balconies in the last light", "شرفات زجاجية في ضوء الغروب")],
+    ["r-road-sun", t("The road", "الطريق"), t("Pine trees along the approach", "أشجار الصنوبر على طول الطريق إلى المبنى")],
+    ["r-sea-sun", t("The valley", "الوادي"), t("Sea-facing balconies above the valley", "شرفات فوق الوادي تطلّ على البحر")],
+    ["film-poster", t("The gate", "البوّابة"), t("A brass pine motif on the walnut gate", "زخرفة نحاسية على شكل صنوبرة على بوّابة خشب الجوز")],
+    ["r-lobby-door", t("The lobby", "الردهة"), t("Walnut door and a floating bench", "باب من خشب الجوز ومقعد معلّق في الردهة")],
+    ["r-lobby-lift", t("The stair", "الدرج"), t("Lit stone stair and black-framed lift", "درج حجري مضاء ومصعد بإطار أسود")],
+    ["r-c-night", t("The approach at dusk", "عند الغسق"), t("Umbrella pines at dusk", "أشجار الصنوبر عند الغسق")],
+    ["r-a-night", t("The entrance at dusk", "المدخل مساءً"), t("Warm light in the entrance tower", "إضاءة دافئة عند المدخل")],
+    ["r-b-night", t("The façade at dusk", "الواجهة مساءً"), t("Lights along the road", "أضواء على امتداد الطريق")],
+    ["r-e-night", t("Nightfall", "حلول الليل"), t("Residences with the coast below", "الشقق المطلّة على الساحل ليلاً")],
   ]
 };
 const roomChoice = one('#room-choice');
@@ -363,10 +382,10 @@ function showRoom(index) {
   const list = albums[home];
   room = roll(index, list);
   const [id, title, alt] = list[room];
-  setImage('.room-photo img', id, 'Residence ' + home + ', ' + alt);
+  setImage('.room-photo img', id, residence + home + t(', ', '، ') + alt);
   roomChoice.value = String(room);
-  one('#room-no').textContent = (room + 1) + ' of ' + list.length;
-  one('.room-photo').setAttribute('aria-label', 'Enlarge room photo, ' + title);
+  one('#room-no').textContent = (room + 1) + t(' of ',' من ') + list.length;
+  one('.room-photo').setAttribute('aria-label', t('Enlarge room photo, ','تكبير صورة ') + title);
   press('#points button', one('#points').children[room]);
 }
 function showPlan(letter) {
@@ -375,10 +394,13 @@ function showPlan(letter) {
   press('[data-home]', one('[data-home="' + home + '"]'));
   const plan = 'r-plan-' + home.toLowerCase();
   const {size, balcony} = planUnit(home);
-  one('#orientation').textContent = (home === 'A' ? 'South' : 'North') + ' · ' + area(size) + ' · ' + area(balcony) + ' of balconies';
-  setImage('.drawing img', plan, 'First-floor plan of Residence ' + home);
-  one('#enlarge').href = 'img/' + plan + '-1600.jpg';
-  one('#ask-plan').href = contact('Hello, please send me the first-floor plan for Residence ' + home + ' (' + area(size) + ') at Pine Gate, Broumana.');
+  one('#orientation').textContent = (home === 'A' ? t('South','جنوب') : t('North','شمال')) + ' · ' + area(size) + ' · ' + area(balcony) + t(' of balconies',' شرفات');
+  setImage('.drawing img', plan, t('First-floor plan of Residence ','مخطّط الطابق الأول للشقة ') + home);
+  one('#enlarge').href = imagesRoot + plan + '-1600.jpg';
+  one('#ask-plan').dataset.homeKey = planUnit(home).key;
+  one('#ask-plan').href = contact(ar
+    ? 'مرحباً، أرجو إرسال مخطّط الشقة ' + home + ' في الطابق الأول (' + area(size) + ') في باين غيت برمانا.'
+    : 'Hello, please send me the first-floor plan for Residence ' + home + ' (' + area(size) + ') at Pine Gate, Broumana.');
   one('#points').replaceChildren();
   roomChoice.replaceChildren();
   albums[home].forEach(([, title,, x, y], index) => {
@@ -402,8 +424,20 @@ function showPlan(letter) {
   showRoom(0);
 }
 roomChoice.onchange = () => showRoom(Number(roomChoice.value));
-selectUnit(planUnit('A'), false);
+// Deep links from the garden and duplex guides can only select a real, unsold home.
+const params = new URLSearchParams(window.location?.search || '');
+const requested = units.find(unit => !unit.sold && unit.key === params.get('home'));
+selectUnit(requested || planUnit('A'), Boolean(requested));
 showPlan(selected.letter);
+if (params.get('plan') === 'B' || params.get('plan') === 'A') showPlan(params.get('plan'));
+language.addEventListener('click', () => {
+  const here = sections[active]?.id;
+  const section = here === 'res' && one('#unit').getBoundingClientRect().top < innerHeight / 2 ? 'unit' : here;
+  const choice = new URLSearchParams();
+  if (hasChosen) choice.set('home', selected.key);
+  if (home !== selected.letter) choice.set('plan', home);
+  language.href = alternate + (choice.size ? '?' + choice : '') + (section && section !== 'hero' ? '#' + section : '');
+});
 all('[data-home]').forEach(button => button.onclick = () => {
   const letter = button.dataset.home;
   // Keep the first-floor selection in sync without changing a buyer's choice on another level.
@@ -427,7 +461,7 @@ function showPhoto(album, index) {
   current = roll(index, list);
   const [id, title, alt] = list[current];
   press('[data-group]', one('[data-group="' + group + '"]'));
-  photoState.textContent = 'Loading photo…';
+  photoState.textContent = t('Loading photo…','جارٍ تحميل الصورة…');
   photo.style.opacity = '0';
   photo.onload = () => {
     photo.style.opacity = '1';
@@ -435,7 +469,7 @@ function showPhoto(album, index) {
   };
   photo.onerror = () => {
     if (photo.getAttribute('src') !== source(id)) photo.src = source(id);
-    else photoState.textContent = 'Photo unavailable. Try the next view.';
+    else photoState.textContent = t('Photo unavailable. Try the next view.','تعذّر تحميل الصورة. جرّب الصورة التالية.');
   };
   photo.alt = alt;
   photo.src = source(id, true);
@@ -457,7 +491,7 @@ all('[data-time]').forEach(button => {
   button.onclick = () => {
     press('[data-time]', button);
     const night = button.dataset.time === 'night';
-    setImage('.mosaic img', night ? 'r-a-night' : 'r-a-sun', 'The walnut entrance at ' + (night ? 'night' : 'sunset'));
+    setImage('.mosaic img', night ? 'r-a-night' : 'r-a-sun', ar ? 'مدخل خشب الجوز ' + (night ? 'ليلاً' : 'عند الغروب') : 'The walnut entrance at ' + (night ? 'night' : 'sunset'));
   };
 });
 all('[data-album]').forEach(button => {
@@ -467,3 +501,6 @@ all('[data-album]').forEach(button => {
     showPhoto(album, albums[album].findIndex(item => item[0] === id));
   };
 });
+
+// Reveal controls only after the page has finished wiring them up.
+document.documentElement.classList.add('interactive');

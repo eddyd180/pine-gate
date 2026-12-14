@@ -1,0 +1,42 @@
+.guide .navwrap{display:flex;gap:18px}
+.guide .language{margin-inline-start:auto}
+.guide main{padding-top:calc(var(--bar) + 24px);padding-bottom:clamp(40px,6vw,100px)}
+.guide .return{display:inline-flex;align-items:center;color:var(--forest);min-height:44px;margin-bottom:20px;font-size:15px}
+.guide-lead,.guide-facts{display:grid;grid-template-columns:1.1fr 1fr;gap:var(--gutter)}
+.guide-lead{align-items:center}
+.guide-lead img{aspect-ratio:16/10;height:auto}
+.guide-lead figcaption{font-size:13px;color:var(--muted);display:block;padding:8px 0;text-align:start;min-height:0}
+.guide h1{font-size:clamp(42px,4.8vw,76px);line-height:1.07;margin:0 0 22px}
+.guide h2{font-size:clamp(28px,2.7vw,43px);margin-bottom:16px}
+.guide:lang(ar) :is(h1,h2){line-height:1.4}
+.guide p{max-width:56ch;color:var(--muted)}
+.guide-facts{margin-top:clamp(26px,4vw,70px);border-top:1px solid var(--hair);padding-top:clamp(28px,4vw,60px)}
+.guide table{width:100%;border-collapse:collapse;font-size:15px}
+.guide :is(td,th){text-align:end;padding:10px 0;border-bottom:1px solid var(--hair);font-weight:400}
+.guide th:first-child{text-align:start}
+.guide td{white-space:nowrap;font-variant-numeric:tabular-nums}
+.guide thead{color:var(--muted);font-size:14px}
+.guide tbody a{display:inline-flex;gap:6px;align-items:center;text-decoration:underline;text-underline-offset:4px;min-height:44px;color:var(--forest)}
+.guide small{color:var(--brass);font-weight:600}
+.guide .btn{margin-top:24px}
+.guide footer{gap:12px 30px;flex-wrap:wrap}
+.guide footer a{min-height:44px}
+@media(max-width:950px){
+  .guide-lead,.guide-facts{grid-template-columns:1fr;gap:25px}
+  .guide h1{max-width:24ch}
+  .guide-lead figure{order:2}
+  .guide p{max-width:68ch}
+  .guide main{max-width:700px}
+}
+@media(max-width:560px){
+  .guide .navwrap{gap:10px}
+  .guide .return{margin-bottom:12px}
+  .guide main{padding-top:calc(var(--bar) + 12px)}
+  .guide h1{font-size:clamp(35px,9.8vw,46px);margin-bottom:14px}
+  .guide .btn{width:100%;padding-inline:8px;gap:10px}
+  .guide table{font-size:13px}
+  .guide thead{font-size:12px}
+  .guide th:first-child{width:33%}
+  .guide tbody a{gap:4px}
+  .guide small{display:block}
+}

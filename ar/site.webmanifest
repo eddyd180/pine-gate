@@ -1,0 +1,22 @@
+{
+  "name": "باين غيت · برمانا",
+  "short_name": "باين غيت",
+  "icons": [
+    {
+      "src": "../img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#241A14",
+  "background_color": "#241A14",
+  "display": "browser",
+  "start_url": "/ar/",
+  "lang": "ar",
+  "dir": "rtl"
+}
