@@ -16,6 +16,32 @@
   }
   function gtag() { window.dataLayer.push(arguments); }
 
+  // Accept named campaign labels only. Drop free-form URL fields and click IDs.
+  const landing = new URL(location.origin + location.pathname);
+  const input = new URLSearchParams(location.search);
+  const campaign = {};
+  for (const field of ['source', 'medium', 'campaign', 'content', 'term', 'id']) {
+    const name = 'utm_' + field;
+    const value = (input.get(name) || '').trim();
+    if (!/^[a-zA-Z0-9_\u0621-\u064a][a-zA-Z0-9._ \u0621-\u064a-]{0,79}$/.test(value)) continue;
+    if (/\d(?:[ .-]*\d){6,}/.test(value) && field !== 'id') continue;
+    landing.searchParams.set(name, value);
+    campaign['campaign_' + (field === 'campaign' ? 'name' : field)] = value;
+  }
+  // Keep the landing campaign across language or guide changes before a choice.
+  // After opt-in, Analytics handles attribution for the rest of that session.
+  if (landing.search) document.addEventListener('click', event => {
+    if (enabled || read() === 'no' || event.defaultPrevented) return;
+    const link = event.target.closest('a[href]');
+    if (!link || !link.href || link.getAttribute('href').startsWith('#')) return;
+    const dest = new URL(link.href, location.href);
+    if (dest.origin !== location.origin || !/^\/(ar\/)?((gardens|duplexes)\/)?$/.test(dest.pathname)) return;
+    for (const [key, value] of landing.searchParams) dest.searchParams.set(key, value);
+    const original = link.href;
+    link.href = dest.href;
+    setTimeout(() => { if (link.href === dest.href) link.href = original; }, 0);
+  });
+
   function measure(allow) {
     if (!live || enabled === allow) return;
     enabled = allow;
@@ -42,7 +68,7 @@
     const ref = document.referrer;
     gtag('config', id, {
       allow_google_signals: false, allow_ad_personalization_signals: false,
-      page_location: location.origin + location.pathname,
+      page_location: landing.href, ...campaign,
       page_referrer: /^https?:/.test(ref) ? new URL(ref).origin : '',
       site_language: language, cookie_expires: 15552000
     });

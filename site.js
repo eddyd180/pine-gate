@@ -146,7 +146,7 @@ function controls(root, step) {
 // Focal points keep the subject in frame on portrait screens.
 const views = [
   ['r-c-sun',t('The architecture','تصميم المبنى'),'outside'],
-  ['r-sea-sun',t('Among the pines','بين أشجار الصنوبر'),'outside','60%'],
+  ['r-community-sun',t('Among the pines','بين أشجار الصنوبر'),'outside','35%'],
   ['r-living',t('By the fire','قرب المدفأة'),'A','27%'],
   ['r-dining',t('Dining at sunset','غرفة الطعام عند الغروب'),'B','38%'],
   ['r-a-night',t('At dusk','عند الغسق'),'outside','52%']
