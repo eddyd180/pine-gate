@@ -366,9 +366,15 @@ dialog::backdrop{background:#110e0ce8}
   .viewer-base{justify-content:space-between;gap:8px;font-size:14px}
 }
 @media(max-width:374px){
-  .brand svg{width:28px}.brand span{font-size:16px}
-  .book{gap:6px;padding:0 9px;font-size:12px}
-  .gallery-link{font-size:13px;gap:6px}
+  .navwrap{gap:6px;padding-inline:13px}
+  .brand{gap:5px;white-space:nowrap}
+  .brand svg{width:25px}.brand span{font-size:15px}
+  .book{gap:6px;padding:0 9px;font-size:12px;white-space:nowrap}
+  .gallery-link{font-size:13px;gap:6px;white-space:nowrap}
+  .paging{gap:6px}
+  .count{gap:6px;margin-left:3px}
+  .line{width:7vw}
+  .facts dd{font-size:26px}
   #filters button,.viewer-nav .options button{font-size:11px}
   .level button{gap:4px}
   .level small{font-size:10px}
@@ -377,6 +383,12 @@ dialog::backdrop{background:#110e0ce8}
   .unit-copy{padding-inline:10px}
   .unit-copy .btn{font-size:13px;gap:7px}
   .mosaic span{font-size:20px;padding-inline:9px}
+}
+@media(max-width:345px){
+  .book .icon,.gallery-link .icon{display:none}
+  .switch button{font-size:12px;padding-inline:3px}
+  .facts dd{font-size:24px}
+  #points button{width:24px}
 }
 @media(max-height:560px) and (orientation:landscape){
   :root{--bar:64px}
