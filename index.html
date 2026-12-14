@@ -25,8 +25,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ApartmentComplex","@id":"https://pinegatebroumana.com/#residences","name":"Pine Gate · Broumana","url":"https://pinegatebroumana.com/","description":"Pine Gate, Broumana: ten residences among the pines with the sea below, two per floor, on lot 2976 in Broumana, Metn, Lebanon. From $2,200 per m², balconies included. Structure complete, handover 2027.","numberOfAccommodationUnits":10,"image":"https://pinegatebroumana.com/img/r-c-sun-1600.jpg","address":{"@type":"PostalAddress","addressLocality":"Broumana","addressRegion":"Mount Lebanon (Metn)","addressCountry":"LB"},"geo":{"@type":"GeoCoordinates","latitude":33.879,"longitude":35.619},"telephone":"+9613180181"},{"@type":"WebSite","@id":"https://pinegatebroumana.com/#site","url":"https://pinegatebroumana.com/","name":"Pine Gate · Broumana","inLanguage":"en"}]}</script>
 <link rel="preload" as="font" href="fonts/newsreader-light.woff" type="font/woff" crossorigin>
-<link rel="stylesheet" href="site.css">
-<script defer src="site.js"></script>
+<link rel="stylesheet" href="site.css?v=2">
+<script defer src="site.js?v=2"></script>
 </head>
 <body>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -110,7 +110,7 @@
         <div id="stack" role="group" aria-label="Choose your residence" aria-describedby="pick-help">
           <div class="column-labels" aria-hidden="true"><span>Floor</span><span>Residence A</span><span>Residence B</span></div>
         </div>
-        <p class="note">Areas follow the architects’ schedule. Confirm current availability with the developers.</p>
+        <p class="note"><span id="paired-sale">Second-floor A and roof A are sold together. </span>Areas follow the architects’ schedule. Confirm current availability with the developers.</p>
       </div>
       <article id="unit" tabindex="-1">
         <div class="mobile compare">
@@ -120,10 +120,18 @@
             <button data-side="B" aria-pressed="false">Residence B</button>
           </div>
         </div>
-        <button class="unit-photo" aria-label="Open interior gallery">
-          <img data-img="r-living" alt="Living room with a marble fireplace and balcony at sunset">
-          <span><svg class="icon" aria-hidden="true"><use href="#expand"/></svg> <span id="unit-photo-label">Residence A interiors</span></span>
-        </button>
+        <div id="unit-views" class="photo-rail" role="group" aria-label="Residence interiors">
+          <button class="unit-photo" aria-label="Enlarge residence photo" aria-haspopup="dialog" aria-controls="viewer">
+            <img data-img="r-living" alt="Living room with a marble fireplace and balcony at sunset">
+            <span aria-live="polite" aria-atomic="true">
+              <svg class="icon" aria-hidden="true"><use href="#expand"/></svg>
+              <span id="unit-photo-label">Living room</span>
+              <span id="unit-photo-count">1 of 11</span>
+            </span>
+          </button>
+          <button class="circle prev" aria-label="Previous residence photo"><svg class="icon back" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button class="circle next" aria-label="Next residence photo"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
         <div class="unit-copy">
           <div aria-live="polite" aria-atomic="true">
             <div class="unit-title"><h3 id="unit-name">Residence A</h3><span id="floor-name">First floor</span></div>
@@ -163,12 +171,12 @@
           <a id="enlarge" class="circle" href="img/r-plan-a-1600.jpg" target="_blank" rel="noopener" aria-label="Open larger floor plan"><svg class="icon"><use href="#expand"/></svg></a>
         </div>
         <figure id="room">
-          <button class="room-photo" aria-label="Enlarge room photo"><img data-img="r-living" alt="The living room"><span class="circle"><svg class="icon"><use href="#expand"/></svg></span></button>
-          <figcaption>
-            <button class="prev" aria-label="Previous photo"><svg class="icon back" aria-hidden="true"><use href="#arrow"/></svg><span>Previous</span></button>
-            <p aria-live="polite"><span id="room-no">01 / 11</span> <span id="room-name">Living room</span></p>
-            <button class="next" aria-label="Next photo"><span>Next</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
-          </figcaption>
+          <div class="photo-rail">
+            <button class="room-photo" aria-label="Enlarge room photo"><img data-img="r-living" alt="The living room"><span class="circle"><svg class="icon"><use href="#expand"/></svg></span></button>
+            <button class="circle prev" aria-label="Previous photo"><svg class="icon back" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button class="circle next" aria-label="Next photo"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+          <figcaption aria-live="polite"><span id="room-no">1 of 11</span> <span id="room-name">Living room</span></figcaption>
         </figure>
       </div>
       <div class="plan-base"><p class="note">These plans show the first floor. Layouts vary by floor.</p>

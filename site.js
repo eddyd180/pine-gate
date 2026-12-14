@@ -171,16 +171,26 @@ all('dialog').forEach(dialog => {
 
 // Architects' schedule. Sellable m², balcony/terrace m², garden m², sold.
 const floors = [
-  ['Roof',          [187,65,0],  [145,42,0,true]],
-  ['Second floor',  [275,31,0],  [226,35,0]],
+  ['Roof',          [187,65,0,true],  [145,42,0]],
+  ['Second floor',  [275,31,0,true],  [226,35,0]],
   ['First floor',   [275,38,0],  [220,29,0]],
   ['Ground floor',  [306,38,94], [239,29,58]],
   ['Garden level',  [291,35,57], [275,29,165]]
 ];
 const units = [];
 let selected;
+let unitView = 0;
+function showUnitView(index) {
+  const list = albums[selected.letter];
+  unitView = roll(index, list);
+  const [id, title, alt] = list[unitView];
+  setImage('.unit-photo img', id, 'Residence ' + selected.letter + ', ' + alt);
+  one('#unit-photo-label').textContent = title;
+  one('#unit-photo-count').textContent = (unitView + 1) + ' of ' + list.length;
+}
 function selectUnit(unit, userSelected) {
   if (!unit || unit.sold) return;
+  const sameUnit = unit === selected;
   selected = unit;
   const {button, floor, letter, size, balcony, garden, outdoor} = unit;
   press('#stack button', button);
@@ -198,9 +208,7 @@ function selectUnit(unit, userSelected) {
   one('#outdoor').textContent = outdoor;
   one('#balcony').textContent = area(balcony);
   one('#garden').textContent = area(garden);
-  const image = letter === 'A' ? 'r-living' : 'rb-arrive';
-  setImage('.unit-photo img', image, 'Living room in Residence ' + letter);
-  one('#unit-photo-label').textContent = 'Residence ' + letter + ' interiors';
+  if (!sameUnit) showUnitView(0);
   const description = 'Residence ' + letter + ', ' + floor + ' (' + area(size) + ', ' +
     area(balcony) + ' ' + outdoor.toLowerCase() + (garden ? ', ' + area(garden) + ' garden' : '') + ')';
   one('#quote').href = contact('Hello, I’m interested in ' + description +
@@ -243,6 +251,7 @@ all('[data-filter]').forEach(button => {
   button.onclick = () => {
     const filter = button.dataset.filter;
     press('[data-filter]', button);
+    one('#paired-sale').hidden = filter === 'garden';
     units.forEach(unit => {
       unit.row.hidden = filter === 'garden' ? !unit.garden : filter === 'roof' && unit.floor !== 'Roof';
     });
@@ -341,6 +350,7 @@ all('[data-home]').forEach(button => button.onclick = () => {
     showPlan(letter);
   }
 });
+controls(one('#unit-views'), direction => showUnitView(unitView + direction));
 controls(one('#room'), direction => showRoom(room + direction));
 
 // A single full-screen viewer shared by the plans, floor picker and gallery.
@@ -371,7 +381,7 @@ function showPhoto(album, index) {
 }
 controls(viewer, direction => showPhoto(group, current + direction));
 all('[data-group]').forEach(button => button.onclick = () => showPhoto(button.dataset.group, 0));
-one('.unit-photo').onclick = () => showPhoto(selected.letter, 0);
+one('.unit-photo').onclick = () => showPhoto(selected.letter, unitView);
 one('.room-photo').onclick = () => showPhoto(home, room);
 one('.gallery-link').onclick = event => {
   if (!viewer.showModal) return;
