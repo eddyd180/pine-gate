@@ -1,7 +1,7 @@
 .guide .navwrap{display:flex;gap:18px}
 .guide .language{margin-inline-start:auto}
 .guide main{padding-top:calc(var(--bar) + 24px);padding-bottom:clamp(40px,6vw,100px)}
-.guide .return{display:inline-flex;align-items:center;color:var(--forest);min-height:44px;margin-bottom:20px;font-size:15px}
+.guide .return{display:inline-flex;align-items:center;color:var(--walnut);min-height:44px;margin-bottom:20px;font-size:15px}
 .guide-lead,.guide-facts{display:grid;grid-template-columns:1.1fr 1fr;gap:var(--gutter)}
 .guide-lead{align-items:center}
 .guide-lead img{aspect-ratio:16/9;height:auto;object-fit:contain}
@@ -16,7 +16,7 @@
 .guide th:first-child{text-align:start}
 .guide td{white-space:nowrap;font-variant-numeric:tabular-nums}
 .guide thead{color:var(--muted);font-size:14px}
-.guide tbody a{display:inline-flex;gap:6px;align-items:center;text-decoration:underline;text-underline-offset:4px;min-height:44px;color:var(--forest)}
+.guide tbody a{display:inline-flex;gap:6px;align-items:center;text-decoration:underline;text-underline-offset:4px;min-height:44px;color:var(--walnut)}
 .guide small{color:var(--brass);font-weight:600}
 .guide .btn{margin-top:24px}
 .guide footer{gap:12px 30px;flex-wrap:wrap}
@@ -40,3 +40,4 @@
   .guide tbody a{gap:4px}
   .guide small{display:block}
 }
+@media(hover:hover){.guide .return:hover,.guide tbody a:hover{color:var(--oak-hover)}}
