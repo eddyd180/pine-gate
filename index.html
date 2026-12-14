@@ -118,6 +118,9 @@ h2{font-size:clamp(2.6rem,5.6vw,5rem);line-height:1.02}h2 i{font-style:italic;fo
 #hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 #hero .cgi{margin-top:22px}
 .h-l{opacity:0;animation:rise 1.2s var(--ease) forwards;animation-play-state:paused}
+#hero .tl span{display:inline-block;opacity:0;transform:translateY(.35em);filter:blur(6px);transition:opacity 1s var(--ease),transform 1.2s var(--ease),filter 1s var(--ease)}
+.ready #hero .tl span{opacity:1;transform:none;filter:none}
+#hero .sub.h-l{animation-delay:1.15s}#hero .cta.h-l{animation-delay:1.35s}
 .ready .h-l{animation-play-state:running}
 .h-l:nth-child(2){animation-delay:.12s}.h-l:nth-child(3){animation-delay:.24s}.h-l:nth-child(4){animation-delay:.36s}.h-l:nth-child(5){animation-delay:.48s}.h-l:nth-child(6){animation-delay:.6s}
 
@@ -361,22 +364,23 @@ dialog .x{position:absolute;right:12px;top:12px;z-index:3;width:44px;height:44px
 @media(max-width:900px){#villa .grid{grid-template-columns:1fr}#villa .view{position:relative;top:0}}
 
 /* features */
-.feat{background:var(--paper);padding:clamp(88px,12vw,170px) var(--pad)}
-.feat .grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,5vw,80px);margin-top:clamp(32px,5vw,64px);align-items:start}
-.feat .tabs{display:flex;flex-direction:column;border-top:1px solid var(--line)}
-.feat .tabs button{text-align:left;padding:18px 2px;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:clamp(1.3rem,2.2vw,1.9rem);line-height:1.15;color:var(--stone);white-space:nowrap;transition:color .4s,padding .6s var(--ease)}
-.feat .tabs button[aria-pressed=true]{color:var(--pine);padding-left:16px}
-.feat .pan{position:relative;aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;background:var(--pine);color:var(--paper)}
-.feat figure{position:absolute;inset:0;opacity:0;transition:opacity 1s var(--ease)}
-.feat figure.on{opacity:1}
-.feat figure img{transform:scale(1.08);transition:transform 2.4s var(--ease)}
-.feat figure.on img{transform:none}
-.feat figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(36,26,20,0) 40%,rgba(36,26,20,.85))}
-.feat figcaption{position:absolute;z-index:1;left:clamp(18px,3vw,32px);right:clamp(18px,3vw,32px);bottom:clamp(18px,3vw,30px)}
-.feat figcaption small{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--needle)}
-.feat figcaption h3{font-size:clamp(1.7rem,3.2vw,2.7rem);line-height:1.05;margin-top:8px}
-.feat figcaption p{margin-top:10px;max-width:44ch;color:rgba(247,241,231,.9)}
-@media(max-width:900px){.feat .grid{grid-template-columns:1fr}.feat .tabs{flex-direction:row;gap:8px;overflow-x:auto;border:0;padding-bottom:6px;scrollbar-width:none}.feat .tabs button{font-family:var(--sans);font-size:14px;border:1px solid var(--line);border-radius:2px;padding:0 18px;min-height:42px;flex:none}.feat .tabs button[aria-pressed=true]{background:var(--pine);color:var(--paper);border-color:var(--pine);padding-left:18px}.feat .pan{aspect-ratio:4/5}}
+.feat{position:relative;background:var(--pine);color:var(--paper)}
+.feat .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(16px,2.6vh,28px);padding-top:72px}
+.feat .hd{padding:0 var(--pad);display:flex;justify-content:space-between;align-items:end;gap:20px}
+.feat .hd .eye{color:var(--needle)}
+.feat .hd h2{font-size:clamp(1.9rem,4vw,3.4rem);line-height:1.05;margin-top:8px}
+.feat .ct{font-size:13px;letter-spacing:.18em;color:var(--needle);font-variant-numeric:tabular-nums;white-space:nowrap}
+.feat .track{display:flex;gap:clamp(14px,2vw,28px);padding:0 var(--pad);will-change:transform}
+.feat figure{flex:none;width:min(58vw,820px,calc((100svh - 330px) * 1.5));min-width:260px;margin:0}
+.feat figure>div{aspect-ratio:3/2;overflow:hidden;border-radius:var(--r)}
+.feat figure img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.12);will-change:transform}
+.feat figcaption{display:grid;gap:4px;padding-top:12px}
+.feat figcaption h3{font-family:var(--mark);font-weight:400;font-size:clamp(1rem,1.5vw,1.25rem);letter-spacing:.16em;text-transform:uppercase}
+.feat figcaption p{font-size:14px;color:var(--needle);max-width:60ch}
+.feat .prog{height:2px;margin:0 var(--pad);background:rgba(247,241,231,.16)}.feat .prog i{display:block;height:100%;background:var(--needle);transform-origin:0 50%;transform:scaleX(0)}
+.feat .note{padding:0 var(--pad);font-size:12px;color:rgba(247,241,231,.6)}
+@media(max-width:760px){.feat figure{width:82vw}.feat figure>div{aspect-ratio:4/5}.feat .hd{display:block}.feat .ct{display:block;margin-top:10px}}
+@media(prefers-reduced-motion:reduce){.feat .pin{position:relative;height:auto;padding:clamp(72px,10vw,140px) 0}.feat .track{overflow-x:auto;scroll-snap-type:x mandatory}.feat figure{scroll-snap-align:start}.feat figure img{transform:none}.feat .prog{display:none}}
 
 /* location */
 #loc{position:relative;overflow:hidden;background:var(--pine-deep);color:var(--paper);padding:clamp(100px,14vw,200px) var(--pad)}
@@ -414,6 +418,9 @@ dialog .x{position:absolute;right:12px;top:12px;z-index:3;width:44px;height:44px
 #close .pic{position:absolute;inset:-12% 0;will-change:transform}
 #close::after{content:"";position:absolute;inset:0;background:rgba(36,26,20,.58)}
 #close .in{position:relative;z-index:1;padding:var(--pad)}
+#close .fan{width:clamp(96px,13vw,150px);display:block;margin:0 auto 22px;fill:#C9A36A}
+#close .fan path{transform-origin:93px 150px;will-change:transform}
+@media(prefers-reduced-motion:reduce){#close .fan path{transform:none!important;opacity:1!important}}
 #close h2{font-size:clamp(2.3rem,6.6vw,5.2rem);line-height:1.02;max-width:14ch;margin-inline:auto}
 #close p{margin:18px auto 28px;max-width:44ch;color:rgba(247,241,231,.9)}
 footer{background:var(--pine-deep);color:var(--needle);padding:28px var(--pad);display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-between;font-size:12px}
@@ -457,7 +464,7 @@ footer{background:var(--pine-deep);color:var(--needle);padding:28px var(--pad);d
     <video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
     <div class="in cap on">
       <p class="eye h-l">Residences for sale in Broumana, Lebanon</p>
-      <h1 class="h-l">Pine Gate</h1>
+      <h1 class="tl" aria-label="Pine Gate">Pine Gate</h1>
       <p class="sub h-l">Ten residences among the pines, with the sea below. Selling now, handover 2027.</p>
       <div class="cta h-l"><button type="button" class="btn btn-paper" data-enq>Enquire now</button><a class="btn btn-ghost" href="#res">See the residences</a></div>
     </div>
@@ -570,30 +577,21 @@ footer{background:var(--pine-deep);color:var(--needle);padding:28px var(--pad);d
   <p class="lede" style="margin-top:22px;font-size:12px">Computer-generated images of the proposed interiors.</p>
 </section>
 
-<section id="rfeat" class="feat">
-  <p class="eye" data-r><span>Inside the residences</span><span>Room by room</span></p>
-  <h2 data-r>Everything, <i>in the residence.</i></h2>
-  <div class="grid">
-    <div class="tabs" data-r>
-      <button type="button" aria-pressed="true">The lobby</button>
-      <button type="button" aria-pressed="false">The living room</button>
-      <button type="button" aria-pressed="false">The fireplace</button>
-      <button type="button" aria-pressed="false">The TV room</button>
-      <button type="button" aria-pressed="false">The bedrooms</button>
-      <button type="button" aria-pressed="false">The bathroom</button>
-      <button type="button" aria-pressed="false">Evening</button>
+<section id="rfeat" class="feat" aria-label="Inside the residences, room by room">
+  <div class="pin">
+    <div class="hd"><div><p class="eye"><span>Inside the residences · Room by room</span></p><h2>Everything, <i>in the residence.</i></h2></div><span class="ct" aria-hidden="true">01 / 07</span></div>
+    <div class="track">
+      <figure><div><img srcset="img/r-lobby-lift-1600.jpg 1600w, img/r-lobby-lift-2560.jpg 2560w, img/r-lobby-lift.jpg 3840w" sizes="100vw" src="img/r-lobby-lift.jpg" alt="The lobby: lit stone stair, black-framed lift and a walnut wall" loading="lazy"></div><figcaption><h3>The lobby</h3><p>A lit stone stair, a black-framed lift and a walnut wall.</p></figcaption></figure>
+      <figure><div><img srcset="img/r-sofa-1600.jpg 1600w, img/r-sofa-2560.jpg 2560w, img/r-sofa.jpg 3840w" sizes="100vw" src="img/r-sofa.jpg" alt="Cream sofas on a travertine floor under an abstract canvas, the sea beyond the balcony" loading="lazy"></div><figcaption><h3>The living room</h3><p>Low cream sofas on pale travertine, an abstract canvas above them and the sea beyond the balcony.</p></figcaption></figure>
+      <figure><div><img srcset="img/r-fire-1600.jpg 1600w, img/r-fire-2560.jpg 2560w, img/r-fire.jpg 3840w" sizes="100vw" src="img/r-fire.jpg" alt="A long fire in a veined marble wall, the balcony at the left" loading="lazy"></div><figcaption><h3>The fireplace</h3><p>A long line of fire set in veined marble, the balcony to its left.</p></figcaption></figure>
+      <figure><div><img srcset="img/r-tv-1600.jpg 1600w, img/r-tv-2560.jpg 2560w, img/r-tv.jpg 3840w" sizes="100vw" src="img/r-tv.jpg" alt="The TV room, walnut shelves, an abstract canvas and a corner window onto pines" loading="lazy"></div><figcaption><h3>The TV room</h3><p>Walnut shelves, oak floors, an abstract canvas and a corner window onto the pines across the road.</p></figcaption></figure>
+      <figure><div><img srcset="img/r-bed2-1600.jpg 1600w, img/r-bed2-2560.jpg 2560w, img/r-bed2.jpg 3840w" sizes="100vw" src="img/r-bed2.jpg" alt="A bedroom with linen curtains and white wardrobes with brass lines" loading="lazy"></div><figcaption><h3>The bedrooms</h3><p>Oak floors, linen curtains and white wardrobes with brass lines.</p></figcaption></figure>
+      <figure><div><img srcset="img/r-bath-vanity-1600.jpg 1600w, img/r-bath-vanity-2560.jpg 2560w, img/r-bath-vanity.jpg 3840w" sizes="100vw" src="img/r-bath-vanity.jpg" alt="A floating walnut vanity with a stone basin and brass tap under a round lit mirror" loading="lazy"></div><figcaption><h3>The bathroom</h3><p>A floating walnut vanity and a stone basin under a round lit mirror, light grey marble behind the glass.</p></figcaption></figure>
+      <figure><div><img srcset="img/r-a-night-1600.jpg 1600w, img/r-a-night-2560.jpg 2560w, img/r-a-night.jpg 3840w" sizes="100vw" src="img/r-a-night.jpg" alt="The residences lit at dusk" loading="lazy"></div><figcaption><h3>Evening</h3><p>The residences lit at dusk, every balcony glowing.</p></figcaption></figure>
     </div>
-    <div class="pan" data-r style="--d:.1s">
-      <figure class="on"><img srcset="img/r-lobby-lift-1600.jpg 1600w, img/r-lobby-lift-2560.jpg 2560w, img/r-lobby-lift.jpg 3840w" sizes="100vw" src="img/r-lobby-lift.jpg" alt="The lobby: lit stone stair, black-framed lift and a walnut wall" loading="lazy"><figcaption><small>Arrive · Lift · Stair</small><h3>The lobby</h3><p>A lit stone stair, a black-framed lift and a walnut wall.</p></figcaption></figure>
-      <figure><img srcset="img/r-sofa-1600.jpg 1600w, img/r-sofa-2560.jpg 2560w, img/r-sofa.jpg 3840w" sizes="100vw" src="img/r-sofa.jpg" alt="Cream sofas on a travertine floor under an abstract canvas, the sea beyond the balcony" loading="lazy"><figcaption><small>Sit · Talk · Dine</small><h3>The living room</h3><p>Low cream sofas on pale travertine, an abstract canvas above them and the sea beyond the balcony.</p></figcaption></figure>
-      <figure><img srcset="img/r-fire-1600.jpg 1600w, img/r-fire-2560.jpg 2560w, img/r-fire.jpg 3840w" sizes="100vw" src="img/r-fire.jpg" alt="A long fire in a veined marble wall, the balcony at the left" loading="lazy"><figcaption><small>Fire · Stone · View</small><h3>The fireplace</h3><p>A long line of fire set in veined marble, the balcony to its left.</p></figcaption></figure>
-      <figure><img srcset="img/r-tv-1600.jpg 1600w, img/r-tv-2560.jpg 2560w, img/r-tv.jpg 3840w" sizes="100vw" src="img/r-tv.jpg" alt="The TV room, walnut shelves, an abstract canvas and a corner window onto pines" loading="lazy"><figcaption><small>Watch · Rest</small><h3>The TV room</h3><p>Walnut shelves, oak floors, an abstract canvas and a corner window onto the pines across the road.</p></figcaption></figure>
-      <figure><img srcset="img/r-bed2-1600.jpg 1600w, img/r-bed2-2560.jpg 2560w, img/r-bed2.jpg 3840w" sizes="100vw" src="img/r-bed2.jpg" alt="A bedroom with linen curtains and white wardrobes with brass lines" loading="lazy"><figcaption><small>Sleep · Wake</small><h3>The bedrooms</h3><p>Oak floors, linen curtains and white wardrobes with brass lines.</p></figcaption></figure>
-      <figure><img srcset="img/r-bath-vanity-1600.jpg 1600w, img/r-bath-vanity-2560.jpg 2560w, img/r-bath-vanity.jpg 3840w" sizes="100vw" src="img/r-bath-vanity.jpg" alt="A floating walnut vanity with a stone basin and brass tap under a round lit mirror" loading="lazy"><figcaption><small>Wash · Unwind</small><h3>The bathroom</h3><p>A floating walnut vanity and a stone basin under a round lit mirror, light grey marble behind the glass.</p></figcaption></figure>
-      <figure><img srcset="img/r-a-night-1600.jpg 1600w, img/r-a-night-2560.jpg 2560w, img/r-a-night.jpg 3840w" sizes="100vw" src="img/r-a-night.jpg" alt="The residences lit at dusk" loading="lazy"><figcaption><small>Dusk · Light</small><h3>Evening</h3><p>The residences lit at dusk, every balcony glowing.</p></figcaption></figure>
-    </div>
+    <div class="prog"><i></i></div>
+    <p class="note">Computer-generated images of the proposed interiors.</p>
   </div>
-  <p class="lede" style="margin-top:14px;font-size:12px">Computer-generated images of the proposed interiors.</p>
 </section>
 
 <section class="wide" style="padding-top:10px">
@@ -638,7 +636,7 @@ footer{background:var(--pine-deep);color:var(--needle);padding:28px var(--pad);d
 
 <section id="close">
   <div class="pic" data-par=".12"><img srcset="img/r-e-night-1600.jpg 1600w, img/r-e-night-2560.jpg 2560w, img/r-e-night.jpg 3840w" sizes="100vw" src="img/r-e-night.jpg" alt="" loading="lazy"></div>
-  <div class="in"><h2 data-r>Come up and <i>see it at sunset.</i></h2><p data-r style="--d:.1s">The pictures are a start. The pines and the view say the rest.</p><a class="btn btn-tile" data-r style="--d:.2s" data-wa="Hello, I would like to visit the residences at Pine Gate, Broumana." href="#">Book a visit on WhatsApp</a></div>
+  <div class="in"><svg class="fan" viewBox="0 0 200 200" aria-hidden="true"><path d="M85.0 156.4 Q50.0 140.4 5.3 126.4 Q48.2 145.3 85.0 156.4 Z"/><path d="M85.8 154.6 Q55.8 136.2 16.4 118.7 Q53.4 140.8 85.8 154.6 Z"/><path d="M88.2 151.2 Q58.8 120.6 19.0 87.5 Q55.3 124.4 88.2 151.2 Z"/><path d="M89.6 149.9 Q66.3 118.7 33.4 84.3 Q62.3 122.0 89.6 149.9 Z"/><path d="M93.1 147.5 Q76.2 105.8 50.3 57.3 Q71.5 108.0 93.1 147.5 Z"/><path d="M94.9 146.8 Q84.2 106.8 65.6 59.8 Q79.3 108.5 94.9 146.8 Z"/><path d="M99.1 146.0 Q98.9 100.1 93.0 44.2 Q93.7 100.4 99.1 146.0 Z"/><path d="M100.9 146.0 Q106.0 104.1 106.5 52.5 Q100.9 103.8 100.9 146.0 Z"/><path d="M105.1 146.8 Q121.9 105.0 137.0 52.1 Q117.0 103.4 105.1 146.8 Z"/><path d="M106.9 147.5 Q126.9 111.3 146.2 64.6 Q122.2 109.1 106.9 147.5 Z"/><path d="M110.4 149.9 Q139.9 119.4 171.6 78.4 Q136.0 116.0 110.4 149.9 Z"/><path d="M111.8 151.2 Q142.1 126.8 175.3 92.7 Q138.6 123.0 111.8 151.2 Z"/><path d="M114.2 154.6 Q149.4 139.3 189.8 115.4 Q147.0 134.7 114.2 154.6 Z"/><path d="M115.0 156.4 Q148.8 146.4 188.1 128.9 Q147.0 141.6 115.0 156.4 Z"/><path d="M95 156 Q100 168 105 156 L103 186 L97 186 Z"/></svg><h2 data-r>Come up and <i>see it at sunset.</i></h2><p data-r style="--d:.1s">The pictures are a start. The pines and the view say the rest.</p><a class="btn btn-tile" data-r style="--d:.2s" data-wa="Hello, I would like to visit the residences at Pine Gate, Broumana." href="#">Book a visit on WhatsApp</a></div>
 </section>
 </main>
 
@@ -679,6 +677,11 @@ $$('[data-r],[data-clip],#map').forEach(function(e){io.observe(e)});
 var say=$('#say');say.innerHTML=say.textContent.split(' ').map(function(w){return '<span>'+w+'</span>'}).join(' ');
 var words=$$('span',say);
 
+/* the name, letter by letter */
+var tl=$('#hero .tl');tl.innerHTML=tl.textContent.split('').map(function(c,i){return c===' '?' ':'<span aria-hidden="true" style="transition-delay:'+(.2+i*.09).toFixed(2)+'s">'+c+'</span>'}).join('');
+/* rooms sideways, the brass fan */
+var rf=$('#rfeat'),rtr=$('.track',rf),rim=$$('img',rtr),rct=$('.ct',rf),rpg=$('.prog i',rf),RN=rim.length,fan=$$('#close .fan path'),closeEl=$('#close');
+function rsize(){rf.style.height=reduce?'':(innerHeight+Math.max(0,rtr.scrollWidth-innerWidth))+'px'}rsize();addEventListener('resize',rsize);
 /* scroll work */
 var films=$$('.film').map(function(f){return {el:f,figs:$$('figure',f),caps:$$('.cap div',f),ticks:$$('.ticks b',f),cur:-1}}),pars=$$('[data-par]'),nav=$('#nav'),fab=$('#fab'),tick=false;
 var heroEl=$('#hero');
@@ -736,6 +739,8 @@ function frame(){
     F.figs.forEach(function(g,k){var o=k<i?1:k===i?(k===0?1:Math.min(1,t/.28)):0;g.style.opacity=o;g.style.transform='scale('+(1.12-(k===i?t:.0)*.1).toFixed(4)+')'});
     F.ticks.forEach(function(b,k){b.style.transform='scaleX('+(k<i?1:k===i?t:0)+')'});
     if(i!==F.cur){F.cur=i;F.caps.forEach(function(c,k){c.classList.toggle('on',k===i)})}});
+    var rr=rf.getBoundingClientRect();if(rr.bottom>0&&rr.top<vh){var q=Math.max(0,Math.min(1,-rr.top/Math.max(1,rr.height-vh)));rtr.style.transform='translate3d('+(-q*Math.max(0,rtr.scrollWidth-innerWidth)).toFixed(1)+'px,0,0)';rpg.style.transform='scaleX('+q.toFixed(4)+')';rct.textContent=('0'+(1+Math.round(q*(RN-1)))).slice(-2)+' / 0'+RN;rim.forEach(function(im){var b=im.parentNode.getBoundingClientRect(),c=(b.left+b.width/2)/innerWidth-.5;im.style.transform='scale('+(1+Math.min(.12,Math.abs(c)*.2)).toFixed(3)+')'})}
+    var cr=closeEl.getBoundingClientRect(),fq=Math.max(0,Math.min(1,(vh-cr.top)/(vh*.85)));fan.forEach(function(el,k){var e=Math.max(0,Math.min(1,fq*fan.length*1.15-k*.9));e=1-Math.pow(1-e,3);el.style.opacity=e;el.style.transform='rotate('+(-28*(1-e)).toFixed(2)+'deg) scale('+(.4+.6*e).toFixed(3)+')'});
   }
 }
 if(reduce)$$('.film .cap div').forEach(function(c){c.classList.add('on');c.style.position='static'});
@@ -750,7 +755,6 @@ $$('dialog').forEach(function(d){d.addEventListener('click',function(e){if(e.tar
 $$('[data-enq]').forEach(function(b){b.onclick=function(){$('#enq').showModal()}});
 
 /* features */
-$$('.feat').forEach(function(s){var tabs=$$('.tabs button',s),pans=$$('.pan figure',s);tabs.forEach(function(b,i){b.onclick=function(){tabs.forEach(function(x,k){x.setAttribute('aria-pressed',k===i)});pans.forEach(function(x,k){x.classList.toggle('on',k===i)})}})});
 /* interior sliders: Residence A and Residence B, each on its own */
 var SL={A:[['r-living','Living room','the living room on travertine, the fire and the balcony',36,30],['r-sofa','Living and dining','cream sofas under an abstract canvas, the sea beyond the balcony',48,42],['ra-fire','The fireplace','the long fire in the marble wall',50,61],['ra-sunset','Toward the sunset','the living room facing the valley at sunset',44,70],['r-kitchen','Kitchen','the stone island between walnut and greige fronts',19,56],['ra-kitchen2','Kitchen, toward the valley','the working aisle of the kitchen toward the valley',21,70],['r-tv','TV room','walnut shelves, a canvas and a corner window onto the pines',45,13],['r-bedroom','Master bedroom','the walnut bed and the glass door onto the sunset',72,70],['ra-master2','Master bedroom, from the bed','the view from the bed',68,60],['r-bath','Master bathroom','a walk-in shower in light grey marble',83,55],['r-bath-vanity','Vanity','a floating walnut vanity under a round lit mirror',79,61]],
 B:[['rb-arrive','Arriving','the living room as you come in',52,62],['r-dining','Dining','the dining table, the pines and the sea at sunset',47,71],['r-fire','The fireplace','a long fire in a veined marble wall',36,72],['rb-kitchen','Kitchen','the kitchen',56,76],['r-bed2','Bedroom 1','linen curtains and white wardrobes with brass lines',36,48],['rb-bed2','Bedroom 2','the second bedroom',36,33],['rb-bed3','Bedroom 3','the third bedroom',38,21]]};
