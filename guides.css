@@ -4,7 +4,7 @@
 .guide .return{display:inline-flex;align-items:center;color:var(--forest);min-height:44px;margin-bottom:20px;font-size:15px}
 .guide-lead,.guide-facts{display:grid;grid-template-columns:1.1fr 1fr;gap:var(--gutter)}
 .guide-lead{align-items:center}
-.guide-lead img{aspect-ratio:16/10;height:auto}
+.guide-lead img{aspect-ratio:16/9;height:auto;object-fit:contain}
 .guide-lead figcaption{font-size:13px;color:var(--muted);display:block;padding:8px 0;text-align:start;min-height:0}
 .guide h1{font-size:clamp(42px,4.8vw,76px);line-height:1.07;margin:0 0 22px}
 .guide h2{font-size:clamp(28px,2.7vw,43px);margin-bottom:16px}
