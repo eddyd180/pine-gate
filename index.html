@@ -34,6 +34,8 @@
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></symbol>
   <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
   <symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+  <symbol id="leaf" viewBox="0 0 24 24"><path d="M5 18C-1 4 13 6 21 3c-1 9-1 20-14 16M3 22 15 10"/></symbol>
+  <symbol id="terrace" viewBox="0 0 24 24"><path d="M2 13h20M4 13v8h16v-8M8 13v8M12 13v8M16 13v8M3 8l9-6 9 6"/></symbol>
   <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></symbol>
   <symbol id="wa" viewBox="0 0 24 24"><path d="M3.7 17.1A9.7 9.7 0 1 1 7.1 20.4L2 22z"/><path fill="currentColor" stroke="none" d="M8 6.6c.5 0 .9-.1 1.1.4l1.1 2.5c.1.3.1.5-.1.8L9.3 11c-.2.3-.3.5-.1.8a8.1 8.1 0 0 0 3.8 3c.3.2.5.1.7-.1l1-1.3c.2-.3.5-.3.8-.2l2.2 1.1c.4.2.5.4.4.9-.2 1.5-1.3 2.4-3.1 2.4-2.8 0-8.8-4.2-8.8-8.1 0-1.1.8-2.9 1.8-2.9Z"/></symbol>
 </svg>
@@ -68,10 +70,10 @@
       <p class="eyebrow">Broumana, Lebanon</p>
       <h1>Pine Gate</h1>
       <p class="intro">Ten private residences among the pines,<br> overlooking the Mediterranean.</p>
-      <div class="actions">
-        <a class="btn light" href="#res">Explore residences <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
-        <a class="film" href="img/tour.mp4"><span class="circle"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M6 3 17 10 6 17Z"/></svg></span> Watch film <small>0:30</small></a>
-      </div>
+      <a class="btn light film" href="img/tour.mp4" aria-haspopup="dialog" aria-controls="cinema">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M10 7.5 17 12l-7 4.5Z"/></svg>
+        Watch a film <small>0:30</small>
+      </a>
     </div>
     <div class="hero-base">
       <div class="paging" role="group" aria-label="Featured views">
@@ -100,14 +102,24 @@
     <div class="finder">
       <div>
         <div id="filters" class="options" role="group" aria-label="Filter residences">
-          <button aria-pressed="true" data-filter="all">All residences</button>
-          <button aria-pressed="false" data-filter="garden">Private garden</button>
-          <button aria-pressed="false" data-filter="roof">Roof terrace</button>
+          <button aria-pressed="true" data-filter="all"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg>All residences</button>
+          <button aria-pressed="false" data-filter="garden"><svg class="icon" aria-hidden="true"><use href="#leaf"/></svg>Private garden</button>
+          <button aria-pressed="false" data-filter="roof"><svg class="icon" aria-hidden="true"><use href="#terrace"/></svg>Roof terrace</button>
         </div>
-        <div id="stack" role="group" aria-label="Choose your residence"></div>
+        <p class="picker-help" id="pick-help">Select A or B on your preferred floor to see the details.</p>
+        <div id="stack" role="group" aria-label="Choose your residence" aria-describedby="pick-help">
+          <div class="column-labels" aria-hidden="true"><span>Floor</span><span>Residence A</span><span>Residence B</span></div>
+        </div>
         <p class="note">Areas follow the architects’ schedule. Confirm current availability with the developers.</p>
       </div>
       <article id="unit" tabindex="-1">
+        <div class="mobile compare">
+          <p id="compare-floor">First floor</p>
+          <div class="options switch" role="group" aria-labelledby="compare-floor">
+            <button data-side="A" aria-pressed="true">Residence A</button>
+            <button data-side="B" aria-pressed="false">Residence B</button>
+          </div>
+        </div>
         <button class="unit-photo" aria-label="Open interior gallery">
           <img data-img="r-living" alt="Living room with a marble fireplace and balcony at sunset">
           <span><svg class="icon" aria-hidden="true"><use href="#expand"/></svg> <span id="unit-photo-label">Residence A interiors</span></span>
@@ -123,7 +135,7 @@
           </div>
           <p class="note">$2,200 per m² including balconies. Gardens priced separately.</p>
           <a id="quote" class="btn dark" href="https://wa.me/9613180181" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#wa"/></svg> Get price &amp; plan on WhatsApp</a>
-          <a href="#stack" class="mobile change">Choose another residence</a>
+          <a href="#filters" class="mobile change">Choose another floor <svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </article>
     </div>
@@ -137,14 +149,15 @@
         <p>Both first-floor homes have three en-suite bedrooms, a living and dining area, a kitchen, a maid’s room and a guest WC.</p>
       </div>
       <div class="plans-heading">
-        <div class="options" role="group" aria-label="Choose first floor plan">
-          <button data-home="A" aria-pressed="true">Residence A</button>
-          <button data-home="B" aria-pressed="false">Residence B</button>
+        <div class="options switch" role="group" aria-label="Choose first floor plan">
+          <button data-home="A" aria-pressed="true" aria-controls="tour">Residence A</button>
+          <button data-home="B" aria-pressed="false" aria-controls="tour">Residence B</button>
         </div>
-        <p id="orientation">South · 275 m² · 38 m² of balconies</p>
+        <p id="orientation" aria-live="polite">South · 275 m² · 38 m² of balconies</p>
       </div>
-      <div class="plans">
-        <div class="drawing">
+      <p class="plan-help" id="plan-help">Choose A or B, then tap a number on the plan to see that view. Use the arrows or swipe to browse photos.</p>
+      <div class="plans" id="tour">
+        <div class="drawing" role="group" aria-label="Interactive first-floor plan" aria-describedby="plan-help">
           <img data-img="r-plan-a" alt="First floor plan of Residence A">
           <div id="points"></div>
           <a id="enlarge" class="circle" href="img/r-plan-a-1600.jpg" target="_blank" rel="noopener" aria-label="Open larger floor plan"><svg class="icon"><use href="#expand"/></svg></a>
@@ -152,13 +165,13 @@
         <figure id="room">
           <button class="room-photo" aria-label="Enlarge room photo"><img data-img="r-living" alt="The living room"><span class="circle"><svg class="icon"><use href="#expand"/></svg></span></button>
           <figcaption>
-            <button class="circle prev" aria-label="Previous room"><svg class="icon back"><use href="#arrow"/></svg></button>
+            <button class="prev" aria-label="Previous photo"><svg class="icon back" aria-hidden="true"><use href="#arrow"/></svg><span>Previous</span></button>
             <p aria-live="polite"><span id="room-no">01 / 11</span> <span id="room-name">Living room</span></p>
-            <button class="circle next" aria-label="Next room"><svg class="icon"><use href="#arrow"/></svg></button>
+            <button class="next" aria-label="Next photo"><span>Next</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
           </figcaption>
         </figure>
       </div>
-      <div class="plan-base"><p class="note">Select a number on the plan or swipe the photo to move between rooms. Layouts vary by floor.</p>
+      <div class="plan-base"><p class="note">These plans show the first floor. Layouts vary by floor.</p>
         <a id="ask-plan" href="https://wa.me/9613180181" target="_blank" rel="noopener" class="text-link">Request the first-floor plan <svg class="icon ne" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </div>

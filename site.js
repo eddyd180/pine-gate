@@ -103,12 +103,13 @@ function controls(root, step) {
   }, {passive:true});
 }
 
+// Focal points keep the subject in frame on portrait screens.
 const views = [
-  ['r-c-sun','The architecture'],
-  ['r-living','The living room'],
-  ['ra-sunset','The sea view'],
-  ['r-bedroom','The bedroom'],
-  ['r-a-night','At dusk']
+  ['r-c-sun','The architecture','outside'],
+  ['r-sea-sun','Among the pines','outside','60%'],
+  ['r-living','By the fire','A','27%'],
+  ['r-dining','Dining at sunset','B','38%'],
+  ['r-a-night','At dusk','outside','52%']
 ];
 let frame = 0;
 const scene = one('.scene');
@@ -116,7 +117,7 @@ const firstFrame = scene.firstElementChild;
 controls(one('#hero'), direction => {
   frame = roll(frame + direction, views);
   const index = frame;
-  const [id, label] = views[index];
+  const [id, label, , focus] = views[index];
   const status = one('.load-state');
   const reveal = element => {
     if (frame !== index) return;
@@ -128,6 +129,7 @@ controls(one('#hero'), direction => {
   };
   if (!index) return reveal(firstFrame);
   const next = new Image();
+  next.style.objectPosition = focus + ' center';
   next.alt = label + ' at Pine Gate';
   status.textContent = 'Loading view…';
   next.onload = () => reveal(next);
@@ -148,9 +150,10 @@ one('.film').onclick = event => {
   filmCaption.textContent = filmInfo;
   film.src = event.currentTarget.href;
   film.play().catch(() => {
-    if (cinema.open && !film.error) filmCaption.textContent = 'Press play to start the film.';
+    if (cinema.open && film.paused && !film.error) filmCaption.textContent = 'Press play to start the film.';
   });
 };
+film.onplaying = () => { filmCaption.textContent = filmInfo; };
 film.onerror = () => {
   if (cinema.open) filmCaption.textContent = 'Film unavailable. Close this window to explore the photos.';
 };
@@ -177,9 +180,18 @@ const floors = [
 const units = [];
 let selected;
 function selectUnit(unit, userSelected) {
+  if (!unit || unit.sold) return;
   selected = unit;
   const {button, floor, letter, size, balcony, garden, outdoor} = unit;
   press('#stack button', button);
+  one('#compare-floor').textContent = floor;
+  all('[data-side]').forEach(side => {
+    const other = units.find(u => u.floor === floor && u.letter === side.dataset.side);
+    side.disabled = Boolean(other.sold);
+    side.textContent = 'Residence ' + other.letter + (other.sold ? ' · Sold' : '');
+    side.setAttribute('aria-pressed', other === unit);
+    side.onclick = () => selectUnit(other, true);
+  });
   one('#unit-name').textContent = 'Residence ' + letter;
   one('#floor-name').textContent = floor;
   one('#size').textContent = area(size);
@@ -211,8 +223,9 @@ floors.forEach(([floor, a, b]) => {
     const detail = sold ? 'Sold' : garden ? 'Garden ' + area(garden) : outdoor + ' ' + area(balcony);
     const button = document.createElement('button');
     const unit = {button,row,floor,letter,size,balcony,garden,outdoor,sold};
-    button.innerHTML = '<b>' + letter + '</b><span>' + area(size) + '<small>' + detail + '</small></span>';
+    button.innerHTML = '<span>' + area(size) + '<small>' + detail + '</small></span>';
     button.setAttribute('aria-label', floor + ', Residence ' + letter + ', ' + area(size) + ', ' + detail);
+    button.setAttribute('aria-controls', 'unit');
     button.disabled = Boolean(sold);
     button.onclick = () => {
       selectUnit(unit, true);
@@ -226,7 +239,6 @@ floors.forEach(([floor, a, b]) => {
   });
   one('#stack').append(row);
 });
-selectUnit(units[4], false);
 all('[data-filter]').forEach(button => {
   button.onclick = () => {
     const filter = button.dataset.filter;
@@ -234,7 +246,11 @@ all('[data-filter]').forEach(button => {
     units.forEach(unit => {
       unit.row.hidden = filter === 'garden' ? !unit.garden : filter === 'roof' && unit.floor !== 'Roof';
     });
-    if (selected.row.hidden) selectUnit(units.find(unit => !unit.row.hidden && !unit.sold), false);
+    if (selected.row.hidden) {
+      selectUnit(units.find(unit => !unit.row.hidden && !unit.sold && unit.letter === selected.letter)
+        || units.find(unit => !unit.row.hidden && !unit.sold), false);
+      showPlan(selected.letter);
+    }
   };
 });
 
@@ -284,7 +300,7 @@ function showRoom(index) {
   const [id, title, alt] = list[room];
   setImage('.room-photo img', id, 'Residence ' + home + ', ' + alt);
   one('#room-name').textContent = title;
-  one('#room-no').textContent = pad(room + 1) + ' / ' + pad(list.length);
+  one('#room-no').textContent = (room + 1) + ' of ' + list.length;
   press('#points button', one('#points').children[room]);
 }
 function showPlan(letter) {
@@ -304,13 +320,27 @@ function showPlan(letter) {
     point.style.left = x + '%';
     point.style.top = y + '%';
     point.setAttribute('aria-label', (index + 1) + '. ' + title);
-    point.onclick = () => showRoom(index);
+    point.setAttribute('aria-controls', 'room');
+    point.title = title;
+    point.onclick = () => {
+      showRoom(index);
+      if (mobile.matches) one('#room').scrollIntoView({block:'nearest'});
+    };
     one('#points').append(point);
   });
   showRoom(0);
 }
-showPlan('A');
-all('[data-home]').forEach(button => button.onclick = () => showPlan(button.dataset.home));
+selectUnit(units[4], false);
+showPlan(selected.letter);
+all('[data-home]').forEach(button => button.onclick = () => {
+  const letter = button.dataset.home;
+  // Keep the first-floor selection in sync without changing a buyer's choice on another level.
+  if (selected.floor === floors[2][0]) {
+    selectUnit(units.find(unit => unit.floor === selected.floor && unit.letter === letter), true);
+  } else {
+    showPlan(letter);
+  }
+});
 controls(one('#room'), direction => showRoom(room + direction));
 
 // A single full-screen viewer shared by the plans, floor picker and gallery.
@@ -346,8 +376,7 @@ one('.room-photo').onclick = () => showPhoto(home, room);
 one('.gallery-link').onclick = event => {
   if (!viewer.showModal) return;
   event.preventDefault();
-  const [id] = views[frame];
-  const album = albums.A.some(item => item[0] === id) ? 'A' : 'outside';
+  const [id, , album] = views[frame];
   showPhoto(album, albums[album].findIndex(item => item[0] === id));
 };
 all('[data-time]').forEach(button => {
