@@ -17,10 +17,11 @@
 <meta property="og:image" content="https://pinegatebroumana.com/img/r-a-sun-1600.jpg">
 <meta property="og:image:alt" content="Limestone balconies at Pine Gate in Broumana">
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../site.css?v=7">
+<link rel="stylesheet" href="../site.css?v=8">
 
 <link rel="stylesheet" href="../guides.css?v=1">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://pinegatebroumana.com/gardens/","name":"Garden Apartments for Sale in Broumana | Pine Gate","description":"Compare four three-bedroom apartments at Pine Gate in Broumana with private gardens from 57 to 165 m². See floor areas, balconies and garden pricing.","inLanguage":"en","about":{"@id":"https://pinegatebroumana.com/#residences"},"isPartOf":{"@id":"https://pinegatebroumana.com/#site"}}</script>
+<script defer src="../analytics.js?v=1"></script>
 </head>
 <body class="guide">
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -53,6 +54,10 @@
 <figure><img src="../img/compact/r-a-sun.webp" alt="Limestone balconies at Pine Gate in Broumana" width="848" height="477" fetchpriority="high"><figcaption>Architectural rendering of Pine Gate</figcaption></figure>
 <div><h1>Apartments with private gardens in Broumana</h1><p>Four three-bedroom homes on two levels of the building. The largest garden belongs to Residence B on the garden level, with 165 m² outdoors and a separate 29 m² balcony.</p></div>
 </div>
+<aside id="analytics-choice" aria-label="Privacy settings" hidden>
+  <p>May we use Google Analytics cookies to count page views and WhatsApp clicks? We don’t send your message to Google. <a href="https://policies.google.com/privacy?hl=en" target="_blank" rel="noopener noreferrer">Google privacy</a></p>
+  <div><button type="button" data-allow>Allow</button><button type="button" data-decline>Decline</button></div>
+</aside>
 <div class="guide-facts">
 <div><table aria-label="Garden apartments"><thead><tr><th scope="col">Home</th><th scope="col">Apartment</th><th scope="col">Balcony</th><th scope="col">Garden</th></tr></thead>
 <tbody><tr><th scope="row"><a href="../?home=ground-a#unit">Ground floor A <span aria-hidden="true">→</span></a></th><td>306 m²</td><td>38 m²</td><td>94 m²</td></tr>
@@ -64,17 +69,6 @@
 <a class="btn dark" data-kind="gardens" href="https://wa.me/9613180181?text=Hello%2C%20which%20apartments%20with%20private%20gardens%20are%20available%20at%20Pine%20Gate%2C%20Broumana%3F%20Please%20send%20me%20the%20plans%20and%20separate%20prices%20for%20each%20apartment%20and%20garden." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#wa"/></svg>Ask about garden homes</a></div>
 </div>
 </main>
-<footer><a href="../duplexes/">Compare the duplexes</a><a href="../#promise">Payment options and FAQs</a><a dir="ltr" href="tel:+9613180181">+961 3 180 181</a></footer>
-<script>
-document.addEventListener('click', function (event) {
-  const link = event.target.closest('a[href^="https://wa.me/"]');
-  if (!link) return;
-  const action = link.dataset.kind || link.id || (link.hasAttribute('data-visit') ? 'visit' : 'location');
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({
-    event: 'whatsapp_click', language: document.documentElement.lang,
-    enquiry: action, residence: link.dataset.homeKey || 'unspecified'
-  });
-});
-</script>
+<footer><a href="../duplexes/">Compare the duplexes</a><a href="../#promise">Payment options and FAQs</a><a dir="ltr" href="tel:+9613180181">+961 3 180 181</a><button type="button" id="analytics-settings" aria-controls="analytics-choice" hidden>Privacy settings</button>
+</footer>
 </body></html>

@@ -28,9 +28,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ApartmentComplex","@id":"https://pinegatebroumana.com/#residences","name":"باين غيت · برمانا","url":"https://pinegatebroumana.com/","description":"اكتشف مشروعاً من ثماني شقق في باين غيت برمانا، بينها أربع بحدائق خاصة وشقّتا دوبلكس مع تراس على السطح. قارن المساحات والأسعار واطّلع على المخطّطات واحجز زيارة.","numberOfAccommodationUnits":8,"image":"https://pinegatebroumana.com/img/r-c-sun-1600.jpg","address":{"@type":"PostalAddress","addressLocality":"برمانا","addressRegion":"المتن، جبل لبنان","addressCountry":"LB"},"geo":{"@type":"GeoCoordinates","latitude":33.879,"longitude":35.619},"telephone":"+9613180181"},{"@type":"WebSite","@id":"https://pinegatebroumana.com/#site","url":"https://pinegatebroumana.com/","name":"باين غيت · برمانا","inLanguage":["ar","en"]}]}</script>
 <link rel="preload" as="font" href="../fonts/newsreader-light.woff" type="font/woff" crossorigin>
-<link rel="stylesheet" href="../site.css?v=7">
+<link rel="stylesheet" href="../site.css?v=8">
 <link rel="stylesheet" href="../arabic.css?v=1">
 <script defer src="../site.js?v=7"></script>
+<script defer src="../analytics.js?v=1"></script>
 </head>
 <body>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -108,6 +109,10 @@
     <div><dt>الإنجاز المتوقّع</dt><dd>نهاية 2027</dd></div>
   </dl>
 
+  <aside id="analytics-choice" aria-label="إعدادات الخصوصية" hidden>
+  <p>هل تسمح باستخدام ملفات تعريف الارتباط من «إحصاءات Google» لقياس زيارات الصفحات والنقرات على واتساب؟ لا نرسل نصّ رسالتك إلى Google. <a href="https://policies.google.com/privacy?hl=ar" target="_blank" rel="noopener noreferrer">الخصوصية لدى Google</a></p>
+  <div><button type="button" data-allow>أسمح</button><button type="button" data-decline>لا أسمح</button></div>
+</aside>
   <section id="res" class="wrap pad">
     <span id="floors" class="anchor"></span>
     <div class="heading">
@@ -376,6 +381,7 @@
   <p>باين غيت · برمانا، لبنان</p>
   <p>داغر للتطوير العقاري &nbsp; · &nbsp; التصميم المعماري من GK Group</p>
   <a href="#hero">العودة إلى الأعلى <svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
+<button type="button" id="analytics-settings" aria-controls="analytics-choice" hidden>إعدادات الخصوصية</button>
 </footer>
 
 <dialog id="cinema" aria-label="فيلم باين غيت">
@@ -399,17 +405,5 @@
     <button class="circle next" aria-label="الصورة التالية"><svg class="icon"><use href="#arrow"/></svg></button>
   </div>
 </dialog>
-<script>
-document.addEventListener('click', function (event) {
-  const link = event.target.closest('a[href^="https://wa.me/"]');
-  if (!link) return;
-  const action = link.dataset.kind || link.id || (link.hasAttribute('data-visit') ? 'visit' : 'location');
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({
-    event: 'whatsapp_click', language: document.documentElement.lang,
-    enquiry: action, residence: link.dataset.homeKey || 'unspecified'
-  });
-});
-</script>
 </body>
 </html>

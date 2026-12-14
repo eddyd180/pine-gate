@@ -17,10 +17,11 @@
 <meta property="og:image" content="https://pinegatebroumana.com/img/r-sea-sun-1600.jpg">
 <meta property="og:image:alt" content="The valley side of Pine Gate at sunset">
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../site.css?v=7">
+<link rel="stylesheet" href="../site.css?v=8">
 
 <link rel="stylesheet" href="../guides.css?v=1">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://pinegatebroumana.com/duplexes/","name":"Duplex for Sale in Broumana with Roof Terrace | Pine Gate","description":"Explore Duplex B in Broumana. Its 371 m² span the second floor and roof level with a 42 m² terrace and a 35 m² balcony. Request the two plans from Pine Gate.","inLanguage":"en","about":{"@id":"https://pinegatebroumana.com/#residences"},"isPartOf":{"@id":"https://pinegatebroumana.com/#site"}}</script>
+<script defer src="../analytics.js?v=1"></script>
 </head>
 <body class="guide">
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -53,6 +54,10 @@
 <figure><img src="../img/compact/r-sea-sun.webp" alt="The valley side of Pine Gate at sunset" width="848" height="477" fetchpriority="high"><figcaption>Architectural rendering of Pine Gate</figcaption></figure>
 <div><h1>Duplexes with roof terraces in Broumana</h1><p>Duplex B combines 226 m² on the second floor with 145 m² on the roof level. Its 42 m² terrace overlooks the valley. The two levels are sold together as one three-bedroom home.</p></div>
 </div>
+<aside id="analytics-choice" aria-label="Privacy settings" hidden>
+  <p>May we use Google Analytics cookies to count page views and WhatsApp clicks? We don’t send your message to Google. <a href="https://policies.google.com/privacy?hl=en" target="_blank" rel="noopener noreferrer">Google privacy</a></p>
+  <div><button type="button" data-allow>Allow</button><button type="button" data-decline>Decline</button></div>
+</aside>
 <div class="guide-facts">
 <div><table aria-label="Roof duplexes"><thead><tr><th scope="col">Home</th><th scope="col">Total</th><th scope="col">Balcony</th><th scope="col">Terrace</th></tr></thead>
 <tbody><tr><th scope="row">Duplex A <small>Sold</small></th><td>462 m²</td><td>31 m²</td><td>65 m²</td></tr>
@@ -62,17 +67,6 @@
 <a class="btn dark" data-kind="duplexes" data-home-key="duplex-b" href="https://wa.me/9613180181?text=Hello%2C%20is%20Duplex%20B%20%28371%20m%C2%B2%29%20still%20available%20at%20Pine%20Gate%20in%20Broumana%3F%20Please%20send%20me%20both%20floor%20plans%20and%20the%20written%20price." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#wa"/></svg>Request both plans for Duplex B</a></div>
 </div>
 </main>
-<footer><a href="../gardens/">Compare the garden apartments</a><a href="../#promise">Payment options and FAQs</a><a dir="ltr" href="tel:+9613180181">+961 3 180 181</a></footer>
-<script>
-document.addEventListener('click', function (event) {
-  const link = event.target.closest('a[href^="https://wa.me/"]');
-  if (!link) return;
-  const action = link.dataset.kind || link.id || (link.hasAttribute('data-visit') ? 'visit' : 'location');
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({
-    event: 'whatsapp_click', language: document.documentElement.lang,
-    enquiry: action, residence: link.dataset.homeKey || 'unspecified'
-  });
-});
-</script>
+<footer><a href="../gardens/">Compare the garden apartments</a><a href="../#promise">Payment options and FAQs</a><a dir="ltr" href="tel:+9613180181">+961 3 180 181</a><button type="button" id="analytics-settings" aria-controls="analytics-choice" hidden>Privacy settings</button>
+</footer>
 </body></html>
