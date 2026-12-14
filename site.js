@@ -367,6 +367,7 @@ const albums = {
     ["r-b-sun", t("The façade", "الواجهة"), t("Glass balconies in the last light", "شرفات زجاجية في ضوء الغروب")],
     ["r-road-sun", t("The road", "الطريق"), t("Pine trees along the approach", "أشجار الصنوبر على طول الطريق إلى المبنى")],
     ["r-sea-sun", t("The valley", "الوادي"), t("Sea-facing balconies above the valley", "شرفات فوق الوادي تطلّ على البحر")],
+    ["r-terrace-sun", t("The roof terraces", "تراسات السطح"), t("Lounge, olives and dining under a pergola on the duplex terraces", "جلسة وأشجار زيتون وطاولة طعام تحت عريشة على تراسات الدوبلكس")],
     ["film-poster", t("The gate", "البوّابة"), t("A brass pine motif on the walnut gate", "زخرفة نحاسية على شكل صنوبرة على بوّابة خشب الجوز")],
     ["r-lobby-door", t("The lobby", "الردهة"), t("Walnut door and a floating bench", "باب من خشب الجوز ومقعد معلّق في الردهة")],
     ["r-lobby-lift", t("The stair", "الدرج"), t("Lit stone stair and black-framed lift", "درج حجري مضاء ومصعد بإطار أسود")],
