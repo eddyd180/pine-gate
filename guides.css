@@ -17,7 +17,7 @@
 .guide td{white-space:nowrap;font-variant-numeric:tabular-nums}
 .guide thead{color:var(--muted);font-size:14px}
 .guide tbody a{display:inline-flex;gap:6px;align-items:center;text-decoration:underline;text-underline-offset:4px;min-height:44px;color:var(--walnut)}
-.guide small{color:var(--brass);font-weight:600}
+.guide th small{color:var(--brass);font-weight:600}
 .guide .btn{margin-top:24px}
 .guide footer{gap:12px 30px;flex-wrap:wrap}
 .guide footer a{min-height:44px}
@@ -38,6 +38,6 @@
   .guide thead{font-size:12px}
   .guide th:first-child{width:33%}
   .guide tbody a{gap:4px}
-  .guide small{display:block}
+  .guide th small{display:block}
 }
 @media(hover:hover){.guide .return:hover,.guide tbody a:hover{color:var(--oak-hover)}}
