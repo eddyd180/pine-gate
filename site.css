@@ -305,18 +305,19 @@ details a{text-decoration:underline}
 #close .btn{gap:12px;max-width:100%}
 footer{padding:30px var(--edge);background:var(--night);color:#efe8df;font-size:13px}
 footer a{gap:10px;min-height:44px}
-.project-credit,.footer-links{display:flex;align-items:center;gap:clamp(22px,2.4vw,42px)}
-.project-credit p+p{margin-top:3px;color:#d6cabc}
-.footer-links{flex-wrap:wrap;justify-content:center;row-gap:0}
-/* Frame the original 1600 × 1066 artwork and display its dark ink in white on the footer. */
-.developer-logo{
-  display:block;position:relative;overflow:hidden;flex:none;width:clamp(166px,14vw,212px);
-  aspect-ratio:1120/350;mix-blend-mode:screen
+.footer-links{display:flex;align-items:center;gap:0 clamp(22px,2.4vw,42px);flex-wrap:wrap;justify-content:center}
+.project-credit{
+  position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;
+  width:min(100%,clamp(376px,32vw,446px));gap:clamp(28px,5vw,56px);flex:none
 }
-.developer-logo img{
-  position:absolute;top:-100%;left:-20.45%;width:142.86%;height:auto;
-  filter:grayscale(1) invert(1) contrast(1.4)
-}
+.project-credit:before{content:"";position:absolute;inset-block:10%;left:50%;width:1px;background:#efe8df4d}
+/* Frame the original marks inside their printed margins and render them in white. */
+.project-credit picture{display:block;position:relative;overflow:hidden;mix-blend-mode:screen}
+.project-credit img{position:absolute;height:auto;filter:grayscale(1) invert(1) contrast(1.4)}
+.developer-logo{aspect-ratio:1120/350}
+.developer-logo img{top:-100%;left:-20.45%;width:142.86%}
+.architect-logo{aspect-ratio:800/304}
+.architect-logo img{top:-105.26%;left:-28.75%;width:165%}
 
 /* Optional media */
 dialog{background:#181612;color:white;border:0;padding:0;margin:auto}
@@ -411,7 +412,7 @@ dialog::backdrop{background:#110e0ce8}
   #gallery .options{margin-top:16px}
   #loc{grid-template-columns:1fr}
   #loc>div{padding:50px var(--edge)}
-  footer{flex-wrap:wrap;gap:10px 22px}
+  footer{flex-direction:column;text-align:center;gap:16px}
 }
 @media(max-aspect-ratio:4/5){
   .scene img{object-position:50% 36%}
@@ -524,9 +525,7 @@ dialog::backdrop{background:#110e0ce8}
   .seal{width:64px;height:52px}
   #close p{font-size:16px}
   #close .btn{padding-inline:18px}
-  footer,.project-credit{flex-direction:column;text-align:center}
   footer{gap:12px;padding-block:32px 20px}
-  .project-credit{gap:18px}
   .footer-links{column-gap:24px}
   .viewer-nav{gap:6px;padding-block:8px}
   .viewer-nav .options{gap:5px;flex:1}
