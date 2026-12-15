@@ -36,7 +36,7 @@ h3{font-size:clamp(32px,2.85vw,51px)}
 .place{display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.2em;font-weight:500;text-transform:uppercase;margin:14px 0 20px}
 .place:before{content:"";width:42px;height:1px;background:#ebcd98}
 .note{font-size:13px;color:var(--muted);margin-top:18px}
-.btn,.book,.film,.text-link,.gallery-link,footer a,.actions,.paging,.count,.circle{display:inline-flex;align-items:center;justify-content:center}
+.btn,.book,.film,.text-link,.gallery-link,footer a,.paging,.count,.circle{display:inline-flex;align-items:center;justify-content:center}
 .btn,.book,.circle,.text-link,.film,.gallery-link{transition:background var(--motion),color var(--motion),border-color var(--motion)}
 .btn,.book{font-weight:500;border-radius:3px;letter-spacing:.01em}
 .btn{min-height:54px;gap:20px;padding:12px 26px;font-size:15px;text-align:center}
@@ -45,7 +45,6 @@ h3{font-size:clamp(32px,2.85vw,51px)}
 .btn.dark:active{background:#241a14;opacity:1}
 :where(.options,.level,#analytics-choice) button:focus-visible,.btn.dark:focus-visible,#room-choice:focus-visible{outline-color:var(--oak-hover)}
 .text-link{min-height:44px;gap:12px;border-bottom:1px solid currentColor;font-size:15px;font-weight:500}
-.actions{gap:32px}
 .circle{width:46px;height:46px;flex:none;border:1px solid #fff9;border-radius:50%}
 .circle:active,.btn:active{opacity:.72}
 
@@ -302,9 +301,22 @@ details a{text-decoration:underline}
 #close>img{z-index:-2}
 #close:before{background:#1917119e}
 .seal{width:84px;height:70px;fill:currentColor;margin-bottom:24px}
-#close p{max-width:45ch;margin:16px auto 36px;font-size:18px;text-wrap:balance}
+#close p{max-width:45ch;margin:16px auto 30px;font-size:18px;text-wrap:balance}
+#close .btn{gap:12px;max-width:100%}
 footer{padding:30px var(--edge);background:var(--night);color:#efe8df;font-size:13px}
 footer a{gap:10px;min-height:44px}
+.project-credit,.footer-links{display:flex;align-items:center;gap:clamp(22px,2.4vw,42px)}
+.project-credit p+p{margin-top:3px;color:#d6cabc}
+.footer-links{flex-wrap:wrap;justify-content:center;row-gap:0}
+/* Frame the original 1600 × 1066 artwork and display its dark ink in white on the footer. */
+.developer-logo{
+  display:block;position:relative;overflow:hidden;flex:none;width:clamp(166px,14vw,212px);
+  aspect-ratio:1120/350;mix-blend-mode:screen
+}
+.developer-logo img{
+  position:absolute;top:-100%;left:-20.45%;width:142.86%;height:auto;
+  filter:grayscale(1) invert(1) contrast(1.4)
+}
 
 /* Optional media */
 dialog{background:#181612;color:white;border:0;padding:0;margin:auto}
@@ -336,7 +348,7 @@ dialog::backdrop{background:#110e0ce8}
   #points button:hover{outline:3px solid #c79b5e;outline-offset:1px}
   .mosaic button:hover img,.unit-photo:hover img{transform:scale(1.035)}
   .home-types a:hover .circle,.compare-all:hover{background:var(--walnut);color:var(--paper)}
-  .gallery-link:hover,#loc .text-link:hover,#close .text-link:hover{color:#f1d9a9}
+  .gallery-link:hover,#loc .text-link:hover{color:#f1d9a9}
   .text-link:hover{color:var(--brass)}
   #more-areas:hover,#terms-link:hover,#ask-terms:hover,.specs summary:hover,.collection-links a:hover{color:var(--oak-hover)}
 }
@@ -511,8 +523,11 @@ dialog::backdrop{background:#110e0ce8}
   summary{font-size:16px;padding-block:18px}
   .seal{width:64px;height:52px}
   #close p{font-size:16px}
-  #close .actions,footer{flex-direction:column;gap:16px;text-align:center}
-  footer{font-size:12px;gap:5px}
+  #close .btn{padding-inline:18px}
+  footer,.project-credit{flex-direction:column;text-align:center}
+  footer{gap:12px;padding-block:32px 20px}
+  .project-credit{gap:18px}
+  .footer-links{column-gap:24px}
   .viewer-nav{gap:6px;padding-block:8px}
   .viewer-nav .options{gap:5px;flex:1}
   .viewer-nav .options button{flex:1;font-size:12px;padding:6px 3px}

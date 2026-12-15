@@ -43,7 +43,6 @@ h1{font-size:clamp(84px,8vw,146px);margin:0;line-height:1.18}
 details p{padding:0 0 24px 5%}
 .price p{line-height:1.65}
 #terms-link{white-space:nowrap}
-#close .text-link[dir=ltr]{direction:ltr}
 #more-areas{font-size:15px}
 @media(max-width:1120px){nav a,.book{font-size:14px}}
 @media(max-width:950px){
