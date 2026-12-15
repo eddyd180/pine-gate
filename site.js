@@ -240,8 +240,14 @@ const units = all('#stack td').map(cell => {
 const planUnit = letter => units.find(unit => unit.floor === firstFloor && unit.letter === letter);
 let selected, hasChosen = false;
 let unitView = 0;
+function unitPhotos() {
+  const rooms = albums[selected.letter];
+  if (!selected.roof) return rooms;
+  // Include the terrace without adding a spurious room to the first-floor plans.
+  return [albums.outside.find(([id]) => id === 'r-terrace-sun'), ...rooms];
+}
 function showUnitView(index) {
-  const list = albums[selected.letter];
+  const list = unitPhotos();
   unitView = roll(index, list);
   const [id, title, alt] = list[unitView];
   setImage('.unit-photo img', id, (selected.roof ? duplex : residence) + selected.letter + t(', ', '، ') + alt);
@@ -276,7 +282,6 @@ function selectUnit(unit, userSelected) {
   one('#garden-area').hidden = one('#garden-rate').hidden = !garden;
   one('#garden').textContent = garden ? area(garden) : '';
   one('#bedrooms').hidden = Boolean(garden || roof);
-  one('#bedroom-info').textContent = roof ? t('Three bedrooms','ثلاث غرف نوم') : t('Three master bedrooms','ثلاث غرف نوم، لكلّ منها حمّام خاص');
   if (!sameUnit) showUnitView(0);
   const description = ar
     ? name + '، ' + levels + ' (المساحة ' + area(size) + '، الشرفة ' + area(balcony) +
@@ -310,7 +315,7 @@ units.forEach(unit => {
   unit.button.onclick = () => {
     if (unit.sold) return;
     selectUnit(unit, true);
-    if (mobile.matches) {
+    if (mobile.matches && !selection.classList.contains('single-level')) {
       one('#unit').focus({preventScroll:true});
       one('#unit').scrollIntoView({block:'start'});
     }
@@ -323,19 +328,46 @@ moreAreas.onclick = () => {
   moreAreas.textContent = expanded ? t('Show less','عرض أقل') : t('Show all areas','كل المساحات');
   one('#stack').classList.toggle('expanded', expanded);
 };
-all('[data-filter]').forEach(button => {
-  button.onclick = () => {
-    const filter = button.dataset.filter;
-    press('[data-filter]', button);
-    units.forEach(unit => {
-      unit.row.hidden = filter === 'garden' ? !unit.garden : filter === 'duplex' && !unit.roof;
-    });
-    if (selected.row.hidden) {
-      selectUnit(units.find(unit => !unit.row.hidden && !unit.sold && unit.letter === selected.letter)
-        || units.find(unit => !unit.row.hidden && !unit.sold), true);
-    }
+// A photo opens just its matching levels. The full HTML schedule also works without JavaScript.
+const selection = one('#selection');
+const filters = all('[data-filter]');
+const selectionTitle = one('#selection-title');
+const allHomes = selectionTitle.textContent;
+const pickHelp = one('#pick-help');
+const floorHelp = pickHelp.textContent;
+function browseHomes(link, focus) {
+  const filter = link.dataset.filter;
+  filters.forEach(item => {
+    if (item === link) item.setAttribute('aria-current', 'true');
+    else item.removeAttribute('aria-current');
+  });
+  selection.hidden = false;
+  selection.classList.toggle('filtered', filter !== 'all');
+  selection.classList.toggle('single-level', filter === 'first' || filter === 'duplex');
+  selectionTitle.textContent = link.querySelector('.home-name')?.textContent || allHomes;
+  pickHelp.textContent = filter === 'duplex' ? t('Second floor and roof, sold together.', 'الطابق الثاني والسطح معاً.')
+    : filter === 'first' ? t('Choose Residence A or B.', 'اختر الشقّة A أو B.') : floorHelp;
+  units.forEach(unit => {
+    unit.row.hidden = filter !== 'all' && (filter === 'garden' ? !unit.garden : unit.row.dataset.floor !== filter);
+  });
+  if (selected.row.hidden) {
+    const available = units.filter(unit => !unit.row.hidden && !unit.sold);
+    selectUnit(available.find(unit => unit.letter === selected.letter) || available[0], true);
+  }
+  if (focus) {
+    selection.focus({preventScroll:true});
+    selection.scrollIntoView({block:'start'});
+  }
+}
+filters.forEach(link => {
+  link.onclick = event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (window.location.hash !== link.hash) history.pushState(null, '', link.hash);
+    browseHomes(link, true);
   };
 });
+one('#terms-home').onclick = () => { selection.hidden = false; };
 
 // Images and interactive room positions on the first-floor drawings.
 const albums = {
@@ -432,9 +464,30 @@ const requested = units.find(unit => !unit.sold && unit.key === params.get('home
 selectUnit(requested || planUnit('A'), Boolean(requested));
 showPlan(selected.letter);
 if (params.get('plan') === 'B' || params.get('plan') === 'A') showPlan(params.get('plan'));
+// Preserve old comparison links and links from the garden and duplex guides.
+function restoreHomes(initial) {
+  const hash = window.location?.hash || '';
+  const link = filters.find(item => item.hash === hash);
+  if (link) {
+    browseHomes(link, !initial);
+  } else if (['#unit','#selection','#more-areas'].includes(hash) || requested) {
+    selection.hidden = false;
+  } else if (initial) {
+    selection.hidden = true;
+  }
+}
+restoreHomes(true);
+addEventListener('hashchange', () => restoreHomes(false));
 language.addEventListener('click', () => {
   const here = sections[active]?.id;
-  const section = here === 'res' && one('#unit').getBoundingClientRect().top < innerHeight / 2 ? 'unit' : here;
+  let section = here;
+  if (here === 'res' && !selection.hidden) {
+    const visible = selection.getBoundingClientRect();
+    if (visible.top < innerHeight / 2 && visible.bottom > 0) {
+      const activeType = filters.find(item => item.hasAttribute('aria-current'));
+      section = activeType ? activeType.hash.slice(1) : 'unit';
+    }
+  }
   const choice = new URLSearchParams();
   if (hasChosen) choice.set('home', selected.key);
   if (home !== selected.letter) choice.set('plan', home);
@@ -456,10 +509,11 @@ controls(one('#room'), direction => showRoom(room + direction));
 const viewer = one('#viewer');
 const photo = one('.viewer-image img');
 const photoState = one('.viewer-image span');
-let group, current;
-function showPhoto(album, index) {
+let group, current, viewingUnit;
+function showPhoto(album, index, fromUnit = false) {
   group = album;
-  const list = albums[group];
+  viewingUnit = fromUnit;
+  const list = fromUnit ? unitPhotos() : albums[group];
   current = roll(index, list);
   const [id, title, alt] = list[current];
   press('[data-group]', one('[data-group="' + group + '"]'));
@@ -479,9 +533,9 @@ function showPhoto(album, index) {
   one('#photo-name').textContent = title;
   if (!viewer.open) viewer.showModal();
 }
-controls(viewer, direction => showPhoto(group, current + direction));
+controls(viewer, direction => showPhoto(group, current + direction, viewingUnit));
 all('[data-group]').forEach(button => button.onclick = () => showPhoto(button.dataset.group, 0));
-one('.unit-photo').onclick = () => showPhoto(selected.letter, unitView);
+one('.unit-photo').onclick = () => showPhoto(selected.letter, unitView, true);
 one('.room-photo').onclick = () => showPhoto(home, room);
 one('.gallery-link').onclick = event => {
   if (!viewer.showModal) return;

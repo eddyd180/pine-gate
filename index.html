@@ -29,8 +29,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ApartmentComplex","@id":"https://pinegatebroumana.com/#residences","name":"Pine Gate Broumana","url":"https://pinegatebroumana.com/","description":"Eight three-bedroom homes in Broumana, Lebanon, from 220 to 462 m². Compare garden apartments and duplexes, view plans and book a visit.","numberOfAccommodationUnits":8,"image":"https://pinegatebroumana.com/img/r-c-sun-1600.jpg","address":{"@type":"PostalAddress","addressLocality":"Broumana","addressRegion":"Mount Lebanon (Metn)","addressCountry":"LB"},"geo":{"@type":"GeoCoordinates","latitude":33.879,"longitude":35.619},"telephone":"+9613180181"},{"@type":"WebSite","@id":"https://pinegatebroumana.com/#site","url":"https://pinegatebroumana.com/","name":"Pine Gate Broumana","inLanguage":["en","ar"],"alternateName":["Pine Gate","باين غيت برمانا","باين غيت"]}]}</script>
 <link rel="preload" as="font" href="fonts/newsreader-light.woff" type="font/woff" crossorigin>
-<link rel="stylesheet" href="site.css?v=11">
-<script defer src="site.js?v=8"></script>
+<link rel="stylesheet" href="site.css?v=12">
+<script defer src="site.js?v=9"></script>
 <script defer src="analytics.js?v=3"></script>
 </head>
 <body>
@@ -115,161 +115,194 @@
 </aside>
   <section id="res" class="wrap pad">
     <span id="floors" class="anchor"></span>
-    <div class="heading">
-      <h2>Choose your home</h2>
-      <p>All eight homes have three bedrooms. Four of the six apartments have private gardens. Each duplex spans the second floor and roof, with a terrace overlooking the valley.</p>
+    <div id="filters">
+      <div class="home-intro">
+        <h2>Choose your home</h2>
+        <p>All eight homes have three bedrooms.</p>
+      </div>
+      <div class="home-types">
+        <a href="#garden-homes" data-filter="garden" aria-controls="selection">
+          <img data-img="r-sea-sun" alt="" decoding="async"><noscript><img src="img/compact/r-sea-sun.webp" loading="lazy" alt=""></noscript>
+          <span class="home-caption"><span class="home-name">Garden homes</span><span>4 homes · 239–306 m²</span></span>
+          <span class="circle"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+        </a>
+        <a href="#first-homes" data-filter="first" aria-controls="selection">
+          <img data-img="r-living" alt="" decoding="async"><noscript><img src="img/compact/r-living.webp" loading="lazy" alt=""></noscript>
+          <span class="home-caption"><span class="home-name">First floor</span><span>2 homes · 220–275 m²</span></span>
+          <span class="circle"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+        </a>
+        <a href="#duplex-homes" data-filter="duplex" aria-controls="selection">
+          <img data-img="r-terrace-sun" alt="" decoding="async"><noscript><img src="img/compact/r-terrace-sun.webp" loading="lazy" alt=""></noscript>
+          <span class="home-caption"><span class="home-name">Roof duplexes</span><span>2 homes · 371–462 m²</span></span>
+          <span class="circle"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+        </a>
+      </div>
+      <a href="#stack" data-filter="all" class="compare-all" aria-controls="selection"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg>Compare all 8 homes</a>
     </div>
-    <ul class="features" aria-label="In every residence">
-      <li><svg class="icon" aria-hidden="true"><use href="#heat"/></svg><div>Underfloor heating<small>A dedicated boiler for each home</small></div></li>
-      <li><svg class="icon" aria-hidden="true"><use href="#water"/></svg><div>Private water reservoir<small>Underground, one per residence</small></div></li>
-      <li><svg class="icon" aria-hidden="true"><use href="#parking"/></svg><div>Two parking spaces<small>Lift access from both parking levels</small></div></li>
-    </ul>
-    <div class="finder">
-      <div>
-        <div id="filters" class="options" role="group" aria-label="Filter residences">
-          <button aria-pressed="true" data-filter="all"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg>All residences</button>
-          <button aria-pressed="false" data-filter="garden"><svg class="icon" aria-hidden="true"><use href="#leaf"/></svg>Private garden</button>
-          <button aria-pressed="false" data-filter="duplex"><svg class="icon" aria-hidden="true"><use href="#terrace"/></svg>Duplexes</button>
+
+    <section id="selection" aria-labelledby="selection-title" tabindex="-1">
+      <div class="selection-heading">
+        <h3 id="selection-title">All residences</h3>
+        <a href="#res" class="text-link">Change type <svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="finder">
+        <div class="choices">
+          <div class="picker-guide">
+            <p class="picker-help" id="pick-help">Choose A or B by floor.</p>
+            <button id="more-areas" aria-controls="stack" aria-expanded="false">Show all areas</button>
+          </div>
+          <table id="stack" aria-label="Pine Gate apartments and duplexes in Broumana">
+            <thead>
+              <tr class="column-labels">
+                <th scope="col">Level</th><th scope="col">Residence A</th><th scope="col">Residence B</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="level" data-floor="duplex">
+                <th scope="row" id="duplex-homes"><span>Duplex</span> <small>2nd + roof</small></th>
+                <td>
+                  <span class="listing"><b class="total">462</b> m²
+                    <small class="sold"><span class="extra">Duplex A · </span>Sold</small>
+                    <small class="extra">Terrace <b class="terrace">65</b> m²</small>
+                    <small class="extra">Balcony <b class="balcony">31</b> m²</small>
+                    <small class="extra split">2nd floor <b class="base">275</b> m²</small>
+                    <small class="extra">Roof <b class="roof">187</b> m²</small>
+                  </span>
+                </td>
+                <td>
+                  <span class="listing"><b class="total">371</b> m²
+                    <small class="extra duplex-name">Duplex B</small>
+                    <small>Terrace <b class="terrace">42</b> m²</small>
+                    <small class="extra">Balcony <b class="balcony">35</b> m²</small>
+                    <small class="extra split">2nd floor <b class="base">226</b> m²</small>
+                    <small class="extra">Roof <b class="roof">145</b> m²</small>
+                  </span>
+                </td>
+              </tr>
+              <tr class="level" data-floor="first">
+                <th scope="row" id="first-homes"><span>First floor</span></th>
+                <td>
+                  <span class="listing"><b class="total">275</b> m²
+                    <small>Balcony <b class="balcony">38</b> m²</small>
+                  </span>
+                </td>
+                <td>
+                  <span class="listing"><b class="total">220</b> m²
+                    <small>Balcony <b class="balcony">29</b> m²</small>
+                  </span>
+                </td>
+              </tr>
+              <tr class="level" data-floor="ground">
+                <th scope="row" id="garden-homes"><span>Ground floor</span></th>
+                <td>
+                  <span class="listing"><b class="total">306</b> m²
+                    <small>Garden <b class="garden">94</b> m²</small>
+                    <small class="extra">Balcony <b class="balcony">38</b> m²</small>
+                  </span>
+                </td>
+                <td>
+                  <span class="listing"><b class="total">239</b> m²
+                    <small>Garden <b class="garden">58</b> m²</small>
+                    <small class="extra">Balcony <b class="balcony">29</b> m²</small>
+                  </span>
+                </td>
+              </tr>
+              <tr class="level" data-floor="garden">
+                <th scope="row"><span>Garden level</span></th>
+                <td>
+                  <span class="listing"><b class="total">291</b> m²
+                    <small>Garden <b class="garden">57</b> m²</small>
+                    <small class="extra">Balcony <b class="balcony">35</b> m²</small>
+                  </span>
+                </td>
+                <td>
+                  <span class="listing"><b class="total">275</b> m²
+                    <small>Garden <b class="garden">165</b> m²</small>
+                    <small class="extra">Balcony <b class="balcony">29</b> m²</small>
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-        <div class="picker-guide">
-          <p class="picker-help" id="pick-help">Choose A or B by floor.</p>
-          <button id="more-areas" aria-controls="stack" aria-expanded="false">Show all areas</button>
-        </div>
-        <table id="stack" aria-label="Pine Gate apartments and duplexes in Broumana">
-          <thead>
-            <tr class="column-labels">
-              <th scope="col">Level</th><th scope="col">Residence A</th><th scope="col">Residence B</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr class="level" data-floor="duplex">
-              <th scope="row"><span>Duplex</span> <small>2nd + roof</small></th>
-              <td>
-                <span class="listing"><b class="total">462</b> m²
-                  <small class="sold"><span class="extra">Duplex A · </span>Sold</small>
-                  <small class="extra">Terrace <b class="terrace">65</b> m²</small>
-                  <small class="extra">Balcony <b class="balcony">31</b> m²</small>
-                  <small class="extra split">2nd floor <b class="base">275</b> m²</small>
-                  <small class="extra">Roof <b class="roof">187</b> m²</small>
-                </span>
-              </td>
-              <td>
-                <span class="listing"><b class="total">371</b> m²
-                  <small class="extra duplex-name">Duplex B</small>
-                  <small>Terrace <b class="terrace">42</b> m²</small>
-                  <small class="extra">Balcony <b class="balcony">35</b> m²</small>
-                  <small class="extra split">2nd floor <b class="base">226</b> m²</small>
-                  <small class="extra">Roof <b class="roof">145</b> m²</small>
-                </span>
-              </td>
-            </tr>
-            <tr class="level" data-floor="first">
-              <th scope="row"><span>First floor</span></th>
-              <td>
-                <span class="listing"><b class="total">275</b> m²
-                  <small>Balcony <b class="balcony">38</b> m²</small>
-                </span>
-              </td>
-              <td>
-                <span class="listing"><b class="total">220</b> m²
-                  <small>Balcony <b class="balcony">29</b> m²</small>
-                </span>
-              </td>
-            </tr>
-            <tr class="level" data-floor="ground">
-              <th scope="row"><span>Ground floor</span></th>
-              <td>
-                <span class="listing"><b class="total">306</b> m²
-                  <small>Garden <b class="garden">94</b> m²</small>
-                  <small class="extra">Balcony <b class="balcony">38</b> m²</small>
-                </span>
-              </td>
-              <td>
-                <span class="listing"><b class="total">239</b> m²
-                  <small>Garden <b class="garden">58</b> m²</small>
-                  <small class="extra">Balcony <b class="balcony">29</b> m²</small>
-                </span>
-              </td>
-            </tr>
-            <tr class="level" data-floor="garden">
-              <th scope="row"><span>Garden level</span></th>
-              <td>
-                <span class="listing"><b class="total">291</b> m²
-                  <small>Garden <b class="garden">57</b> m²</small>
-                  <small class="extra">Balcony <b class="balcony">35</b> m²</small>
-                </span>
-              </td>
-              <td>
-                <span class="listing"><b class="total">275</b> m²
-                  <small>Garden <b class="garden">165</b> m²</small>
-                  <small class="extra">Balcony <b class="balcony">29</b> m²</small>
-                </span>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-        <p class="note">Areas follow the architects’ schedule. Confirm current availability with the developers.</p>
-        <div class="collection-links">
-          <a href="gardens/">Garden apartments <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
-          <a href="duplexes/">Roof duplexes <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <article id="unit" tabindex="-1">
+          <div class="mobile compare">
+            <p id="compare-floor"></p>
+            <div class="options switch" role="group" aria-labelledby="compare-floor">
+              <button data-side="A" aria-pressed="true">Residence A</button>
+              <button data-side="B" aria-pressed="false">Residence B</button>
+            </div>
+          </div>
+          <div id="unit-views" class="photo-rail" role="group" aria-label="Residence photos">
+            <button class="unit-photo" aria-label="Enlarge residence photo" aria-haspopup="dialog" aria-controls="viewer">
+              <img data-img="r-living" alt="Living room with a marble fireplace and balcony at sunset">
+              <span aria-live="polite" aria-atomic="true">
+                <svg class="icon" aria-hidden="true"><use href="#expand"/></svg>
+                <span id="unit-photo-label">Living room</span>
+                <span id="unit-photo-count">1 of 11</span>
+              </span>
+            </button>
+            <span class="photo-state" role="status"></span>
+            <button class="circle prev" aria-label="Previous residence photo"><svg class="icon back" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button class="circle next" aria-label="Next residence photo"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+          <div class="unit-copy">
+            <div class="selected-details" aria-live="polite" aria-atomic="true">
+              <div class="unit-title"><h3 id="unit-name"></h3><span id="floor-name"></span></div>
+              <dl class="areas">
+                <div><dt id="area-label">Sellable area</dt><dd id="size"></dd></div>
+                <div><dt>Balcony</dt><dd id="balcony"></dd></div>
+                <div id="terrace-area" hidden><dt>Roof terrace</dt><dd id="terrace-size"></dd></div>
+                <div id="garden-area" hidden><dt>Private garden</dt><dd id="garden"></dd></div>
+                <div id="bedrooms"><dt>Bedrooms</dt><dd>3</dd></div>
+              </dl>
+              <p id="duplex-split" class="note" hidden></p>
+            </div>
+            <div class="price">
+              <p><strong>$2,200 per m²</strong>Balconies included.<span id="garden-rate"> Gardens priced separately.</span></p>
+              <a id="terms-link" href="#terms">Payment options <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
+            </div>
+            <a id="quote" class="btn dark" href="https://wa.me/9613180181?text=Hello%2C%20please%20send%20me%20current%20availability%20and%20prices%20for%20Pine%20Gate%20in%20Broumana." target="_blank" rel="noopener" aria-label="Check availability and price on WhatsApp"><svg class="icon" aria-hidden="true"><use href="#wa"/></svg> Check availability &amp; price</a>
+            <a href="#selection" class="mobile change">Change residence <svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </article>
+        <div class="selection-notes">
+          <p class="note">Confirm availability with the developers.</p>
+          <div class="collection-links">
+            <a href="gardens/">Garden apartments <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="duplexes/">Roof duplexes <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
         </div>
       </div>
-      <article id="unit" tabindex="-1">
-        <div class="mobile compare">
-          <p id="compare-floor"></p>
-          <div class="options switch" role="group" aria-labelledby="compare-floor">
-            <button data-side="A" aria-pressed="true">Residence A</button>
-            <button data-side="B" aria-pressed="false">Residence B</button>
-          </div>
-        </div>
-        <div id="unit-views" class="photo-rail" role="group" aria-label="Residence interiors">
-          <button class="unit-photo" aria-label="Enlarge residence photo" aria-haspopup="dialog" aria-controls="viewer">
-            <img data-img="r-living" alt="Living room with a marble fireplace and balcony at sunset">
-            <span aria-live="polite" aria-atomic="true">
-              <svg class="icon" aria-hidden="true"><use href="#expand"/></svg>
-              <span id="unit-photo-label">Living room</span>
-              <span id="unit-photo-count">1 of 11</span>
-            </span>
-          </button>
-          <span class="photo-state" role="status"></span>
-          <button class="circle prev" aria-label="Previous residence photo"><svg class="icon back" aria-hidden="true"><use href="#arrow"/></svg></button>
-          <button class="circle next" aria-label="Next residence photo"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
-        </div>
-        <div class="unit-copy">
-          <div class="selected-details" aria-live="polite" aria-atomic="true">
-            <div class="unit-title"><h3 id="unit-name"></h3><span id="floor-name"></span></div>
-            <dl class="areas">
-              <div><dt id="area-label">Sellable area</dt><dd id="size"></dd></div>
-              <div><dt>Balcony</dt><dd id="balcony"></dd></div>
-              <div id="terrace-area" hidden><dt>Roof terrace</dt><dd id="terrace-size"></dd></div>
-              <div id="garden-area" hidden><dt>Private garden</dt><dd id="garden"></dd></div>
-              <div id="bedrooms"><dt>Bedrooms</dt><dd>3</dd></div>
-            </dl>
-            <p id="duplex-split" class="note" hidden></p>
-          </div>
-          <div class="price">
-            <p><strong>$2,200 per m²</strong>Balconies included.<span id="garden-rate"> Gardens priced separately.</span></p>
-            <a id="terms-link" href="#terms">Payment options <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
-          </div>
-          <a id="quote" class="btn dark" href="https://wa.me/9613180181?text=Hello%2C%20please%20send%20me%20current%20availability%20and%20prices%20for%20Pine%20Gate%20in%20Broumana." target="_blank" rel="noopener" aria-label="Check availability and price on WhatsApp"><svg class="icon" aria-hidden="true"><use href="#wa"/></svg> Check availability &amp; price</a>
-          <details class="specs">
-            <summary>Residence &amp; building details</summary>
-            <dl>
-              <div><dt>Bedrooms</dt><dd id="bedroom-info">Three bedrooms in every home</dd></div>
-              <div><dt>Heating</dt><dd>Underfloor heating is installed throughout. Each home has its own boiler and boiler room.</dd></div>
-              <div><dt>Water</dt><dd>Each of the eight homes has a private underground reservoir. A ninth serves the building and its staff.</dd></div>
-              <div><dt>Insulation</dt><dd>Double-glazed windows and thermally insulated walls</dd></div>
-              <div><dt>Cooling</dt><dd>Air conditioning connections are in place. Ask us about unit installation.</dd></div>
-              <div><dt>Kitchen</dt><dd>Choose your layout and finishes. We can arrange installation and payment in instalments.</dd></div>
-              <div><dt>Parking</dt><dd>Two spaces per home. The lift serves both parking levels and every residential floor.</dd></div>
-              <div><dt>Storage</dt><dd>Basement storage room (cave) in the building</dd></div>
-              <div><dt>Security</dt><dd>Concierge security system and video intercom</dd></div>
-              <div><dt>Backup power</dt><dd>No on-site generator. A local generator subscription is available separately.</dd></div>
-            </dl>
-          </details>
-          <a href="#filters" class="mobile change">Choose another floor <svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
-        </div>
-      </article>
+    </section>
+  </section>
+
+  <section id="amenities" class="wrap" aria-labelledby="amenities-title">
+    <div class="amenities-photo">
+      <img data-img="r-bedroom" alt="Bedroom opening onto a balcony at sunset" decoding="async"><noscript><img src="img/compact/r-bedroom.webp" loading="lazy" alt="Bedroom opening onto a balcony at sunset"></noscript>
+    </div>
+    <div class="amenities-copy">
+      <h2 id="amenities-title">In every home</h2>
+      <ul class="features" aria-label="In every residence">
+        <li><svg class="icon" aria-hidden="true"><use href="#heat"/></svg><div>Underfloor heating<small>Your own boiler and boiler room</small></div></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#water"/></svg><div>Private water reservoir<small>One underground tank per home</small></div></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#parking"/></svg><div>Two parking spaces<small>Lift access from both parking levels</small></div></li>
+      </ul>
+      <details class="specs">
+        <summary>Residence &amp; building details</summary>
+        <dl>
+          <div><dt>Bedrooms</dt><dd>Three bedrooms per home. In single-level apartments, each has its own bathroom.</dd></div>
+          <div><dt>Heating</dt><dd>Underfloor heating is installed throughout. Each home has its own boiler and boiler room.</dd></div>
+          <div><dt>Water</dt><dd>Each of the eight homes has a private underground reservoir. A ninth serves the building and its staff.</dd></div>
+          <div><dt>Insulation</dt><dd>Double-glazed windows and thermally insulated walls</dd></div>
+          <div><dt>Cooling</dt><dd>Air conditioning connections are in place. Ask us about unit installation.</dd></div>
+          <div><dt>Kitchen</dt><dd>Choose your layout and finishes. We can arrange installation and payment in instalments.</dd></div>
+          <div><dt>Parking</dt><dd>Two spaces per home. The lift serves both parking levels and every residential floor.</dd></div>
+          <div><dt>Storage</dt><dd>Basement storage room (cave) in the building</dd></div>
+          <div><dt>Security</dt><dd>Concierge security system and video intercom</dd></div>
+          <div><dt>Backup power</dt><dd>No on-site generator. A local generator subscription is available separately.</dd></div>
+        </dl>
+      </details>
     </div>
   </section>
 
@@ -352,7 +385,7 @@
       <details id="terms" open>
         <summary>Can I pay in instalments?</summary>
         <p>You can spread payments over one year. A two-year plan may be possible by agreement. Full payment is required before move-in.</p>
-        <a id="terms-home" href="#filters"></a>
+        <a id="terms-home" href="#unit"></a>
         <a id="ask-terms" class="text-link" href="https://wa.me/9613180181" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#wa"/></svg> Request a payment schedule</a>
       </details>
       <details><summary>What does the price include?</summary><p>The rate is $2,200 per square metre, including balconies. Private gardens are priced separately at about $733 per square metre. <a href="#res">Choose a residence</a> to request its written price and plan.</p></details>

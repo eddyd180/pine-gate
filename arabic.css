@@ -1,7 +1,7 @@
 /* Arabic uses local typefaces so reading never depends on a font request. */
 :root{--arabic:system-ui,"Geeza Pro",Tahoma,Arial,sans-serif;--display:"Al Bayan","Geeza Pro","Noto Naskh Arabic",serif}
 body{font-family:var(--arabic);line-height:1.8}
-h1,h2,h3,dd,.features li,.mosaic span{font-family:var(--display);line-height:1.35;letter-spacing:0}
+h1,h2,h3,dd,.home-name,.features li,.mosaic span{font-family:var(--display);line-height:1.35;letter-spacing:0}
 :is(.btn,.book,.place,.facts dt,.areas dt,.intro,.level,.features small,.specs dd){letter-spacing:0}
 :is(.features small,.specs dt,.specs dd){font-family:var(--arabic)}
 :is(.specs dt,.specs dd,.features small,.options button,.level button){line-height:1.6}
@@ -13,19 +13,25 @@ h1{font-size:clamp(84px,8vw,146px);margin:0;line-height:1.18}
 .intro{font-size:clamp(19px,1.6vw,28px);line-height:1.75}
 .place{margin:10px 0 12px}
 .heading>p{max-width:min(45%,47ch)}
+.home-caption{line-height:1.6}
+.home-name{font-weight:400}
+.features li{font-weight:400}
+@media(max-width:760px){
+  .home-types a:before{background:linear-gradient(0deg,#190f07e0,transparent 85%),linear-gradient(270deg,#25160859,transparent 82%)}
+}
 .facts dt,.areas dt{font-size:14px}
 .facts dd{font:400 clamp(26px,2.3vw,43px)/1.35 var(--arabic)}
 .facts div{gap:4px}
 .areas dd{font:400 clamp(22px,1.8vw,30px)/1.3 var(--arabic)}
 .level small{font-size:13px;line-height:1.5}
-#filters button,#stack .column-labels th{font-size:15px}
+#stack .column-labels th{font-size:15px}
 .level th{line-height:1.6}
 #stack .listing{white-space:nowrap}
 .listing{min-width:76px}
 #unit-photo-count,#room-no,#photo-no,.film small{unicode-bidi:isolate}
 #photo-no,.film small{direction:ltr}
 .film small{border:0;padding:0 16px 0 0;border-right:1px solid #c5bbac}
-#hero .circle .icon,.viewer-base .circle .icon,.photo-rail .circle .icon,.collection-links .icon{transform:rotate(180deg)}
+#hero .circle .icon,.viewer-base .circle .icon,.photo-rail .circle .icon,.home-types .circle .icon,.collection-links .icon{transform:rotate(180deg)}
 #hero .prev .icon,.viewer-base .prev .icon,.photo-rail .prev .icon{transform:none}
 .photo-rail>.next{left:12px;right:auto}
 .photo-rail>.prev{right:12px;left:auto}
@@ -52,7 +58,6 @@ details p{padding:0 0 24px 5%}
   .intro br{display:inline}
   .place{font-size:15px}
   .heading>p{line-height:1.7}
-  .features li{font:500 14px/1.6 var(--arabic)}
   .facts dt,.areas dt{font-size:13px}
   .facts dd{font-size:22px}
   .areas dd{font-size:21px}
@@ -60,7 +65,7 @@ details p{padding:0 0 24px 5%}
   .level small{font-size:12px}
   .level button{gap:4px;line-height:1.45}
   .listing{min-width:0}
-  #stack .column-labels th,#filters button,.level th{font-size:13px}
+  #stack .column-labels th,.level th{font-size:13px}
   #more-areas,.picker-help,.plan-help{font-size:14px;line-height:1.7}
   .specs dt,.specs dd{font-size:14px}
   .specs summary{font-size:15px}
@@ -82,6 +87,5 @@ details p{padding:0 0 24px 5%}
   .areas dd{font-size:18px}
   .areas dt{font-size:12px}
   .price{flex-wrap:wrap}
-  .features li{font-size:13px}
   .book{font-size:13px}
 }

@@ -28,9 +28,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ApartmentComplex","@id":"https://pinegatebroumana.com/#residences","name":"باين غيت برمانا","url":"https://pinegatebroumana.com/","description":"اكتشف ثماني شقق في برمانا، لبنان، بمساحات من 220 إلى 462 م²، بينها أربع بحدائق خاصة وشقّتا دوبلكس مع تراس على السطح. قارن المخطّطات واحجز زيارة.","numberOfAccommodationUnits":8,"image":"https://pinegatebroumana.com/img/r-c-sun-1600.jpg","address":{"@type":"PostalAddress","addressLocality":"برمانا","addressRegion":"المتن، جبل لبنان","addressCountry":"LB"},"geo":{"@type":"GeoCoordinates","latitude":33.879,"longitude":35.619},"telephone":"+9613180181"},{"@type":"WebSite","@id":"https://pinegatebroumana.com/#site","url":"https://pinegatebroumana.com/","name":"Pine Gate Broumana","inLanguage":["en","ar"],"alternateName":["Pine Gate","باين غيت برمانا","باين غيت"]}]}</script>
 <link rel="preload" as="font" href="../fonts/newsreader-light.woff" type="font/woff" crossorigin>
-<link rel="stylesheet" href="../site.css?v=11">
-<link rel="stylesheet" href="../arabic.css?v=1">
-<script defer src="../site.js?v=8"></script>
+<link rel="stylesheet" href="../site.css?v=12">
+<link rel="stylesheet" href="../arabic.css?v=2">
+<script defer src="../site.js?v=9"></script>
 <script defer src="../analytics.js?v=3"></script>
 </head>
 <body>
@@ -115,161 +115,194 @@
 </aside>
   <section id="res" class="wrap pad">
     <span id="floors" class="anchor"></span>
-    <div class="heading">
-      <h2>اختر شقّتك</h2>
-      <p>لكلّ شقّة ثلاث غرف نوم. أربع من الشقق الستّ ذات الطابق الواحد لها حدائق خاصة. وتمتدّ كلّ شقّة دوبلكس على الطابق الثاني والسطح، مع تراس يطلّ على الوادي.</p>
+    <div id="filters">
+      <div class="home-intro">
+        <h2>اختر شقّتك</h2>
+        <p>تضمّ كلّ شقّة ثلاث غرف نوم.</p>
+      </div>
+      <div class="home-types">
+        <a href="#garden-homes" data-filter="garden" aria-controls="selection">
+          <img data-img="r-sea-sun" alt="" decoding="async"><noscript><img src="../img/compact/r-sea-sun.webp" loading="lazy" alt=""></noscript>
+          <span class="home-caption"><span class="home-name">شقق بحدائق خاصة</span><span>4 شقق · <bdi dir="ltr">239–306</bdi> م²</span></span>
+          <span class="circle"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+        </a>
+        <a href="#first-homes" data-filter="first" aria-controls="selection">
+          <img data-img="r-living" alt="" decoding="async"><noscript><img src="../img/compact/r-living.webp" loading="lazy" alt=""></noscript>
+          <span class="home-caption"><span class="home-name">الطابق الأول</span><span>شقّتان · <bdi dir="ltr">220–275</bdi> م²</span></span>
+          <span class="circle"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+        </a>
+        <a href="#duplex-homes" data-filter="duplex" aria-controls="selection">
+          <img data-img="r-terrace-sun" alt="" decoding="async"><noscript><img src="../img/compact/r-terrace-sun.webp" loading="lazy" alt=""></noscript>
+          <span class="home-caption"><span class="home-name">دوبلكس مع تراس</span><span>شقّتان · <bdi dir="ltr">371–462</bdi> م²</span></span>
+          <span class="circle"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+        </a>
+      </div>
+      <a href="#stack" data-filter="all" class="compare-all" aria-controls="selection"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg>قارن بين الشقق الثماني</a>
     </div>
-    <ul class="features" aria-label="في كلّ شقة">
-      <li><svg class="icon" aria-hidden="true"><use href="#heat"/></svg><div>تدفئة تحت البلاط<small>مرجل خاص بكلّ شقّة</small></div></li>
-      <li><svg class="icon" aria-hidden="true"><use href="#water"/></svg><div>خزّان مياه خاص<small>خزّان مستقلّ تحت الأرض لكلّ شقّة</small></div></li>
-      <li><svg class="icon" aria-hidden="true"><use href="#parking"/></svg><div>موقفان للسيارات<small>مصعد يخدم طابقَي المواقف</small></div></li>
-    </ul>
-    <div class="finder">
-      <div>
-        <div id="filters" class="options" role="group" aria-label="تصفية الشقق">
-          <button aria-pressed="true" data-filter="all"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg>كل الشقق</button>
-          <button aria-pressed="false" data-filter="garden"><svg class="icon" aria-hidden="true"><use href="#leaf"/></svg>حديقة خاصة</button>
-          <button aria-pressed="false" data-filter="duplex"><svg class="icon" aria-hidden="true"><use href="#terrace"/></svg>دوبلكس</button>
+
+    <section id="selection" aria-labelledby="selection-title" tabindex="-1">
+      <div class="selection-heading">
+        <h3 id="selection-title">كل الشقق</h3>
+        <a href="#res" class="text-link">تغيير النوع <svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="finder">
+        <div class="choices">
+          <div class="picker-guide">
+            <p class="picker-help" id="pick-help">اختر A أو B حسب الطابق.</p>
+            <button id="more-areas" aria-controls="stack" aria-expanded="false">كل المساحات</button>
+          </div>
+          <table id="stack" aria-label="شقق ودوبلكس باين غيت في برمانا">
+            <thead>
+              <tr class="column-labels">
+                <th scope="col">الطابق</th><th scope="col">الشقة A</th><th scope="col">الشقة B</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="level" data-floor="duplex">
+                <th scope="row" id="duplex-homes"><span>دوبلكس</span> <small>الثاني والسطح</small></th>
+                <td>
+                  <span class="listing"><b class="total">462</b> م²
+                    <small class="sold"><span class="extra">دوبلكس A‏ · </span>مباع</small>
+                    <small class="extra">تراس <b class="terrace">65</b> م²</small>
+                    <small class="extra">شرفة <b class="balcony">31</b> م²</small>
+                    <small class="extra split">الثاني <b class="base">275</b> م²</small>
+                    <small class="extra">السطح <b class="roof">187</b> م²</small>
+                  </span>
+                </td>
+                <td>
+                  <span class="listing"><b class="total">371</b> م²
+                    <small class="extra duplex-name">دوبلكس B</small>
+                    <small>تراس <b class="terrace">42</b> م²</small>
+                    <small class="extra">شرفة <b class="balcony">35</b> م²</small>
+                    <small class="extra split">الثاني <b class="base">226</b> م²</small>
+                    <small class="extra">السطح <b class="roof">145</b> م²</small>
+                  </span>
+                </td>
+              </tr>
+              <tr class="level" data-floor="first">
+                <th scope="row" id="first-homes"><span>الطابق الأول</span></th>
+                <td>
+                  <span class="listing"><b class="total">275</b> م²
+                    <small>شرفة <b class="balcony">38</b> م²</small>
+                  </span>
+                </td>
+                <td>
+                  <span class="listing"><b class="total">220</b> م²
+                    <small>شرفة <b class="balcony">29</b> م²</small>
+                  </span>
+                </td>
+              </tr>
+              <tr class="level" data-floor="ground">
+                <th scope="row" id="garden-homes"><span>الطابق الأرضي</span></th>
+                <td>
+                  <span class="listing"><b class="total">306</b> م²
+                    <small>حديقة <b class="garden">94</b> م²</small>
+                    <small class="extra">شرفة <b class="balcony">38</b> م²</small>
+                  </span>
+                </td>
+                <td>
+                  <span class="listing"><b class="total">239</b> م²
+                    <small>حديقة <b class="garden">58</b> م²</small>
+                    <small class="extra">شرفة <b class="balcony">29</b> م²</small>
+                  </span>
+                </td>
+              </tr>
+              <tr class="level" data-floor="garden">
+                <th scope="row"><span>طابق الحديقة</span></th>
+                <td>
+                  <span class="listing"><b class="total">291</b> م²
+                    <small>حديقة <b class="garden">57</b> م²</small>
+                    <small class="extra">شرفة <b class="balcony">35</b> م²</small>
+                  </span>
+                </td>
+                <td>
+                  <span class="listing"><b class="total">275</b> م²
+                    <small>حديقة <b class="garden">165</b> م²</small>
+                    <small class="extra">شرفة <b class="balcony">29</b> م²</small>
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-        <div class="picker-guide">
-          <p class="picker-help" id="pick-help">اختر A أو B حسب الطابق.</p>
-          <button id="more-areas" aria-controls="stack" aria-expanded="false">كل المساحات</button>
-        </div>
-        <table id="stack" aria-label="شقق ودوبلكس باين غيت في برمانا">
-          <thead>
-            <tr class="column-labels">
-              <th scope="col">الطابق</th><th scope="col">الشقة A</th><th scope="col">الشقة B</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr class="level" data-floor="duplex">
-              <th scope="row"><span>دوبلكس</span> <small>الثاني والسطح</small></th>
-              <td>
-                <span class="listing"><b class="total">462</b> م²
-                  <small class="sold"><span class="extra">دوبلكس A‏ · </span>مباع</small>
-                  <small class="extra">تراس <b class="terrace">65</b> م²</small>
-                  <small class="extra">شرفة <b class="balcony">31</b> م²</small>
-                  <small class="extra split">الثاني <b class="base">275</b> م²</small>
-                  <small class="extra">السطح <b class="roof">187</b> م²</small>
-                </span>
-              </td>
-              <td>
-                <span class="listing"><b class="total">371</b> م²
-                  <small class="extra duplex-name">دوبلكس B</small>
-                  <small>تراس <b class="terrace">42</b> م²</small>
-                  <small class="extra">شرفة <b class="balcony">35</b> م²</small>
-                  <small class="extra split">الثاني <b class="base">226</b> م²</small>
-                  <small class="extra">السطح <b class="roof">145</b> م²</small>
-                </span>
-              </td>
-            </tr>
-            <tr class="level" data-floor="first">
-              <th scope="row"><span>الطابق الأول</span></th>
-              <td>
-                <span class="listing"><b class="total">275</b> م²
-                  <small>شرفة <b class="balcony">38</b> م²</small>
-                </span>
-              </td>
-              <td>
-                <span class="listing"><b class="total">220</b> م²
-                  <small>شرفة <b class="balcony">29</b> م²</small>
-                </span>
-              </td>
-            </tr>
-            <tr class="level" data-floor="ground">
-              <th scope="row"><span>الطابق الأرضي</span></th>
-              <td>
-                <span class="listing"><b class="total">306</b> م²
-                  <small>حديقة <b class="garden">94</b> م²</small>
-                  <small class="extra">شرفة <b class="balcony">38</b> م²</small>
-                </span>
-              </td>
-              <td>
-                <span class="listing"><b class="total">239</b> م²
-                  <small>حديقة <b class="garden">58</b> م²</small>
-                  <small class="extra">شرفة <b class="balcony">29</b> م²</small>
-                </span>
-              </td>
-            </tr>
-            <tr class="level" data-floor="garden">
-              <th scope="row"><span>طابق الحديقة</span></th>
-              <td>
-                <span class="listing"><b class="total">291</b> م²
-                  <small>حديقة <b class="garden">57</b> م²</small>
-                  <small class="extra">شرفة <b class="balcony">35</b> م²</small>
-                </span>
-              </td>
-              <td>
-                <span class="listing"><b class="total">275</b> م²
-                  <small>حديقة <b class="garden">165</b> م²</small>
-                  <small class="extra">شرفة <b class="balcony">29</b> م²</small>
-                </span>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-        <p class="note">المساحات بحسب جدول المهندس المعماري. تواصل معنا للتأكّد من الشقق المتاحة حالياً.</p>
-        <div class="collection-links">
-          <a href="gardens/">شقق بحدائق خاصة <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
-          <a href="duplexes/">شقق دوبلكس <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <article id="unit" tabindex="-1">
+          <div class="mobile compare">
+            <p id="compare-floor"></p>
+            <div class="options switch" role="group" aria-labelledby="compare-floor">
+              <button data-side="A" aria-pressed="true">الشقة A</button>
+              <button data-side="B" aria-pressed="false">الشقة B</button>
+            </div>
+          </div>
+          <div id="unit-views" class="photo-rail" role="group" aria-label="صور الشقّة">
+            <button class="unit-photo" aria-label="تكبير صورة الشقّة" aria-haspopup="dialog" aria-controls="viewer">
+              <img data-img="r-living" alt="غرفة جلوس مع مدفأة رخامية وشرفة عند الغروب">
+              <span aria-live="polite" aria-atomic="true">
+                <svg class="icon" aria-hidden="true"><use href="#expand"/></svg>
+                <span id="unit-photo-label">غرفة الجلوس</span>
+                <span id="unit-photo-count">1 من 11</span>
+              </span>
+            </button>
+            <span class="photo-state" role="status"></span>
+            <button class="circle prev" aria-label="الصورة السابقة للشقّة"><svg class="icon back" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button class="circle next" aria-label="الصورة التالية للشقّة"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+          <div class="unit-copy">
+            <div class="selected-details" aria-live="polite" aria-atomic="true">
+              <div class="unit-title"><h3 id="unit-name"></h3><span id="floor-name"></span></div>
+              <dl class="areas">
+                <div><dt id="area-label">مساحة البيع</dt><dd id="size"></dd></div>
+                <div><dt>شرفة</dt><dd id="balcony"></dd></div>
+                <div id="terrace-area" hidden><dt>تراس السطح</dt><dd id="terrace-size"></dd></div>
+                <div id="garden-area" hidden><dt>حديقة خاصة</dt><dd id="garden"></dd></div>
+                <div id="bedrooms"><dt>غرف النوم</dt><dd>3</dd></div>
+              </dl>
+              <p id="duplex-split" class="note" hidden></p>
+            </div>
+            <div class="price">
+              <p><strong>2,200 دولار للمتر المربّع</strong>السعر يشمل الشرفات.<span id="garden-rate"> تُحتسب الحديقة على حدة.</span></p>
+              <a id="terms-link" href="#terms">خيارات الدفع <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
+            </div>
+            <a id="quote" class="btn dark" href="https://wa.me/9613180181?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%AC%D9%88%20%D8%A5%D8%B1%D8%B3%D8%A7%D9%84%20%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1%20%D8%A7%D9%84%D8%B4%D9%82%D9%82%20%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD%D8%A9%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%8A%D9%86%20%D8%BA%D9%8A%D8%AA%20%D8%A8%D8%B1%D9%85%D8%A7%D9%86%D8%A7." target="_blank" rel="noopener" aria-label="استفسر عن السعر والتوافر عبر واتساب"><svg class="icon" aria-hidden="true"><use href="#wa"/></svg> استفسر عن السعر والتوافر</a>
+            <a href="#selection" class="mobile change">اختيار شقّة أخرى <svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </article>
+        <div class="selection-notes">
+          <p class="note">تواصل معنا للتأكّد من الشقق المتاحة حالياً.</p>
+          <div class="collection-links">
+            <a href="gardens/">شقق بحدائق خاصة <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="duplexes/">شقق دوبلكس <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
         </div>
       </div>
-      <article id="unit" tabindex="-1">
-        <div class="mobile compare">
-          <p id="compare-floor"></p>
-          <div class="options switch" role="group" aria-labelledby="compare-floor">
-            <button data-side="A" aria-pressed="true">الشقة A</button>
-            <button data-side="B" aria-pressed="false">الشقة B</button>
-          </div>
-        </div>
-        <div id="unit-views" class="photo-rail" role="group" aria-label="صور الشقّة من الداخل">
-          <button class="unit-photo" aria-label="تكبير صورة الشقّة" aria-haspopup="dialog" aria-controls="viewer">
-            <img data-img="r-living" alt="غرفة جلوس مع مدفأة رخامية وشرفة عند الغروب">
-            <span aria-live="polite" aria-atomic="true">
-              <svg class="icon" aria-hidden="true"><use href="#expand"/></svg>
-              <span id="unit-photo-label">غرفة الجلوس</span>
-              <span id="unit-photo-count">1 من 11</span>
-            </span>
-          </button>
-          <span class="photo-state" role="status"></span>
-          <button class="circle prev" aria-label="الصورة السابقة للشقّة"><svg class="icon back" aria-hidden="true"><use href="#arrow"/></svg></button>
-          <button class="circle next" aria-label="الصورة التالية للشقّة"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
-        </div>
-        <div class="unit-copy">
-          <div class="selected-details" aria-live="polite" aria-atomic="true">
-            <div class="unit-title"><h3 id="unit-name"></h3><span id="floor-name"></span></div>
-            <dl class="areas">
-              <div><dt id="area-label">مساحة البيع</dt><dd id="size"></dd></div>
-              <div><dt>شرفة</dt><dd id="balcony"></dd></div>
-              <div id="terrace-area" hidden><dt>تراس السطح</dt><dd id="terrace-size"></dd></div>
-              <div id="garden-area" hidden><dt>حديقة خاصة</dt><dd id="garden"></dd></div>
-              <div id="bedrooms"><dt>غرف النوم</dt><dd>3</dd></div>
-            </dl>
-            <p id="duplex-split" class="note" hidden></p>
-          </div>
-          <div class="price">
-            <p><strong>2,200 دولار للمتر المربّع</strong>السعر يشمل الشرفات.<span id="garden-rate"> تُحتسب الحديقة على حدة.</span></p>
-            <a id="terms-link" href="#terms">خيارات الدفع <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
-          </div>
-          <a id="quote" class="btn dark" href="https://wa.me/9613180181?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%AC%D9%88%20%D8%A5%D8%B1%D8%B3%D8%A7%D9%84%20%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1%20%D8%A7%D9%84%D8%B4%D9%82%D9%82%20%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD%D8%A9%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%8A%D9%86%20%D8%BA%D9%8A%D8%AA%20%D8%A8%D8%B1%D9%85%D8%A7%D9%86%D8%A7." target="_blank" rel="noopener" aria-label="استفسر عن السعر والتوافر عبر واتساب"><svg class="icon" aria-hidden="true"><use href="#wa"/></svg> استفسر عن السعر والتوافر</a>
-          <details class="specs">
-            <summary>مواصفات الشقّة والمبنى</summary>
-            <dl>
-              <div><dt>غرف النوم</dt><dd id="bedroom-info">ثلاث غرف نوم في كلّ شقّة</dd></div>
-              <div><dt>التدفئة</dt><dd>التدفئة تحت البلاط مركّبة في كامل الشقّة. لكلّ شقّة مرجل مستقلّ وغرفة خاصة به.</dd></div>
-              <div><dt>المياه</dt><dd>لكلّ شقّة خزّان مياه مستقلّ تحت الأرض، والخزّان التاسع مخصّص لخدمات المبنى وطاقم العمل.</dd></div>
-              <div><dt>العزل</dt><dd>نوافذ بزجاج مزدوج وجدران معزولة حرارياً.</dd></div>
-              <div><dt>التكييف</dt><dd>تمديدات التكييف جاهزة. تواصل معنا للاستفسار عن تركيب الأجهزة.</dd></div>
-              <div><dt>المطبخ</dt><dd>تختار تصميم المطبخ ومواده، ويمكننا تنسيق التركيب وتوفير خيار التقسيط.</dd></div>
-              <div><dt>المواقف</dt><dd>موقفان لكلّ شقّة. يصل المصعد إلى طابقَي المواقف وجميع الطوابق السكنية.</dd></div>
-              <div><dt>التخزين</dt><dd>مستودع في الطابق السفلي من المبنى.</dd></div>
-              <div><dt>الأمن</dt><dd>نظام أمني مع ناطور وإنترفون بالفيديو.</dd></div>
-              <div><dt>الكهرباء</dt><dd>لا يوجد مولّد خاص بالمبنى. يمكن الاشتراك بشكل مستقلّ مع أحد مولّدات المنطقة.</dd></div>
-            </dl>
-          </details>
-          <a href="#filters" class="mobile change">اختر طابقاً آخر <svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
-        </div>
-      </article>
+    </section>
+  </section>
+
+  <section id="amenities" class="wrap" aria-labelledby="amenities-title">
+    <div class="amenities-photo">
+      <img data-img="r-bedroom" alt="غرفة نوم تفتح على شرفة عند الغروب" decoding="async"><noscript><img src="../img/compact/r-bedroom.webp" loading="lazy" alt="غرفة نوم تفتح على شرفة عند الغروب"></noscript>
+    </div>
+    <div class="amenities-copy">
+      <h2 id="amenities-title">في كلّ شقّة</h2>
+      <ul class="features" aria-label="في كلّ شقة">
+        <li><svg class="icon" aria-hidden="true"><use href="#heat"/></svg><div>تدفئة تحت البلاط<small>مرجل خاص بكلّ شقّة</small></div></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#water"/></svg><div>خزّان مياه خاص<small>خزّان مستقلّ تحت الأرض لكلّ شقّة</small></div></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#parking"/></svg><div>موقفان للسيارات<small>مصعد يخدم طابقَي المواقف</small></div></li>
+      </ul>
+      <details class="specs">
+        <summary>مواصفات الشقّة والمبنى</summary>
+        <dl>
+          <div><dt>غرف النوم</dt><dd>ثلاث غرف نوم في كلّ شقّة. في الشقق ذات الطابق الواحد، لكلّ غرفة حمّام خاص.</dd></div>
+          <div><dt>التدفئة</dt><dd>التدفئة تحت البلاط مركّبة في كامل الشقّة. لكلّ شقّة مرجل مستقلّ وغرفة خاصة به.</dd></div>
+          <div><dt>المياه</dt><dd>لكلّ شقّة خزّان مياه مستقلّ تحت الأرض، والخزّان التاسع مخصّص لخدمات المبنى وطاقم العمل.</dd></div>
+          <div><dt>العزل</dt><dd>نوافذ بزجاج مزدوج وجدران معزولة حرارياً.</dd></div>
+          <div><dt>التكييف</dt><dd>تمديدات التكييف جاهزة. تواصل معنا للاستفسار عن تركيب الأجهزة.</dd></div>
+          <div><dt>المطبخ</dt><dd>تختار تصميم المطبخ ومواده، ويمكننا تنسيق التركيب وتوفير خيار التقسيط.</dd></div>
+          <div><dt>المواقف</dt><dd>موقفان لكلّ شقّة. يصل المصعد إلى طابقَي المواقف وجميع الطوابق السكنية.</dd></div>
+          <div><dt>التخزين</dt><dd>مستودع في الطابق السفلي من المبنى.</dd></div>
+          <div><dt>الأمن</dt><dd>نظام أمني مع ناطور وإنترفون بالفيديو.</dd></div>
+          <div><dt>الكهرباء</dt><dd>لا يوجد مولّد خاص بالمبنى. يمكن الاشتراك بشكل مستقلّ مع أحد مولّدات المنطقة.</dd></div>
+        </dl>
+      </details>
     </div>
   </section>
 
@@ -352,7 +385,7 @@
       <details id="terms" open>
         <summary>هل يمكنني الدفع بالتقسيط؟</summary>
         <p>يمكنك تقسيط المبلغ على سنة، وقد يكون التقسيط على سنتين ممكناً بالاتفاق معنا. يجب تسديد المبلغ بالكامل قبل السكن.</p>
-        <a id="terms-home" href="#filters"></a>
+        <a id="terms-home" href="#unit"></a>
         <a id="ask-terms" class="text-link" href="https://wa.me/9613180181?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%AC%D9%88%20%D8%A5%D8%B1%D8%B3%D8%A7%D9%84%20%D8%AC%D8%AF%D9%88%D9%84%20%D8%AF%D9%81%D8%B9%D8%A7%D8%AA%20%D8%B4%D9%82%D9%82%20%D8%A8%D8%A7%D9%8A%D9%86%20%D8%BA%D9%8A%D8%AA%20%D8%A8%D8%B1%D9%85%D8%A7%D9%86%D8%A7." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#wa"/></svg> اطلب جدول الدفعات</a>
       </details>
       <details><summary>ماذا يشمل السعر؟</summary><p>سعر المتر المربّع 2,200 دولار أميركي، ويشمل الشرفات. تُحتسب الحدائق الخاصة على حدة بحوالي 733 دولاراً للمتر المربّع. <a href="#res">اختر شقّتك</a> لطلب عرض سعر خطّي ومخطّط الشقّة.</p></details>
