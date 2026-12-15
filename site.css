@@ -311,9 +311,9 @@ footer a{gap:10px;min-height:44px}
   width:min(100%,clamp(376px,32vw,446px));gap:clamp(28px,5vw,56px);flex:none
 }
 .project-credit:before{content:"";position:absolute;inset-block:10%;left:50%;width:1px;background:#efe8df4d}
-/* Frame the original marks inside their printed margins and render them in white. */
-.project-credit picture{display:block;position:relative;overflow:hidden;mix-blend-mode:screen}
-.project-credit img{position:absolute;height:auto;filter:grayscale(1) invert(1) contrast(1.4)}
+/* The inline filter turns dark ink white and light paper transparent, independent of the backdrop. */
+.project-credit picture{display:block;position:relative;overflow:hidden}
+.project-credit img{position:absolute;height:auto;filter:url(#credit-white)}
 .developer-logo{aspect-ratio:1120/350}
 .developer-logo img{top:-100%;left:-20.45%;width:142.86%}
 .architect-logo{aspect-ratio:800/304}
