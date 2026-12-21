@@ -4,7 +4,7 @@ const one = selector => document.querySelector(selector);
 const all = selector => Array.from(document.querySelectorAll(selector));
 const pad = n => String(n).padStart(2, '0');
 const mobile = matchMedia('(max-width: 950px)');
-const contact = text => 'https://wa.me/9613180181?text=' + encodeURIComponent(text);
+const contact = text => 'https://wa.me/96176882000?text=' + encodeURIComponent(text);
 const roll = (index, list) => (index + list.length) % list.length;
 const ar = document.documentElement.lang === 'ar';
 const t = (en, arabic) => ar ? arabic : en;
