@@ -625,7 +625,7 @@ html:not(.interactive) #unit{border-block:1px solid var(--hair)}
 }
 
 /* The privacy choice sits in the page so photos and controls stay unobstructed. */
-#analytics-choice:not([hidden]){display:flex;align-items:center;justify-content:center;gap:16px 32px;flex-wrap:wrap;padding:18px var(--edge);background:var(--sand);border-block:1px solid var(--hair);font-size:14px}
+#analytics-choice:not([hidden]){position:fixed;z-index:6;inset:auto 0 0;box-shadow:0 -6px 24px #19150f26;display:flex;align-items:center;justify-content:center;gap:16px 32px;flex-wrap:wrap;padding:18px var(--edge);background:var(--sand);border-block:1px solid var(--hair);font-size:14px}
 #analytics-choice p{max-width:65ch;color:var(--ink)}
 #analytics-choice a,#analytics-settings{text-decoration:underline;text-underline-offset:3px}
 #analytics-choice span{white-space:nowrap}
@@ -633,7 +633,7 @@ html:not(.interactive) #unit{border-block:1px solid var(--hair)}
 #analytics-choice button{flex:1;min-width:80px;min-height:44px;padding:6px 12px;border:1px solid var(--control-border);border-radius:3px;color:var(--walnut);white-space:nowrap}
 #analytics-choice button[aria-pressed="true"]{background:var(--walnut);border-color:var(--walnut);color:var(--paper)}
 #analytics-settings{min-height:44px}
-.guide #analytics-choice{margin-top:30px;padding-inline:20px}
+.guide #analytics-choice{padding-inline:20px}
 @media(max-width:980px){#analytics-choice p{text-align:center}}
 @media(max-width:560px){#analytics-choice div{width:100%}#analytics-choice:not([hidden]){font-size:13px;gap:12px}#analytics-choice:lang(ar):not([hidden]){font-size:14px}}
 @media(max-width:560px){

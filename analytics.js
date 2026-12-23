@@ -12,6 +12,20 @@
   const live = location.origin === 'https://pinegatebroumana.com';
   const disabled = 'ga-disable-' + id;
   let enabled = false, loaded = false, editing = false;
+  // Visitors on European time zones (or an unknown one) are asked before any
+  // measurement. Everyone else is measured from the first page, with a notice
+  // bar and an opt-out. Set askEveryone to true to ask every visitor first.
+  const askEveryone = false;
+  const zone = (() => {
+    try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch { return ''; }
+  })();
+  const askFirst = askEveryone || !zone || /^Europe\//.test(zone) ||
+    /^Atlantic\/(Azores|Canary|Faroe|Madeira|Reykjavik)$/.test(zone);
+  const arabic = language === 'ar';
+  const notice = arabic
+    ? 'نستخدم ملفات تعريف الارتباط من Google Analytics وMeta Pixel لعدّ الزيارات والنقرات على واتساب وقياس إعلاناتنا. لا نشارك نصّ الرسالة. يمكنك إيقافها هنا. '
+    : 'We use cookies from Google Analytics and Meta Pixel to count visits and WhatsApp taps and to measure our ads. We exclude your message text. You can turn them off here. ';
+  const text = panel.querySelector('p').firstChild;
   function read() {
     try { return localStorage.getItem(key); } catch { return null; }
   }
@@ -129,19 +143,27 @@
   }
 
   function show(value) {
-    both.setAttribute('aria-pressed', String(value === 'both'));
-    panel.hidden = ['yes', 'no', 'both'].includes(value);
+    const saved = ['yes', 'no', 'both'].includes(value);
+    const choice = saved ? value : askFirst ? null : 'both';
+    if (!saved && !askFirst) {
+      text.textContent = notice;
+      both.textContent = arabic ? 'موافق' : 'OK';
+    } else both.textContent = arabic ? 'السماح بالاثنين' : 'Allow both';
+    both.setAttribute('aria-pressed', String(saved && value === 'both'));
+    panel.hidden = saved && !editing;
+    document.body.style.paddingBottom = panel.hidden ? '' : panel.offsetHeight + 'px';
     setting.setAttribute('aria-expanded', String(!panel.hidden));
     accept.setAttribute('aria-pressed', String(value === 'yes'));
     decline.setAttribute('aria-pressed', String(value === 'no'));
-    measure(value === 'yes' || value === 'both');
-    advertising(value === 'both');
+    measure(choice === 'yes' || choice === 'both');
+    advertising(choice === 'both');
   }
   function save(value) {
     try { localStorage.setItem(key, value); } catch { /* Use this page only. */ }
-    show(value);
-    if (editing) setting.focus();
+    const refocus = editing;
     editing = false;
+    show(value);
+    if (refocus) setting.focus();
   }
   both.onclick = () => save('both');
   accept.onclick = () => save('yes');
@@ -150,9 +172,9 @@
   setting.onclick = () => {
     editing = true;
     panel.hidden = false;
+    document.body.style.paddingBottom = panel.offsetHeight + 'px';
     setting.setAttribute('aria-expanded', 'true');
-    panel.scrollIntoView({block: 'center'});
-    (read() === 'both' ? both : enabled ? accept : decline).focus({preventScroll: true});
+    (metaOn ? both : enabled ? accept : decline).focus({preventScroll: true});
   };
   window.addEventListener('storage', e => {
     if (e.key === key || e.key === null) show(read());
@@ -161,13 +183,50 @@
   show(read());
 
   // Track intent only. Never pass the phone number, link URL or message content.
+  function send(google, meta, details, standard) {
+    if (!enabled) return;
+    gtag('event', google, {send_to: id, site_language: language, ...details});
+    if (!metaOn) return;
+    if (standard) window.fbq('trackSingle', pixel, meta, {site_language: language, ...details});
+    else window.fbq('trackSingleCustom', pixel, meta, {site_language: language, ...details});
+  }
+  const sent = new Set();
+  function once(name, ...args) {
+    if (!enabled || sent.has(name)) return;
+    sent.add(name);
+    send(...args);
+  }
   document.addEventListener('click', event => {
-    if (!enabled || event.defaultPrevented) return;
+    if (!enabled) return;
     const link = event.target.closest('a[href^="https://wa.me/"]');
-    if (!link) return;
-    const action = link.dataset.kind || link.id || (link.hasAttribute('data-visit') ? 'visit' : 'location');
-    const details = {site_language: language, enquiry: action, residence: link.dataset.homeKey || 'unspecified'};
-    gtag('event', 'whatsapp_click', {send_to: id, ...details});
-    if (metaOn) window.fbq('trackSingleCustom', pixel, 'WhatsAppClick', details);
+    if (link) {
+      if (event.defaultPrevented) return;
+      const action = link.dataset.kind || link.id || (link.hasAttribute('data-visit') ? 'visit' : 'location');
+      const details = {enquiry: action, residence: link.dataset.homeKey || 'unspecified'};
+      send('whatsapp_click', 'WhatsAppClick', details);
+      if (metaOn) window.fbq('trackSingle', pixel, 'Contact', {site_language: language, ...details});
+      return;
+    }
+    // Opening the plans or the photos counts once per page as viewing the homes.
+    if (event.target.closest('[data-home],[data-filter]'))
+      once('plans', 'view_plans', 'ViewContent', {content_name: 'plans'}, true);
+    else if (event.target.closest('[data-group],[data-album],.unit-photo,.room-photo,.gallery-link'))
+      once('photos', 'view_photos', 'ViewContent', {content_name: 'photos'}, true);
   });
+  document.addEventListener('playing', event => {
+    if (event.target.tagName === 'VIDEO') once('film', 'film_play', 'FilmPlay', {});
+  }, true);
+
+  // An engaged visit: 30 seconds with the page in view, and scrolled past the first screen.
+  let seen = 0, scrolled = false;
+  const scroll = () => { if (scrollY > innerHeight * 0.6) scrolled = true; };
+  addEventListener('scroll', scroll, {passive: true});
+  const clock = setInterval(() => {
+    if (document.visibilityState === 'visible') seen++;
+    if (seen >= 30 && scrolled && enabled) {
+      clearInterval(clock);
+      removeEventListener('scroll', scroll);
+      once('engaged', 'engaged_visit', 'EngagedVisit', {});
+    }
+  }, 1000);
 })();
