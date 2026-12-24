@@ -186,7 +186,7 @@
   function send(google, meta, details, standard) {
     if (!enabled) return;
     gtag('event', google, {send_to: id, site_language: language, ...details});
-    if (!metaOn) return;
+    if (!metaOn || !meta) return;
     if (standard) window.fbq('trackSingle', pixel, meta, {site_language: language, ...details});
     else window.fbq('trackSingleCustom', pixel, meta, {site_language: language, ...details});
   }
@@ -207,12 +207,52 @@
       if (metaOn) window.fbq('trackSingle', pixel, 'Contact', {site_language: language, ...details});
       return;
     }
-    // Opening the plans or the photos counts once per page as viewing the homes.
-    if (event.target.closest('[data-home],[data-filter]'))
-      once('plans', 'view_plans', 'ViewContent', {content_name: 'plans'}, true);
-    else if (event.target.closest('[data-group],[data-album],.unit-photo,.room-photo,.gallery-link'))
+    // A home-type card or "Compare all" opens the comparison, not a plan: Google only.
+    const filter = event.target.closest('[data-filter]');
+    if (filter) {
+      once('browse-' + filter.dataset.filter, 'browse_homes', null, {home_type: filter.dataset.filter});
+      return;
+    }
+    // Enlarging a plan is not a second plan view.
+    if (event.target.closest('#enlarge')) {
+      once('enlarge', 'plan_enlarge', null, {plan: planShown()});
+      return;
+    }
+    // Opening the photos counts once per page.
+    if (event.target.closest('[data-group],[data-album],.unit-photo,.room-photo,.gallery-link'))
       once('photos', 'view_photos', 'ViewContent', {content_name: 'photos'}, true);
   });
+
+  // A plan view counts once per page, when the floor plan has been on screen, at
+  // least half of it, loaded, for a second. This covers scrolling, links that open
+  // the plans and the A/B switch, and never a filter tap.
+  const drawing = document.querySelector('.drawing');
+  function planShown() {
+    return document.querySelector('[data-home][aria-pressed="true"]')?.dataset.home || '';
+  }
+  if (drawing && 'IntersectionObserver' in window) {
+    let inView = false, timer = 0;
+    const check = () => {
+      if (!inView) return;
+      const image = drawing.querySelector('img');
+      if (enabled && document.visibilityState === 'visible' && image?.complete && image.naturalWidth) {
+        once('plans', 'view_plans', 'ViewContent', {content_name: 'plans', plan: planShown()}, true);
+        watch.disconnect();
+        return;
+      }
+      timer = setTimeout(check, 1000);
+    };
+    const watch = new IntersectionObserver(entries => {
+      const entry = entries[entries.length - 1];
+      const visible = entry.isIntersecting && (entry.intersectionRatio >= 0.5 ||
+        entry.intersectionRect.height >= innerHeight * 0.5);
+      if (visible === inView) return;
+      inView = visible;
+      clearTimeout(timer);
+      if (inView) timer = setTimeout(check, 1000);
+    }, {threshold: [0, 0.25, 0.5, 0.75, 1]});
+    watch.observe(drawing);
+  }
   document.addEventListener('playing', event => {
     if (event.target.tagName === 'VIDEO') once('film', 'film_play', 'FilmPlay', {});
   }, true);
